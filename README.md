@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Husplanen — byggregler
 
-## Getting Started
+Kopiera in i din repo (t.ex. `docs/design-system.md`) eller i CLAUDE.md/README så koden följer besluten från granskningen.
 
-First, run the development server:
+## 1 · Ytroller
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Fem roller. Varje element hör till exakt en.
+
+| Roll | Vad det är | Bakgrund | Ram | Radius |
+|---|---|---|---|---|
+| **Rum** | skärmens botten | `#F5EFE4` | — | — |
+| **Papper** | kort som appen skriver | `#FDFAF6` | `1px #DDD2C2` | `18px` |
+| **Fack** | rad i en lista | `#FDFAF6` | `1px #EDE4D3` | `10px` |
+| **Röst** | appens ton, förslag, väntan | `#2C2416` | — | `18px` |
+| **Beslut** | knapp, val, bekräftelse | `#3A5A40` fylld / transparent | `1.5px #C4A98A` sekundär | `14px` |
+
+**Tre radius, inte elva:** `10px` fack · `14px` beslut · `18px` papper. `999px` bara på pill/badge. Inget annat värde finns.
+
+## 2 · Fem regler
+
+1. **Kort eller rad beror på vem som talar.** Appen som föreslår något → Papper. Något du bara ska hitta i en lista → Fack.
+2. **Ram visar tillstånd.** Heldragen = bekräftat. Streckad = föreslaget, inte bekräftat än. Grön ram = aktivt/ditt.
+3. **Fyllning visar avsändare.** Mörk yta = appen talar. Ljus yta = husets innehåll.
+4. **Två typroller.** Fraunces 400 för rubrik och tal. DM Sans för allt annat. Inga fler vikter.
+5. **Ingen över- eller understorlek.** Brödtext 14px, sekundärtext 13px, etikett 10–11px uppercase med 1.5–2px letter-spacing. Rubrik 24–26px.
+
+## 3 · Färger
+
+```
+Bakgrund        #F5EFE4   Rum
+Papper          #FDFAF6
+Ram ljus        #EDE4D3   fack
+Ram             #DDD2C2   papper
+Mörk            #2C2416   Röst
+Text            #4A3F35   bröd
+Text svag       #7A5E4C   sekundär
+Accent terra    #A34E26   etiketter, länkar
+Grön            #3A5A40   Beslut, aktivt
+Fara            #7A1F16   destruktivt — skild från terra
+Varning         #8A6410   avvikelse, försening
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Aldrig färg som enda bärare.** Prioritet och kalenderstatus visar **form plus ord**: streckad ram + "Väntar på dig", ifylld prick + "Brådskar". En färgblind användare läser samma sak.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 4 · Ikoner — "Vinjett"
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Berättande, inte symboliska. Ett hus har hjärta, planen har en lös penna, tidslinjen har prickad tråd med lappar, kalendern har spiralbindning.
 
-## Learn More
+- `viewBox="0 0 32 32"`, en linjevikt: `stroke-width="1.5"`
+- `stroke="currentColor"`, `fill="none"`, `stroke-linecap/linejoin="round"`
+- `aria-hidden="true"` — etiketten intill bär betydelsen
+- 32-ruta för optisk enhet; renderas 22px i nav, 32px i lista
+- **Aktivt läge byter bara färg.** Ingen tjockare linje, ingen fylld variant att underhålla.
 
-To learn more about Next.js, take a look at the following resources:
+## 5 · Tillgänglighet — beslutat
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Kontrast:** all text ≥ 4.5:1 mot sin yta. Full opacitet på ink — ingen `opacity` eller `color-mix` på text.
+- **Semantik:** allt klickbart är `<button>` eller `<a>`, aldrig `div` med onClick. Kryssrutor är verkliga `<input type="checkbox">` i `<fieldset>` med `<legend>`. Varje fält har `<label>`.
+- **Fokus:** `outline: 3px solid #A34E26; outline-offset: 2px`. Aldrig `outline: none`.
+- **Träffyta:** `min-height: 44px` på allt interaktivt, även textlänkar i rader.
+- **Skalning:** allt i `rem`, ingen fast `height` på textbärande boxar — bara `min-height`. Testat mot 200 % textstorlek: layouten växer, inget klipps.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Kvar att lösa i kod (kan inte designas bort)
 
-## Deploy on Vercel
+Tangentbordsordning och skärmläsarupplevelse kräver implementation:
+`aria-live` på väntan/sorterings-skärmen, fokusfångst i modaler, `aria-current="page"` i nav, meningsfulla `aria-label` på ikonknappar utan text, och att fokus flyttas till rubriken vid skärmbyte.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 6 · Fast exempeldata
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Alla skärmar visar samma hushåll. Seeda med detta.
+
+**Huset:** Björkstigen 14, Uppsala · villa från 1974 · 132 m²
+**Personer:** Sara (planerar, avatar S, grön `#3A5A40`) · Karl (medlem, avatar K, terra `#A34E26`)
+**Rum, inne:** Hall, Vardagsrum, Kök, Badrum, Sovrum, Tvättstuga
+**Huskroppen:** Tak, Fasad, Dränering, Trädgård
+
+**Öppna åtgärder:** Kök 2 · Badrum 1 · Tvättstuga 1 · Tak 1 · Trädgård 2
+**Tidslinje 2026:** Dränering västra sidan 28 400 kr (12 maj, Uppsala Mark & Grund, garanti till 2036, kvitto + 2 foton, Karl) · Vattenmätaren byttes av kommunen (4 april, ingen kostnad, noterat av Sara) · Ny diskmaskin 3 400 kr (18 mars, Elgiganten). Summa i år: 31 800 kr, 3 garantier löper.
+**Badrummets fakta:** renoverat våren 2018 av Uppsala Kakel & Bad · blandare Grohe Eurosmart, garanti till 2027 · golvvärme el · golvbrunn kontrollerad 2019 · ventilation okänd.
+
+Två posttyper i Tidslinjen: **åtgärd** (kostnad, leverantör, garantidatum, kvitto, foton, utförare) och **händelse** (bara datum, rubrik, noterad av). Modellen måste bära dem båda från dag ett.
+
+## 7 · UX-beslut som påverkar bygget
+
+- **Bekräftelsebördan bort.** Frågorna om hus och vanor ställs i onboarding, en gång. Planen godkänns i en klump, inte post för post.
+- **Behörigheter finns inte.** Bara ansvar (vem gör vad) och notiser (vem vill veta). Ingen rollmodell, inga rättighetsnivåer.
+- **Tidslinjen har synligt värde:** totalsumma spenderat, garantier som löper, PDF-export. Annars är den bara en logg ingen öppnar.
+- **Kön bor i Plan**, inte i en egen flik. Streckad ram = inte bekräftat.
