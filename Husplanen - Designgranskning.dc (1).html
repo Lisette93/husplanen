@@ -1,0 +1,204 @@
+# Handoff: Husplanen
+
+## Översikt
+
+Husplanen är en mobilapp för hushåll som äger ett hus. Den tar emot slarvigt formulerade saker man kommer på ("kranen droppar"), sorterar dem till rum och en rimlig ordning, och håller en tidslinje över vad man faktiskt har gjort med huset — med kostnad, garanti och kvitto.
+
+Appens hela idé är att **avlasta**, inte att kommendera. Det styr copy, ton och interaktionsval genomgående: appen föreslår, människan bestämmer.
+
+## Om designfilerna
+
+Filerna i `design/` är **designreferenser skrivna i HTML** — prototyper som visar avsett utseende och beteende. De är **inte produktionskod att kopiera**. Uppgiften är att återskapa dem i projektets egen miljö (React Native, Expo, Flutter, SwiftUI eller vad som väljs) med den miljöns etablerade mönster. Finns ingen miljö än: välj lämpligt ramverk för en mobilapp och implementera designen där.
+
+HTML-filerna är Design Components och behöver `design/support.js` i samma mapp för att renderas — öppna dem i en webbläsare för att se skärmarna.
+
+## Fidelitet
+
+**Hi-fi.** Färger, typografi, spacing, radius och copy är slutgiltiga och genomarbetade. Återskapa dem exakt. Undantaget är exempeldatan, som är påhittad men avsiktligt konsekvent — se avsnittet Exempeldata.
+
+Rita **inte** om komponenter för att passa ett komponentbibliotek. Grammatiken (se `BYGGREGLER.md`) är designens innehåll, inte dess dekoration.
+
+## Läs först
+
+`BYGGREGLER.md` i den här mappen är den normativa specen: fem ytroller, fem regler, tre radius, funktionella färger, ikonregler, tillgänglighetsbeslut och fast exempeldata. **Följ den framför den här filens sammanfattningar om de någonsin skulle skilja sig.**
+
+## Byggordning
+
+Beställaren vill bygga **steg för steg**, med tid att hänga med och reflektera mellan varje steg. Se `BUILD_PLAN.md`. Respektera det: bygg ett steg, visa resultatet, stanna och vänta. Bygg inte vidare på eget initiativ.
+
+---
+
+# Skärmar
+
+Skärmarna är numrerade som i `design/Husplanen - Nya och förbättrade skärmar.dc.html`. Numren används i all kommunikation — behåll dem.
+
+Alla skärmar är ritade i en 320px-bred telefon, innehållsyta med `padding: 24px 20px 16px`, minsta höjd 664px. Innehållet ligger i en kolumnflex; bottennavigeringen sitter med `margin-top: auto` ovanför en `1px solid #EDE4D3`-linje.
+
+## Bottennavigering (alla huvudskärmar)
+
+Fyra flikar: **Hem · Plan · Tidslinje · Kalender**. Varje flik är 66×48px, kolumn, `gap: 4px`, ikon 22px över etikett 10px. Aktiv flik `#3A5A40` + `font-weight: 500`; inaktiv `#7A5E4C`. **Aktivt läge byter bara färg** — ingen fylld ikonvariant, ingen tjockare linje.
+
+Ikonerna ("Vinjett") finns som inline SVG i designfilerna, `viewBox="0 0 32 32"`, `stroke-width="1.5"`, `currentColor`. Kopiera path-datan därifrån — de är berättande (hus med hjärta, plan med lös penna, tidslinje som prickad tråd med lappar, kalender med spiralbindning) och går inte att ersätta med ett ikonbibliotek utan att tappa appens ton.
+
+## 1 · Plan med bekräftelsekö
+
+Startpunkten för planering. Header "Husplanen" + "+ Lägg till". Två flikar under: **Åtgärder** (aktiv, terra underline `2px #A34E26`) och **Rum**.
+
+Innehåll: eyebrow "Alla rum", rubrik "Alla åtgärder." (Fraunces 24px), sekundär "8 planerade · 3 väntar på dig". Sedan förslagskort i streckad ram (`1.5px dashed #C4A98A`, radius 18px) för det som väntar på bekräftelse, följt av bekräftade åtgärder i heldragna kort.
+
+Förslagskortets fyra fasta delar: avatar + avsändarrad ("Karl la till · igår" eller "Husplanen föreslår"), rubrik i Fraunces 18px, motivering med fetstilt "Därför:", två knappar (primär grön "Lägg i planen" + sekundär "Ändra").
+
+**Kön bor här, inte i en egen flik.** Streckad ram = inte bekräftat än.
+
+## 2 · Uppgiftsdetalj
+
+Pills högst upp (prioritet + insats), rubrik Fraunces 24px, metarad "2–3 timmar · Kan vänta · Kök".
+
+Tilldelningsblock: avatarstapel (30px, andra avataren `margin-left: -10px`), etikett "Ni gör den tillsammans", namn. Därunder en streckad ruta som i klartext säger vad du får göra: "Sara planerar den här. Du kan göra den och markera den klar."
+
+Sedan "Varför" (motivering), "Förarbete" (kryssrutelista, 44px rader, `1px solid #EDE4D3` mellan), och primär åtgärdsknapp.
+
+**Begränsningar står i klarspråk, aldrig som gråad knapp.**
+
+## 3 · Onboarding, steg 4 av 4 — dumpen
+
+Eyebrow "Steg 4 av 4", rubrik "Är det något du redan vet?", instruktion "Skriv av dig. En sak per rad, slarvigt går bra — vi sorterar och frågar om resten sen."
+
+Fritextfält, sedan chips-förslag under etiketten "Vanligt i en villa från 1970-talet" (pillar, `1.5px solid #D9CFC4`, min-höjd 40px) som fyller fältet vid tryck.
+
+## 4 · Väntan / sortering
+
+Mörk skärm (`#2C2416`, roll Röst). Spinner 64px (`2px solid #B7D2BC` med `border-top-color: #F5EFE4`), rubrik "Vi sorterar dina 4 saker." i `#F5EFE4`, förklaring i `#B7D2BC`.
+
+Under: tre konkreta steg som betas av, inte en anonym progressbar. "Avbryt" som textknapp underst.
+
+**Behöver `aria-live="polite"` på stegtexten i implementationen.**
+
+## 5 · Tomt läge
+
+Rubrik "Planen är tom. Det är helt okej." Förklaring, primär "Dumpa nu" + sekundär "Se vad andra hus har". Tre tomma platshållarrutor (`1.5px dashed #C4A98A`) som antyder form utan att skälla.
+
+## 6 · Hem, i fas
+
+För veckor när inget brådskar. Datum i terra, eyebrow "Hemma just nu", rubrik "Inget brådskar den här veckan.", en sammanfattningsruta med antal avklarade och länk till Tidslinjen.
+
+## 7 · Hushåll
+
+Lista över medlemmar med avatar 36px, namn, och vad de gör — **inte** behörighetsnivåer. Roller finns inte i modellen; bara ansvar och notiser.
+
+## 8 · Hem, normalläge
+
+Eyebrow "Hemma just nu", rubrik "Du behöver inte göra allt på en gång.", ett prioriterat kort, sedan numrerad lista (Fraunces italic `#A34E26` som radnummer) med resten i rimlig ordning.
+
+## 9–12 · Övriga omarbetade skärmar
+
+Bekräfta-flöde, uppgiftsdetalj utan tilldelning, kalender och Tilldela. Se designfilen; noterna under varje skärm förklarar vad som ändrades och varför.
+
+**12 · Tilldela** är värd särskild uppmärksamhet: kryssrutor är **verkliga** `checkbox` i `fieldset`, "ingen tilldelad" är en textknapp under listan (inte en kryssruta som beter sig som knapp), inbjuden-men-osvarad medlem syns med status i stället för att saknas, och rutan nederst förklarar vad tilldelningen innebär.
+
+## 13 · Rum-fliken
+
+Samma header och flikar som skärm 1, men **Rum** aktiv.
+
+Högst upp husprofilen som Papper-kort: eyebrow "Ert hus", "Björkstigen 14" i Fraunces 20px, "Villa från 1974 · 132 m² · Uppsala", och en avatarrad avdelad med `1px solid #EDE4D3`.
+
+Sedan två grupper — **Inne** och **Huskroppen** — som rader (Fack, radius 10px, `1px solid #EDE4D3`, min-höjd 56px, 4px mellan). Varje rad: rumsnamn 14px/500, sekundärrad, och till höger antingen en antalspill (`#EDE4D3`, 12px) eller ett em-streck.
+
+Sekundärraden bär alltid *senast gjort* eller *vem det väntar på* — aldrig "0 åtgärder". Stillsamma rum får dela en rad ("Sovrum · Hall") i stället för att fylla listan med nollor.
+
+**Rum är rader, inte kort** — rummet talar inte, du letar bara upp det.
+
+## 14 · Rumsdetalj · Fakta
+
+Tillbakapil 44px + rumsnamn i Fraunces 22px. Tre flikar: **Åtgärder (1) · Historik · Fakta** — Fakta aktiv i den här skissen.
+
+Faktalista som rader: etikett 12px `#7A5E4C` över värde 14px/500 `#2C2416`. Kända värden i heldragen ram; **okända värden i streckad ram** med "Fyll i" i terra. Garanti visas som pill med ram plus ord (`1.5px solid #3A5A40`, "Garanti till 2027"), aldrig som färgad prick. Uppgifter som är för gamla får `#8A6410` (varning) — t.ex. "Kontrollerad senast 2019".
+
+Nederst ett mörkt Röst-kort: "Husplanen noterar" + ett argument som bygger på faktan ovanför, med sekundärknapp "Lägg till som åtgärd". Det är enda stället på skärmen där appen argumenterar.
+
+## 15 · Tidslinjen
+
+Header + avatar. Rubrik "Vad ni har gjort med huset."
+
+Sammanfattningskort högst upp: två tal i Fraunces 24px ("31 800 kr / Lagt på huset i år" och "3 / garantier löper") plus sekundärknapp "Spara som PDF till mäklaren". **Värdet ligger först — en logg utan värde öppnar ingen.**
+
+Sedan årsetikett och trådade poster: en vertikal 1px-linje `#D9CFC4` med en prick per post, `gap: 12px` till innehållet.
+
+**Två posttyper, läsbara utan färg:**
+
+| | Åtgärd (ni gjorde det) | Händelse (det hände huset) |
+|---|---|---|
+| Prick | fylld `#3A5A40`, 10px | tom, `1.5px solid #C4A98A` |
+| Behållare | Papper, radius 18px, `1px solid #DDD2C2` | Fack, radius 10px, `1px solid #EDE4D3` |
+| Innehåll | datum · rum, rubrik Fraunces 17px, belopp 18px/500 + leverantör, pillar för garanti och kvitto, utförarrad med avatar | datum · rum, rubrik 14px/500, "Ingen kostnad · noterat av …" |
+
+## 16 · Karls vy · tilldelat till dig
+
+Vyn för den som **inte** planerar. Överst ett mörkt notiskort (Röst): avatar + "Sara la **Rensa hängrännan** på dig." + "Före hösten · Trädgård · ingen brådska den här veckan". Den sista delen är avsiktlig — den gör att det inte känns som en order.
+
+Därunder Karls Hem: rubrik "Två saker ligger på dig, Karl.", avlastande underrad, det tilldelade som Papper-kort med två knappar — primär "Markera klar" och sekundär **"Inte jag"** (skickar tillbaka till Saras kö; en tilldelning måste kunna lämnas tillbaka utan konflikt).
+
+Nederst en streckad ruta som i klartext säger vad Karl kan göra. Det är enda gången rollerna nämns — i handlingen, inte i inställningarna.
+
+---
+
+# Interaktion och beteende
+
+- **Navigering:** fyra flikar, tillståndet bevaras per flik. Rum är en flik *inuti* Plan, inte en femte huvudflik.
+- **Dumpflödet:** fritext → väntan/sortering (skärm 4) → förslag i Plans kö med streckad ram → godkänns i en klump, inte post för post.
+- **"Inte jag":** tar bort tilldelningen och lägger åtgärden i planerarens kö igen. Ingen bekräftelsedialog.
+- **Bekräftelse:** planen godkänns i en klump. Frågorna om hus och vanor ställs i onboarding, en gång — aldrig igen.
+- **Animationer:** inga utom väntan-spinnern och normala navigeringsövergångar. Appen ska kännas stillsam.
+- **Tomma lägen:** varje lista har ett eget tomt läge som avlastar snarare än instruerar (se skärm 5).
+
+# Tillstånd och data
+
+Minsta datamodell som skärmarna kräver:
+
+- **Hus:** adress, byggår, boyta, ort, rumslista (inne + huskropp)
+- **Person:** namn, initial, avatarfärg, planerare ja/nej, notisinställningar
+- **Åtgärd:** rubrik, motivering, rum, prioritet, insats, tidsuppskattning, förarbetslista, tilldelade personer, avsändare (person eller appen), tillstånd (föreslagen / bekräftad / klar), skapad-datum
+- **Tidslinjepost, typ åtgärd:** datum, rum, rubrik, kostnad, leverantör, garantidatum, kvitto, foton, utförare
+- **Tidslinjepost, typ händelse:** datum, rum, rubrik, noterad av
+- **Rumsfakta:** nyckel, värde, källa/år, garantidatum, känd ja/nej
+
+**Bygg in kostnad, leverantör, garantidatum, kvitto och foton från dag ett.** Garantidatum går inte att rekonstruera i efterhand, och det är hela Tidslinjens värde.
+
+# Designtokens
+
+Se `BYGGREGLER.md` för den fullständiga listan med ytroller. Kort:
+
+**Färger:** `#F5EFE4` bakgrund · `#FDFAF6` papper · `#EDE4D3` ljus ram · `#DDD2C2` ram · `#D9CFC4` starkare ram · `#2C2416` mörk/Röst · `#4A3F35` text · `#7A5E4C` svag text · `#A34E26` terra accent · `#3A5A40` grön/beslut · `#B7D2BC` ljusgrön på mörkt · `#C4A98A` streckad ram · `#7A1F16` fara · `#8A6410` varning
+
+**Radius:** 10px fack · 14px beslut · 18px papper · 999px pill · 40px telefonram (bara i skisserna)
+
+**Typografi:** Fraunces 400 för rubriker och tal · DM Sans 400/500 för allt annat. 24–26px rubrik · 14px bröd · 13px sekundär · 12px meta · 10–11px etikett med 1,5–2px letter-spacing i versaler.
+
+**Spacing:** 4 · 8 · 12 · 16 · 20 · 24
+
+**Träffytor:** allt interaktivt minst 44px. Fokusring `3px solid #A34E26` med `2px` offset.
+
+# Tillgänglighet
+
+Löst i designen: kontrast ≥ 4.5:1, semantiska element, verkliga kryssrutor i `fieldset`, labels på alla fält, 44px träffytor, rem-baserad skalning testad mot 200 % text, färg aldrig som enda bärare.
+
+Måste lösas i kod: `aria-live` på väntan/sortering, fokusfångst i modaler, `aria-current="page"` i navigeringen, `aria-label` på ikonknappar utan text, och att fokus flyttas till rubriken vid skärmbyte.
+
+# Exempeldata
+
+Fast profil, används i alla skärmar. Seeda med exakt detta — se `BYGGREGLER.md` avsnitt 6 för fullständiga värden.
+
+Björkstigen 14, Uppsala · villa från 1974 · 132 m² · Sara (planerar, grön avatar S) och Karl (medlem, terra avatar K).
+
+# Assets
+
+Inga bildfiler. Ikonerna är inline SVG i designfilerna. Fonterna är Fraunces och DM Sans från Google Fonts.
+
+# Filer
+
+- `BYGGREGLER.md` — normativ spec: ytroller, regler, tokens, tillgänglighet, exempeldata
+- `BUILD_PLAN.md` — byggordning i steg, med stoppunkter
+- `design/Husplanen - Nya och förbättrade skärmar.dc.html` — alla 16 skärmar med noter
+- `design/Husplanen - System, WCAG och UX-beslut.dc.html` — systemgrammatik, ikonspråket Vinjett, WCAG-genomgång
+- `design/Husplanen - Designgranskning.dc.html` — den ursprungliga granskningen; bakgrund till varför besluten ser ut som de gör
+- `design/support.js` — runtime som designfilerna behöver för att renderas i webbläsare
