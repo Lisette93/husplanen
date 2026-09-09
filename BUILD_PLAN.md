@@ -13,6 +13,8 @@ Beställaren bygger det här projektet **stegvis och medvetet**. Hon vill hinna 
 
 Om ett steg visar sig kräva ett beslut som inte står i `README.md` eller `BYGGREGLER.md`: **fråga**, gissa inte. Särskilt kring datamodellen.
 
+Gör du ändå ett tekniskt val som inte är specificerat i README/BYGGREGLER (t.ex. hur en komponent struktureras, vilket bibliotek som används för X): motivera kort varför – det ska kunna klistras in i examensarbetets beslutslogg.
+
 Håll varje steg litet nog att gå igenom på en kvart.
 
 ---

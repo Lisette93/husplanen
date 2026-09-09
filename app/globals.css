@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
+/*
+  Designtokens — se BYGGREGLER.md.
+  Färger, radius och typografi är hämtade rakt av från spec:en (avsnitt 1 och 3).
+  Ändra dem här, inte i enskilda komponenter.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Färger */
+  --color-bakgrund: #f5efe4; /* yta: Rum */
+  --color-papper: #fdfaf6; /* yta: Papper */
+  --color-ram-ljus: #ede4d3; /* ram: Fack */
+  --color-ram: #ddd2c2; /* ram: Papper */
+  --color-ram-stark: #d9cfc4; /* starkare ram, t.ex. tidslinjens tråd */
+  --color-mork: #2c2416; /* yta: Röst */
+  --color-text: #4a3f35; /* bröd */
+  --color-text-svag: #7a5e4c; /* sekundärtext */
+  --color-terra: #a34e26; /* accent, etiketter, länkar */
+  --color-gron: #3a5a40; /* yta/aktivt: Beslut */
+  --color-gron-ljus: #b7d2bc; /* ljusgrön på mörk (Röst-)yta */
+  --color-streckad: #c4a98a; /* streckad ram: föreslaget, inte bekräftat */
+  --color-fara: #7a1f16; /* destruktivt */
+  --color-varning: #8a6410; /* avvikelse, försening */
+
+  /* Radius — tre för ytor, en för kontroller, en för pill. Inga andra värden. */
+  --radius-kontroll: 6px; /* kryssrutor, bockar */
+  --radius-fack: 10px; /* rad i en lista */
+  --radius-beslut: 14px; /* knapp, fält */
+  --radius-papper: 18px; /* kort, dialog */
+  --radius-pill: 999px; /* pill, avatar */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bakgrund: var(--color-bakgrund);
+  --color-papper: var(--color-papper);
+  --color-ram-ljus: var(--color-ram-ljus);
+  --color-ram: var(--color-ram);
+  --color-ram-stark: var(--color-ram-stark);
+  --color-mork: var(--color-mork);
+  --color-text: var(--color-text);
+  --color-text-svag: var(--color-text-svag);
+  --color-terra: var(--color-terra);
+  --color-gron: var(--color-gron);
+  --color-gron-ljus: var(--color-gron-ljus);
+  --color-streckad: var(--color-streckad);
+  --color-fara: var(--color-fara);
+  --color-varning: var(--color-varning);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --radius-kontroll: var(--radius-kontroll);
+  --radius-fack: var(--radius-fack);
+  --radius-beslut: var(--radius-beslut);
+  --radius-papper: var(--radius-papper);
+  --radius-pill: var(--radius-pill);
+
+  /* Två typroller: Fraunces för rubrik och tal, DM Sans för allt annat. */
+  --font-sans: var(--font-dm-sans);
+  --font-fraunces: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bakgrund);
+  color: var(--color-text);
 }
