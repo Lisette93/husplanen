@@ -1,0 +1,286 @@
+// Fast exempeldata enligt BYGGREGLER.md §6. Databasschemat är en separat
+// uppgift (README.md, "Utanför det här handoffet") — den här filen är
+// fixturen tills dess.
+import type {
+  Hus,
+  Person,
+  Rum,
+  Atgard,
+  Tidslinjepost,
+  Rumsfakta,
+} from "./types";
+
+export const hus: Hus = {
+  id: "hus-bjorkstigen-14",
+  adress: "Björkstigen 14",
+  ort: "Uppsala",
+  byggar: 1974,
+  boyta: 132,
+  bostadstyp: "villa",
+  byggarsspann: "1950–1975",
+  klimatzon: 3,
+  delningskod: "BJÖRK-14-2F",
+};
+
+export const personer: Person[] = [
+  {
+    id: "sara",
+    namn: "Sara",
+    initial: "S",
+    avatarfarg: "#3A5A40",
+    planerare: true,
+    notiser: true,
+  },
+  {
+    id: "karl",
+    namn: "Karl",
+    initial: "K",
+    avatarfarg: "#A34E26",
+    planerare: false,
+    notiser: true,
+  },
+];
+
+export const rum: Rum[] = [
+  { id: "hall", husId: hus.id, namn: "Hall", grupp: "inne", typ: "hall", vaning: "entreplan" },
+  { id: "vardagsrum", husId: hus.id, namn: "Vardagsrum", grupp: "inne", typ: "vardagsrum", vaning: "entreplan" },
+  { id: "kok", husId: hus.id, namn: "Kök", grupp: "inne", typ: "kok", vaning: "entreplan" },
+  { id: "badrum", husId: hus.id, namn: "Badrum", grupp: "inne", typ: "badrum", vaning: "entreplan" },
+  { id: "sovrum", husId: hus.id, namn: "Sovrum", grupp: "inne", typ: "sovrum", vaning: "overvaning" },
+  { id: "tvattstuga", husId: hus.id, namn: "Tvättstuga", grupp: "inne", typ: "annat", vaning: "kallare" },
+  { id: "tak", husId: hus.id, namn: "Tak", grupp: "huskropp", typ: "utomhus", vaning: "utomhus" },
+  { id: "fasad", husId: hus.id, namn: "Fasad", grupp: "huskropp", typ: "utomhus", vaning: "utomhus" },
+  { id: "dranering", husId: hus.id, namn: "Dränering", grupp: "huskropp", typ: "utomhus", vaning: "utomhus" },
+  { id: "tradgard", husId: hus.id, namn: "Trädgård", grupp: "huskropp", typ: "utomhus", vaning: "utomhus" },
+];
+
+/**
+ * 7 öppna åtgärder, fördelade exakt som BYGGREGLER §6: Kök 2 · Badrum 1 ·
+ * Tvättstuga 1 · Tak 1 · Trädgård 2. "Byta ut diskmaskin" (skärm 2:s exempel)
+ * användes medvetet INTE här — BYGGREGLER:s Tidslinje loggar redan en ny
+ * diskmaskin som köpt och klar (18 mars), så samma åtgärd kan inte samtidigt
+ * vara öppen. Steg 5 får välja annan exempeltext för den skärmen, eller
+ * återanvända denna med ny motivering.
+ */
+export const atgarder: Atgard[] = [
+  {
+    id: "atgard-kok-flakt",
+    rubrik: "Serva köksfläkten",
+    motivering:
+      "Fläkten drar sämre än den ska och fettfiltren är antagligen igensatta. Kolfiltret bör bytas innan det slutar rena luften helt.",
+    rumId: "kok",
+    prioritet: "Kan vänta",
+    insats: "Medel insats",
+    tidsuppskattning: "2–3 timmar",
+    forarbetslista: ["Stäng av strömmen till fläkten", "Ta ner och blötlägg fettfiltren", "Beställ nytt kolfilter"],
+    tilldeladePersonIds: ["sara", "karl"],
+    avsandare: { typ: "app" },
+    tillstand: "bekraftad",
+    skapadDatum: "2026-04-02",
+  },
+  {
+    id: "atgard-badrum-kran",
+    rubrik: "Kranen i badrummet droppar",
+    motivering: "Droppande kran ger fuktskador i skåpet under.",
+    rumId: "badrum",
+    prioritet: "Gör snart",
+    insats: "Liten insats",
+    tidsuppskattning: "30 min",
+    forarbetslista: [],
+    tilldeladePersonIds: [],
+    avsandare: { typ: "person", personId: "karl" },
+    tillstand: "foreslagen",
+    skapadDatum: "2026-06-14",
+  },
+  {
+    id: "atgard-tvattstuga-slang",
+    rubrik: "Byt tilloppsslang till tvättmaskinen",
+    motivering: "Gamla slangar kan spricka och orsaka vattenskador.",
+    rumId: "tvattstuga",
+    prioritet: "Kan vänta",
+    insats: "Liten insats",
+    tidsuppskattning: "30 min",
+    forarbetslista: [],
+    tilldeladePersonIds: ["sara"],
+    avsandare: { typ: "app" },
+    tillstand: "bekraftad",
+    skapadDatum: "2026-04-20",
+  },
+  {
+    id: "atgard-tak-lacka",
+    rubrik: "Takläcka vid skorsten",
+    motivering: "Vatteninträngning vid skorstenen kan ge fuktskador. Taket går före de andra projekten.",
+    rumId: "tak",
+    prioritet: "Gör snart",
+    insats: "Stor insats",
+    tidsuppskattning: "En dag",
+    forarbetslista: [],
+    tilldeladePersonIds: ["sara"],
+    avsandare: { typ: "app" },
+    tillstand: "bekraftad",
+    skapadDatum: "2026-05-01",
+  },
+  {
+    id: "atgard-tradgard-hangranna",
+    rubrik: "Rensa hängrännan",
+    motivering: "Fulla hängrännor kan svämma över och tränga in vid grunden. Bra att göra före höstregnen.",
+    rumId: "tradgard",
+    prioritet: "Gör snart",
+    insats: "Liten insats",
+    tidsuppskattning: "20 min",
+    forarbetslista: [],
+    tilldeladePersonIds: [],
+    avsandare: { typ: "person", personId: "karl" },
+    tillstand: "foreslagen",
+    skapadDatum: "2026-06-14",
+  },
+  {
+    id: "atgard-tradgard-dranering",
+    rubrik: "Dränering runt huset",
+    motivering: "Resten av husets dränering är inte gjord än — bra att slutföra nu när grävmaskinen ändå varit här.",
+    rumId: "tradgard",
+    prioritet: "Gör snart",
+    insats: "Stor insats",
+    tidsuppskattning: "En dag",
+    forarbetslista: [],
+    tilldeladePersonIds: ["sara"],
+    avsandare: { typ: "app" },
+    tillstand: "bekraftad",
+    skapadDatum: "2026-05-13",
+  },
+  {
+    id: "atgard-kok-blandare",
+    rubrik: "Byt packning i diskbänksblandaren",
+    motivering: "En droppande blandare kan dra in vatten i bänkskivan över tid.",
+    rumId: "kok",
+    prioritet: "Kan vänta",
+    insats: "Liten insats",
+    tidsuppskattning: "30 min",
+    forarbetslista: [],
+    tilldeladePersonIds: [],
+    avsandare: { typ: "app" },
+    tillstand: "foreslagen",
+    skapadDatum: "2026-06-14",
+  },
+];
+
+/**
+ * BYGGREGLER §6: "Summa i år: 31 800 kr, 3 garantier löper." Endast de tre
+ * 2026-daterade posterna räknas mot "i år" (28 400 + 3 400 = 31 800 kr).
+ * De tre garantierna (2036, 2028, 2027) sträcker sig över hela historiken,
+ * inte bara 2026 — annars saknas två av de tre.
+ */
+export const tidslinjeposter: Tidslinjepost[] = [
+  {
+    id: "tp-dranering-vastra",
+    typ: "atgard",
+    datum: "2026-05-12",
+    rumId: "tradgard",
+    rubrik: "Dränering västra sidan",
+    kostnad: 28400,
+    leverantor: "Uppsala Mark & Grund",
+    garantidatum: "2036",
+    kvitto: true,
+    foton: 2,
+    utforarePersonId: "karl",
+    kalla: "manuell",
+  },
+  {
+    id: "tp-vattenmatare",
+    typ: "handelse",
+    datum: "2026-04-04",
+    rumId: "fasad",
+    rubrik: "Vattenmätaren byttes av kommunen",
+    noteradAvPersonId: "sara",
+  },
+  {
+    id: "tp-diskmaskin",
+    typ: "atgard",
+    datum: "2026-03-18",
+    rumId: "kok",
+    rubrik: "Ny diskmaskin",
+    kostnad: 3400,
+    leverantor: "Elgiganten",
+    garantidatum: "2028",
+    kvitto: true,
+    foton: 0,
+    utforarePersonId: "karl",
+    kalla: "manuell",
+  },
+  {
+    id: "tp-golvbrunn",
+    typ: "atgard",
+    datum: "2025-09-10",
+    rumId: "tvattstuga",
+    rubrik: "Golvbrunnen kontrollerad",
+    kostnad: 900,
+    leverantor: "Uppsala VVS",
+    garantidatum: null,
+    kvitto: true,
+    foton: 0,
+    utforarePersonId: "sara",
+    kalla: "manuell",
+  },
+  {
+    id: "tp-tvattmaskin",
+    typ: "atgard",
+    datum: "2025-01-15",
+    rumId: "tvattstuga",
+    rubrik: "Ny tvättmaskin",
+    kostnad: 6200,
+    leverantor: "Elgiganten",
+    garantidatum: "2027",
+    kvitto: true,
+    foton: 0,
+    utforarePersonId: "karl",
+    kalla: "manuell",
+  },
+];
+
+export const rumsfakta: Rumsfakta[] = [
+  {
+    id: "fakta-badrum-renoverat",
+    rumId: "badrum",
+    nyckel: "Renoverat",
+    varde: "Våren 2018",
+    kallaEllerAr: "Uppsala Kakel & Bad",
+    garantidatum: null,
+    kand: true,
+  },
+  {
+    id: "fakta-badrum-blandare",
+    rumId: "badrum",
+    nyckel: "Blandare",
+    varde: "Grohe Eurosmart",
+    kallaEllerAr: null,
+    garantidatum: "2027",
+    kand: true,
+  },
+  {
+    id: "fakta-badrum-golvvarme",
+    rumId: "badrum",
+    nyckel: "Golvvärme",
+    varde: "El",
+    kallaEllerAr: null,
+    garantidatum: null,
+    kand: true,
+  },
+  {
+    id: "fakta-badrum-golvbrunn",
+    rumId: "badrum",
+    nyckel: "Golvbrunn",
+    varde: "Kontrollerad 2019",
+    kallaEllerAr: "2019",
+    garantidatum: null,
+    kand: true,
+  },
+  {
+    id: "fakta-badrum-ventilation",
+    rumId: "badrum",
+    nyckel: "Ventilation",
+    varde: null,
+    kallaEllerAr: null,
+    garantidatum: null,
+    kand: false,
+  },
+];

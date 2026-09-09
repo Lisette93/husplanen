@@ -1,0 +1,171 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Papper } from "@/components/ui/Papper";
+import { Beslut } from "@/components/ui/Beslut";
+import { Avatar } from "@/components/ui/Avatar";
+import { getOppnaAtgarder, getPerson, getRumById } from "@/lib/data";
+import type { Atgard, Prioritet } from "@/lib/types";
+
+const PRIORITETSORDNING: Prioritet[] = ["Gör snart", "Kan vänta"];
+
+function avsandarrad(atgard: Atgard): string {
+  if (atgard.avsandare.typ === "app") return "Husplanen föreslår";
+  const person = getPerson(atgard.avsandare.personId);
+  return `${person?.namn ?? "Någon"} la till · igår`;
+}
+
+function avsandaravatar(atgard: Atgard) {
+  if (atgard.avsandare.typ === "app") {
+    return <Avatar initial="H" farg="#2C2416" />;
+  }
+  const person = getPerson(atgard.avsandare.personId);
+  return <Avatar initial={person?.initial ?? "?"} farg={person?.avatarfarg ?? "#7A5E4C"} />;
+}
+
+function ForslagskortExpanderat({ atgard, onBekrafta }: { atgard: Atgard; onBekrafta: () => void }) {
+  const rum = getRumById(atgard.rumId);
+  return (
+    <Papper variant="streckad" className="mb-2 flex flex-col">
+      <div className="mb-2 flex items-center gap-2">
+        {avsandaravatar(atgard)}
+        <span className="text-[11px] font-medium uppercase tracking-[1px] text-text-svag">
+          {avsandarrad(atgard)}
+        </span>
+      </div>
+      <p className="mb-1.5 font-fraunces text-lg text-mork">{atgard.rubrik}</p>
+      <p className="mb-3 text-[13px] leading-normal text-text">
+        <strong className="text-mork">Därför:</strong> {atgard.motivering} Husplanen föreslår{" "}
+        {rum?.namn} · {atgard.prioritet}.
+      </p>
+      <div className="flex gap-2">
+        <Beslut variant="primar" className="flex-1" onClick={onBekrafta}>
+          Bekräfta
+        </Beslut>
+        <Beslut variant="sekundar" className="px-[18px]">
+          Ändra
+        </Beslut>
+      </div>
+    </Papper>
+  );
+}
+
+function ForslagsradKompakt({ atgard, onBekrafta }: { atgard: Atgard; onBekrafta: () => void }) {
+  const rum = getRumById(atgard.rumId);
+  return (
+    <Papper
+      as="button"
+      variant="streckad"
+      className="mb-2 flex w-full items-center gap-3 text-left"
+      onClick={onBekrafta}
+    >
+      {avsandaravatar(atgard)}
+      <span className="flex-1">
+        <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
+        <span className="block text-xs text-text-svag">
+          {rum?.namn} · {atgard.prioritet}
+        </span>
+      </span>
+      <span aria-hidden="true" className="px-1 text-lg text-text-svag">
+        ›
+      </span>
+    </Papper>
+  );
+}
+
+function BekraftadRad({ atgard }: { atgard: Atgard }) {
+  const rum = getRumById(atgard.rumId);
+  const tilldelad = atgard.tilldeladePersonIds.map((id) => getPerson(id)?.namn).filter(Boolean);
+
+  return (
+    <Link href={`/plan/${atgard.id}`} className="mb-2 block">
+    <Papper className="flex items-start gap-3 border-none">
+      <span className="mt-1.5 h-[9px] w-[9px] shrink-0 rounded-pill bg-terra" />
+      <span className="flex-1">
+        <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
+        <span className="flex items-center justify-between">
+          <span className="text-xs text-text-svag">
+            {atgard.prioritet} · {rum?.namn}
+          </span>
+          {atgard.tilldeladePersonIds[0] && (
+            <Avatar
+              initial={getPerson(atgard.tilldeladePersonIds[0])?.initial ?? "?"}
+              farg={getPerson(atgard.tilldeladePersonIds[0])?.avatarfarg ?? "#7A5E4C"}
+            />
+          )}
+        </span>
+      </span>
+      <span className="sr-only">{tilldelad.join(" och ")}</span>
+    </Papper>
+    </Link>
+  );
+}
+
+export function AtgarderFlik() {
+  const [atgarder, setAtgarder] = useState<Atgard[]>(() => getOppnaAtgarder());
+  const [visaAlla, setVisaAlla] = useState(false);
+
+  function bekrafta(id: string) {
+    setAtgarder((forra) =>
+      forra.map((a) => (a.id === id ? { ...a, tillstand: "bekraftad" } : a)),
+    );
+  }
+
+  const foreslagna = atgarder.filter((a) => a.tillstand === "foreslagen");
+  const bekraftade = atgarder.filter((a) => a.tillstand === "bekraftad");
+  const dolda = Math.max(foreslagna.length - 2, 0);
+
+  return (
+    <div className="flex flex-1 flex-col">
+      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
+        Alla rum
+      </div>
+      <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder.</h2>
+      <p className="mb-5 text-[13px] text-text-svag">
+        {bekraftade.length} planerade · {foreslagna.length} väntar på dig
+      </p>
+
+      {foreslagna.length > 0 && (
+        <>
+          <div className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            Väntar på bekräftelse
+          </div>
+          <ForslagskortExpanderat atgard={foreslagna[0]} onBekrafta={() => bekrafta(foreslagna[0].id)} />
+          {foreslagna[1] && (
+            <ForslagsradKompakt atgard={foreslagna[1]} onBekrafta={() => bekrafta(foreslagna[1].id)} />
+          )}
+          {!visaAlla && dolda > 0 && (
+            <button
+              className="mb-3 min-h-[44px] py-2.5 text-left text-sm font-medium text-terra"
+              onClick={() => setVisaAlla(true)}
+            >
+              {dolda === 1 ? "Visa den tredje →" : `Visa ${dolda} till →`}
+            </button>
+          )}
+          {visaAlla &&
+            foreslagna
+              .slice(2)
+              .map((atgard) => (
+                <ForslagsradKompakt key={atgard.id} atgard={atgard} onBekrafta={() => bekrafta(atgard.id)} />
+              ))}
+        </>
+      )}
+
+      {PRIORITETSORDNING.map((prioritet) => {
+        const grupp = bekraftade.filter((a) => a.prioritet === prioritet);
+        if (grupp.length === 0) return null;
+        return (
+          <div key={prioritet}>
+            <div className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+              {prioritet}
+            </div>
+            {grupp.map((atgard) => (
+              <BekraftadRad key={atgard.id} atgard={atgard} />
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

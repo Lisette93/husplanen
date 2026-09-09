@@ -1,0 +1,116 @@
+// Datamodell enligt README.md ("Tillstånd och data") och BYGGREGLER.md §6.
+
+export type Bostadstyp = "villa" | "radhus" | "lagenhet";
+
+export type Byggarsspann =
+  | "Före 1950"
+  | "1950–1975"
+  | "1976–1990"
+  | "1991–2005"
+  | "Efter 2005";
+
+export type Klimatzon = 1 | 2 | 3 | 4;
+
+export type Hus = {
+  id: string;
+  adress: string;
+  ort: string;
+  byggar: number;
+  boyta: number;
+  bostadstyp: Bostadstyp;
+  byggarsspann: Byggarsspann;
+  klimatzon: Klimatzon;
+  delningskod: string;
+};
+
+export type Person = {
+  id: string;
+  namn: string;
+  initial: string;
+  avatarfarg: string;
+  planerare: boolean;
+  /** Minimal stub tills en skärm kräver mer detaljerade notisinställningar. */
+  notiser: boolean;
+};
+
+export type RumsGrupp = "inne" | "huskropp";
+
+export type RumsTyp =
+  | "kok"
+  | "badrum"
+  | "sovrum"
+  | "vardagsrum"
+  | "hall"
+  | "utomhus"
+  | "garage"
+  | "annat";
+
+export type Vaning = "entreplan" | "overvaning" | "kallare" | "utomhus";
+
+export type Rum = {
+  id: string;
+  husId: string;
+  namn: string;
+  grupp: RumsGrupp;
+  typ: RumsTyp;
+  vaning: Vaning;
+};
+
+export type Prioritet = "Gör snart" | "Kan vänta";
+export type Insats = "Liten insats" | "Medel insats" | "Stor insats";
+export type AtgardTillstand = "foreslagen" | "bekraftad" | "klar";
+
+export type Avsandare = { typ: "person"; personId: string } | { typ: "app" };
+
+export type Atgard = {
+  id: string;
+  rubrik: string;
+  motivering: string;
+  rumId: string;
+  prioritet: Prioritet;
+  insats: Insats;
+  tidsuppskattning: string;
+  forarbetslista: string[];
+  tilldeladePersonIds: string[];
+  avsandare: Avsandare;
+  tillstand: AtgardTillstand;
+  skapadDatum: string;
+};
+
+type TidslinjepostBas = {
+  id: string;
+  datum: string;
+  rumId: string;
+  rubrik: string;
+};
+
+export type TidslinjepostAtgard = TidslinjepostBas & {
+  typ: "atgard";
+  kostnad: number | null;
+  leverantor: string | null;
+  garantidatum: string | null;
+  kvitto: boolean;
+  foton: number;
+  utforarePersonId: string | null;
+  kalla: "uppgift" | "manuell";
+  /** Satt när kalla === "uppgift". */
+  atgardId?: string;
+};
+
+export type TidslinjepostHandelse = TidslinjepostBas & {
+  typ: "handelse";
+  noteradAvPersonId: string;
+};
+
+export type Tidslinjepost = TidslinjepostAtgard | TidslinjepostHandelse;
+
+export type Rumsfakta = {
+  id: string;
+  rumId: string;
+  nyckel: string;
+  /** null när kand är false — okänt värde, visas streckat med "Fyll i". */
+  varde: string | null;
+  kallaEllerAr: string | null;
+  garantidatum: string | null;
+  kand: boolean;
+};

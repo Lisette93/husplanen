@@ -92,7 +92,13 @@ De här delarna är separata backend- och integrationsuppgifter och ingår **int
 - **AI-kategoriseringen** — anropet som tolkar fritextdumpen till strukturerade förslag. Stubba med fasta svar.
 - **Moodboard-generering** (DALL-E) — finns inte i någon skärm.
 
-## 8 · UX-beslut som påverkar bygget
+## 8 · Skärmstorlek — beslutat
+
+Ingen desktop-omdesign. Husplanen är en PWA byggd för mobil användning; research och personas (Simon, Karin) är genomgående mobila scenarier. Ingen responsiv layout med kolumner, sidopaneler eller breddad navigering ska byggas för större skärmar.
+
+På bredare vyer (desktop, surfplatta i liggande läge): centrera den mobila 320–390px-vyn horisontellt, med `background: #EDE4D3` (eller motsvarande neutral yta) runt om. Ingen innehållslogik ändras — samma komponenter, samma flöden, bara centrerade i en fast bredd.
+
+## 9 · UX-beslut som påverkar bygget
 
 - **Bekräftelsebördan bort.** Frågorna om hus och vanor ställs i onboarding, en gång. Planen godkänns i en klump, inte post för post.
 - **Behörigheter finns inte.** Bara ansvar (vem gör vad) och notiser (vem vill veta). Ingen rollmodell, inga rättighetsnivåer.
