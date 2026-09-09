@@ -91,6 +91,20 @@ Varje steg ska komma förifyllt utifrån föregående. Steg 19 kräver ett val i
 
 **Klart när:** hela vägen från tom app till en plan fungerar, och det går att backa mellan stegen utan att tappa svar.
 
+## Steg 9.5 · AI-kategorisering (riktig, inte fejkad)
+
+Hittills har Plan-kön (skärm 1) och väntan/sorterings-skärmen (skärm 4) byggts med fast exempeldata. Det här steget kopplar in den faktiska modellen så dumptexten faktiskt blir tolkad, inte bara animerad.
+
+Bygg en server-side API-route (t.ex. app/api/parse-dump/route.ts) som tar emot fritexten från skärm 3, skickar den till Claude API (Haiku-modellen räcker gott för den här klassificeringsuppgiften — billigt och tillräckligt), och får tillbaka ett strukturerat JSON-svar: en lista av föreslagna uppgifter, var och en med rum, prioritet och en kort motivering ("Därför:"-texten på förslagskortet).
+
+API-nyckeln ligger i .env.local, aldrig i klientkod. Väntan/sorterings-skärmens aria-live-steg ska spegla riktiga skeenden i anropet (t.ex. "Läser igenom...", "Föreslår rum...", "Sätter prioritet...") snarare än en tidsstyrd animation.
+
+Ersätt fejkdatan i Plan-kön med de riktiga förslagen — de ska fortfarande visas i streckad ram tills de bekräftas i klump, precis som innan.
+
+Klart när: en riktig fritextdump (t.ex. "kranen droppar, måla om staket, byta filter i ventilationen") går igenom hela kedjan — skickas till modellen, kommer tillbaka som strukturerade förslag, och landar i kön med rätt rum/prioritet/motivering, utan fejkdata kvar någonstans i flödet.
+
+Stoppunkt. Testa prompten mot minst 5–6 olika dumptexter innan du går vidare — inklusive korta (en sak), långa (åtta saker på en rad), och tvetydiga ("fixa lampan" utan rumsangivelse). Om modellen konsekvent gissar fel på något mönster, justera prompten här — inte i efterhand när UI:t redan är byggt runt fel antagande.
+
 ## Steg 10 · Tillgänglighetspasset
 
 Fokusfångst i modaler, fokus till rubrik vid skärmbyte, `aria-label` på ikonknappar, genomgång med tangentbord och skärmläsare, test mot 200 % textstorlek.
