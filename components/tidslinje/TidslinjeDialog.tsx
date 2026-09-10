@@ -1,0 +1,140 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Dialog } from "@/components/ui/Dialog";
+import { Beslut } from "@/components/ui/Beslut";
+import { formateraDagOchManad } from "@/lib/data";
+import { useRumData } from "@/lib/RumDataContext";
+import type { Atgard } from "@/lib/types";
+
+type TidslinjeDialogProps = {
+  atgard: Atgard;
+  open: boolean;
+  onClose: () => void;
+};
+
+/** Skärm 23 — visas direkt efter klarmarkering. Blockerar aldrig själva markeringen. */
+export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps) {
+  const { laggTillTidslinjepost } = useRumData();
+  const sparaKnappRef = useRef<HTMLButtonElement>(null);
+
+  const [kostnad, setKostnad] = useState("");
+  const [leverantor, setLeverantor] = useState("");
+  const [kvitto, setKvitto] = useState(false);
+  const [garantiAktiv, setGarantiAktiv] = useState(false);
+  const [garantiAr, setGarantiAr] = useState("");
+
+  function nollstall() {
+    setKostnad("");
+    setLeverantor("");
+    setKvitto(false);
+    setGarantiAktiv(false);
+    setGarantiAr("");
+  }
+
+  function spara() {
+    const nu = new Date();
+    laggTillTidslinjepost({
+      typ: "atgard",
+      datum: nu.toISOString().slice(0, 10),
+      rumId: atgard.rumId,
+      rubrik: atgard.rubrik,
+      kostnad: kostnad ? Number(kostnad) : null,
+      leverantor: leverantor.trim() || null,
+      garantidatum: garantiAktiv && garantiAr ? garantiAr : null,
+      kvitto,
+      foton: 0,
+      utforarePersonId: null,
+      kalla: "uppgift",
+      atgardId: atgard.id,
+    });
+    nollstall();
+    onClose();
+  }
+
+  function hoppaOver() {
+    nollstall();
+    onClose();
+  }
+
+  return (
+    <Dialog open={open} onClose={hoppaOver} title="Lägg till i Tidslinjen?" initialFocusRef={sparaKnappRef}>
+      <div className="mb-2.5 flex items-center gap-2">
+        <span className="flex h-[22px] w-[22px] items-center justify-center rounded-pill bg-gron text-[11px] text-bakgrund">
+          ✓
+        </span>
+        <span className="text-[11px] font-medium uppercase tracking-[1.5px] text-gron">
+          Klart · {formateraDagOchManad(new Date())}
+        </span>
+      </div>
+      <p className="mb-4 text-[13.5px] leading-normal text-text">
+        Om du fyller i det nu har ni det kvar när garantin ska användas — eller när huset ska säljas.
+      </p>
+
+      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+        Vad kostade det?
+      </label>
+      <div className="mb-2.5 flex min-h-[48px] items-center justify-between rounded-beslut border border-ram px-[14px]">
+        <input
+          type="number"
+          min={0}
+          inputMode="numeric"
+          placeholder="0"
+          value={kostnad}
+          onChange={(event) => setKostnad(event.target.value)}
+          className="w-full bg-transparent text-[15px] text-mork placeholder:text-streckad focus:outline-none"
+        />
+        <span className="text-[13px] text-text-svag">kr</span>
+      </div>
+
+      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+        Vem gjorde det?
+      </label>
+      <input
+        type="text"
+        placeholder="Firma eller ni själva"
+        value={leverantor}
+        onChange={(event) => setLeverantor(event.target.value)}
+        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-ram px-[14px] text-sm text-mork placeholder:text-streckad focus:outline-none"
+      />
+
+      <div className="mb-4 flex gap-2">
+        <button
+          onClick={() => setKvitto((forra) => !forra)}
+          className={`min-h-[44px] flex-1 rounded-pill border-[1.5px] border-dashed text-[13px] font-medium ${
+            kvitto ? "border-gron text-gron" : "border-streckad text-terra"
+          }`}
+        >
+          {kvitto ? "✓ Kvitto" : "+ Kvitto"}
+        </button>
+        {garantiAktiv ? (
+          <input
+            type="text"
+            inputMode="numeric"
+            placeholder="År"
+            autoFocus
+            value={garantiAr}
+            onChange={(event) => setGarantiAr(event.target.value)}
+            className="min-h-[44px] flex-1 rounded-pill border-[1.5px] border-gron px-3 text-center text-[13px] text-mork focus:outline-none"
+          />
+        ) : (
+          <button
+            onClick={() => setGarantiAktiv(true)}
+            className="min-h-[44px] flex-1 rounded-pill border-[1.5px] border-dashed border-streckad text-[13px] font-medium text-terra"
+          >
+            + Garanti
+          </button>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <Beslut ref={sparaKnappRef} variant="primar" className="min-h-[48px] text-[14.5px]" onClick={spara}>
+          Spara i Tidslinjen
+        </Beslut>
+        <button onClick={hoppaOver} className="min-h-[44px] text-[13.5px] text-text-svag">
+          Hoppa över — bara markera klart
+        </button>
+      </div>
+    </Dialog>
+  );
+}

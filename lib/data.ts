@@ -112,6 +112,18 @@ function manadFranDatum(datum: string): string {
   return MANADSNAMN[manadIndex] ?? datum;
 }
 
+/** "14 juni" — används av skärm 23:s "Klart · …"-etikett. */
+export function formateraDagOchManad(datum: Date): string {
+  return `${datum.getDate()} ${MANADSNAMN[datum.getMonth()]}`;
+}
+
+/** "12 maj" respektive "18 mars" — Tidslinjens postdatum (skärm 15). */
+export function formateraTidslinjedatum(datum: string): string {
+  const dag = Number.parseInt(datum.slice(8, 10), 10);
+  const manad = manadFranDatum(datum);
+  return Number.isNaN(dag) ? manad : `${dag} ${manad}`;
+}
+
 /** En "för gammal"-tröskel (BYGGREGLER §3: varningsfärg på inaktuella fakta). */
 export function faktaArForGammal(fakta: Rumsfakta, referensAr = 2026): boolean {
   if (!fakta.kallaEllerAr) return false;

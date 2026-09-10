@@ -10,6 +10,10 @@ export type NyttRumIndata = {
   vaning: Vaning;
 };
 
+/** Distribuerar Omit över unionen så varje varupptyps egna fält behålls. */
+type UtanId<T> = T extends Tidslinjepost ? Omit<T, "id"> : never;
+export type NyTidslinjepost = UtanId<Tidslinjepost>;
+
 type RumDataContextValue = {
   rum: Rum[];
   atgarder: Atgard[];
@@ -22,6 +26,7 @@ type RumDataContextValue = {
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
+  laggTillTidslinjepost: (post: NyTidslinjepost) => void;
 };
 
 const RumDataContext = createContext<RumDataContextValue | null>(null);
@@ -108,6 +113,11 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       };
     }
 
+    function laggTillTidslinjepost(post: NyTidslinjepost) {
+      const id = `tp-${Math.random().toString(36).slice(2, 9)}`;
+      setTidslinjeposter((forra) => [{ ...post, id } as Tidslinjepost, ...forra]);
+    }
+
     return {
       rum,
       atgarder,
@@ -120,6 +130,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       flyttaAtgard,
       flyttaAlltFranRum,
       raknaRumskopplingar,
+      laggTillTidslinjepost,
     };
   }, [rum, atgarder, tidslinjeposter]);
 

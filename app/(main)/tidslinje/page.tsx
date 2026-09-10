@@ -1,8 +1,154 @@
-export default function TidslinjePage() {
+"use client";
+
+import Link from "next/link";
+import { Papper } from "@/components/ui/Papper";
+import { Fack } from "@/components/ui/Fack";
+import { Avatar } from "@/components/ui/Avatar";
+import {
+  getPerson,
+  getRumById,
+  getAktuellPerson,
+  getSummaSpenderat,
+  getAktivaGarantier,
+  formateraTidslinjedatum,
+} from "@/lib/data";
+import { useRumData } from "@/lib/RumDataContext";
+import type { Tidslinjepost } from "@/lib/types";
+
+const REFERENSAR = 2026;
+
+function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
+  const rum = getRumById(post.rumId);
+
+  if (post.typ === "handelse") {
+    const noterare = getPerson(post.noteradAvPersonId);
+    return (
+      <Fack className="mb-3 flex-col items-start gap-0 py-3">
+        <div className="mb-0.5 text-[11px] text-text-svag">
+          {formateraTidslinjedatum(post.datum)} · {rum?.namn}
+        </div>
+        <div className="text-sm font-medium text-mork">{post.rubrik}</div>
+        <div className="mt-1 text-xs text-text-svag">
+          Ingen kostnad · noterat av {noterare?.namn ?? "någon"}
+        </div>
+      </Fack>
+    );
+  }
+
+  const utforare = post.utforarePersonId ? getPerson(post.utforarePersonId) : undefined;
+
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
-      <h1 className="font-fraunces text-2xl text-text">Tidslinje</h1>
-      <p className="text-sm text-text-svag">Kommer i ett senare steg.</p>
+    <Papper className="mb-3">
+      <div className="mb-1 text-[11px] text-text-svag">
+        {formateraTidslinjedatum(post.datum)} · {rum?.namn}
+      </div>
+      <div className="mb-2 font-fraunces text-[17px] text-mork">{post.rubrik}</div>
+      {post.kostnad !== null && (
+        <div className="mb-2.5 flex items-baseline gap-2">
+          <span className="text-[18px] font-medium text-mork">{post.kostnad.toLocaleString("sv-SE")} kr</span>
+          {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
+        </div>
+      )}
+      {(post.garantidatum || post.kvitto || post.foton > 0) && (
+        <div className="mb-2.5 flex flex-wrap gap-1.5">
+          {post.garantidatum && (
+            <span className="rounded-pill border-[1.5px] border-gron px-[10px] py-[4px] text-[11.5px] text-gron">
+              Garanti till {post.garantidatum}
+            </span>
+          )}
+          {(post.kvitto || post.foton > 0) && (
+            <span className="rounded-pill bg-ram-ljus px-[10px] py-[4px] text-[11.5px] text-text">
+              {[post.kvitto && "Kvitto", post.foton > 0 && `${post.foton} foton`].filter(Boolean).join(" · ")}
+            </span>
+          )}
+        </div>
+      )}
+      {utforare && (
+        <div className="flex items-center gap-2 border-t border-ram-ljus pt-2.5">
+          <Avatar initial={utforare.initial} farg={utforare.avatarfarg} />
+          <span className="text-xs text-text-svag">{utforare.namn} höll i den</span>
+        </div>
+      )}
+    </Papper>
+  );
+}
+
+export default function TidslinjePage() {
+  const { tidslinjeposter } = useRumData();
+  const viewer = getAktuellPerson();
+  const summa = getSummaSpenderat(REFERENSAR);
+  const antalGarantier = getAktivaGarantier(REFERENSAR).length;
+
+  const sorterade = [...tidslinjeposter].sort((a, b) => (a.datum < b.datum ? 1 : -1));
+  const arGrupper = new Map<string, Tidslinjepost[]>();
+  for (const post of sorterade) {
+    const ar = post.datum.slice(0, 4);
+    if (!arGrupper.has(ar)) arGrupper.set(ar, []);
+    arGrupper.get(ar)!.push(post);
+  }
+
+  return (
+    <main className="relative flex flex-1 flex-col px-5 pt-6 pb-4">
+      <div className="mb-4 flex items-center justify-between">
+        <span className="font-fraunces text-[15px] text-mork">Husplanen</span>
+        <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
+      </div>
+      <h1 className="mb-4 font-fraunces text-[25px] leading-tight text-mork">
+        Vad ni har gjort
+        <br />
+        med huset.
+      </h1>
+
+      <Papper className="mb-5">
+        <div className="mb-3.5 flex gap-5">
+          <div>
+            <div className="font-fraunces text-2xl text-mork">{summa.toLocaleString("sv-SE")} kr</div>
+            <div className="text-xs text-text-svag">Lagt på huset i år</div>
+          </div>
+          <div>
+            <div className="font-fraunces text-2xl text-mork">{antalGarantier}</div>
+            <div className="text-xs text-text-svag">garantier löper</div>
+          </div>
+        </div>
+        <button className="min-h-[44px] w-full rounded-beslut border-[1.5px] border-streckad text-[13.5px] text-text">
+          Spara som PDF till mäklaren
+        </button>
+      </Papper>
+
+      {[...arGrupper.entries()].map(([ar, poster]) => (
+        <div key={ar}>
+          <div className="mb-2.5 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            {ar}
+          </div>
+          {poster.map((post, index) => (
+            <div key={post.id} className="flex gap-3">
+              <div className="flex flex-col items-center pt-1.5">
+                <span
+                  className={
+                    post.typ === "atgard"
+                      ? "h-[10px] w-[10px] shrink-0 rounded-pill bg-gron"
+                      : "h-[10px] w-[10px] shrink-0 rounded-pill border-[1.5px] border-streckad bg-bakgrund"
+                  }
+                />
+                {index < poster.length - 1 && (
+                  <span className="mt-1 w-px flex-1 bg-ram-stark" />
+                )}
+              </div>
+              <div className="flex-1">
+                <TidslinjepostRad post={post} />
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+
+      <Link
+        href="/tidslinje/ny"
+        aria-label="Lägg till manuellt"
+        className="fixed bottom-24 right-5 flex h-14 w-14 items-center justify-center rounded-pill bg-gron text-2xl text-bakgrund shadow-[0_8px_20px_rgba(0,0,0,.25)]"
+      >
+        +
+      </Link>
     </main>
   );
 }

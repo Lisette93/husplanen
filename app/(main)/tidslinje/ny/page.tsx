@@ -1,0 +1,240 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { Beslut } from "@/components/ui/Beslut";
+import { useRumData } from "@/lib/RumDataContext";
+
+type Posttyp = "atgard" | "handelse";
+
+export default function NyTidslinjepostPage() {
+  const router = useRouter();
+  const sokparametrar = useSearchParams();
+  const { rum, laggTillTidslinjepost } = useRumData();
+  const forvaldRum = sokparametrar.get("rum");
+
+  const [typ, setTyp] = useState<Posttyp>("atgard");
+  const [rubrik, setRubrik] = useState("");
+  const [manad, setManad] = useState("");
+  const [rumId, setRumId] = useState(forvaldRum && rum.some((r) => r.id === forvaldRum) ? forvaldRum : rum[0]?.id ?? "");
+  const [kostnad, setKostnad] = useState("");
+  const [garantiAktiv, setGarantiAktiv] = useState(false);
+  const [garantiAr, setGarantiAr] = useState("");
+  const [kvitto, setKvitto] = useState(false);
+  const [foto, setFoto] = useState(false);
+
+  const giltigt = rubrik.trim().length > 0;
+
+  function sparaPosten() {
+    if (!giltigt) return;
+    const datum = manad || new Date().toISOString().slice(0, 7);
+
+    if (typ === "handelse") {
+      laggTillTidslinjepost({
+        typ: "handelse",
+        datum,
+        rumId,
+        rubrik: rubrik.trim(),
+        noteradAvPersonId: "sara",
+      });
+    } else {
+      laggTillTidslinjepost({
+        typ: "atgard",
+        datum,
+        rumId,
+        rubrik: rubrik.trim(),
+        kostnad: kostnad ? Number(kostnad) : null,
+        leverantor: null,
+        garantidatum: garantiAktiv && garantiAr ? garantiAr : null,
+        kvitto,
+        foton: foto ? 1 : 0,
+        utforarePersonId: null,
+        kalla: "manuell",
+      });
+    }
+    router.push(forvaldRum ? `/plan/rum/${forvaldRum}` : "/tidslinje");
+  }
+
+  return (
+    <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
+      <div className="mb-4.5 flex items-center justify-between">
+        <Link
+          href={forvaldRum ? `/plan/rum/${forvaldRum}` : "/tidslinje"}
+          className="min-h-[44px] py-3 text-[13px] text-text-svag"
+        >
+          Avbryt
+        </Link>
+        <span className="font-fraunces text-[17px] text-mork">Ny post</span>
+        <button
+          onClick={sparaPosten}
+          disabled={!giltigt}
+          className={`min-h-[44px] py-3 text-[13px] font-medium ${giltigt ? "text-terra" : "text-streckad"}`}
+        >
+          Spara
+        </button>
+      </div>
+      <p className="mb-5 text-[13.5px] leading-normal text-text-svag">
+        För något som redan hänt huset — vare sig ni gjorde det eller inte.
+      </p>
+
+      <fieldset className="mb-5">
+        <legend className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+          Vad är det för post?
+        </legend>
+        <div className="flex flex-col gap-2">
+          {(
+            [
+              { value: "atgard", titel: "Något ni gjorde", beskrivning: "Kostnad, leverantör och garanti går att fylla i." },
+              { value: "handelse", titel: "Något som hände huset", beskrivning: "Storm, kommunen, en granne. Bara datum och vad." },
+            ] as const
+          ).map((alt) => {
+            const vald = typ === alt.value;
+            return (
+              <label
+                key={alt.value}
+                className={`flex items-start gap-3 rounded-beslut bg-papper p-[14px] ${
+                  vald ? "border-[1.5px] border-gron" : "border border-ram"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="posttyp"
+                  className="peer sr-only"
+                  checked={vald}
+                  onChange={() => setTyp(alt.value)}
+                />
+                <span
+                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill text-[10px] text-bakgrund ${
+                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-streckad"
+                  }`}
+                >
+                  {vald && "✓"}
+                </span>
+                <span>
+                  <span className="block text-[14.5px] font-medium text-mork">{alt.titel}</span>
+                  <span className="mt-0.5 block text-xs leading-normal text-text-svag">
+                    {alt.beskrivning}
+                  </span>
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+        Vad hände?
+      </label>
+      <input
+        type="text"
+        value={rubrik}
+        onChange={(event) => setRubrik(event.target.value)}
+        className="mb-3.5 min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-[15px] text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+      />
+
+      <div className="mb-1.5 flex gap-2">
+        <div className="flex-1">
+          <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            När
+          </label>
+          <input
+            type="month"
+            value={manad}
+            onChange={(event) => setManad(event.target.value)}
+            className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
+          />
+        </div>
+        <div className="flex-1">
+          <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            Rum
+          </label>
+          <select
+            value={rumId}
+            onChange={(event) => setRumId(event.target.value)}
+            className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
+          >
+            {rum.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.namn}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <p className="mb-3.5 text-xs text-text-svag">Bara månad räcker. Ingen minns dagen.</p>
+
+      {typ === "atgard" && (
+        <>
+          <div className="mb-2 flex gap-2">
+            <div className="flex-1">
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+                Kostnad
+              </label>
+              <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-ram bg-papper px-[14px]">
+                <input
+                  type="number"
+                  min={0}
+                  inputMode="numeric"
+                  placeholder="0"
+                  value={kostnad}
+                  onChange={(event) => setKostnad(event.target.value)}
+                  className="w-full bg-transparent text-sm text-mork placeholder:text-streckad focus:outline-none"
+                />
+                <span className="text-xs text-text-svag">kr</span>
+              </div>
+            </div>
+            <div className="flex-1">
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+                Garanti till
+              </label>
+              {garantiAktiv ? (
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoFocus
+                  placeholder="År"
+                  value={garantiAr}
+                  onChange={(event) => setGarantiAr(event.target.value)}
+                  className="min-h-[52px] w-full rounded-beslut border-[1.5px] border-gron bg-papper px-[14px] text-sm text-mork"
+                />
+              ) : (
+                <button
+                  onClick={() => setGarantiAktiv(true)}
+                  className="flex min-h-[52px] w-full items-center rounded-beslut border-[1.5px] border-dashed border-streckad bg-papper px-[14px] text-sm text-terra"
+                >
+                  Lägg till
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex gap-2">
+            <button
+              onClick={() => setKvitto((forra) => !forra)}
+              className={`min-h-[44px] flex-1 rounded-pill border-[1.5px] border-dashed text-[13px] font-medium ${
+                kvitto ? "border-gron text-gron" : "border-streckad text-terra"
+              }`}
+            >
+              {kvitto ? "✓ Kvitto" : "+ Kvitto"}
+            </button>
+            <button
+              onClick={() => setFoto((forra) => !forra)}
+              className={`min-h-[44px] flex-1 rounded-pill border-[1.5px] border-dashed text-[13px] font-medium ${
+                foto ? "border-gron text-gron" : "border-streckad text-terra"
+              }`}
+            >
+              {foto ? "✓ Foto" : "+ Foto"}
+            </button>
+          </div>
+        </>
+      )}
+
+      <div className="mt-auto pt-6">
+        <Beslut variant="primar" className="w-full min-h-[52px] text-[15px]" disabled={!giltigt} onClick={sparaPosten}>
+          Spara i Tidslinjen
+        </Beslut>
+      </div>
+    </main>
+  );
+}

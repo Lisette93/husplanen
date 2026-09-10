@@ -4,8 +4,9 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fack } from "@/components/ui/Fack";
+import { Papper } from "@/components/ui/Papper";
 import { Rost } from "@/components/ui/Rost";
-import { getRumsfaktaForRum, faktaArForGammal } from "@/lib/data";
+import { getRumsfaktaForRum, faktaArForGammal, getPerson, formateraTidslinjedatum } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 type Flik = "atgarder" | "historik" | "fakta";
@@ -37,7 +38,7 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
   const router = useRouter();
-  const { rum, atgarder } = useRumData();
+  const { rum, atgarder, tidslinjeposter } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
 
   const rummet = rum.find((r) => r.id === rumId);
@@ -54,6 +55,9 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
   }
 
   const oppnaAtgarder = atgarder.filter((a) => a.rumId === rumId && a.tillstand !== "klar");
+  const rumsposter = tidslinjeposter
+    .filter((p) => p.rumId === rumId)
+    .sort((a, b) => (a.datum < b.datum ? 1 : -1));
   const faktalista = getRumsfaktaForRum(rumId);
   const gammalFakta = faktalista.find((f) => faktaArForGammal(f));
 
@@ -129,7 +133,48 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           </div>
         ))}
 
-      {flik === "historik" && <p className="text-sm text-text-svag">Kommer i Steg 7 (Tidslinjen).</p>}
+      {flik === "historik" && (
+        <div className="flex flex-col">
+          {rumsposter.length === 0 ? (
+            <p className="mb-4 text-sm text-text-svag">Inget noterat för {rummet.namn.toLowerCase()} än.</p>
+          ) : (
+            <div className="mb-4 flex flex-col gap-3">
+              {rumsposter.map((post) =>
+                post.typ === "handelse" ? (
+                  <Fack key={post.id} className="flex-col items-start gap-0 py-3">
+                    <div className="mb-0.5 text-[11px] text-text-svag">
+                      {formateraTidslinjedatum(post.datum)}
+                    </div>
+                    <div className="text-sm font-medium text-mork">{post.rubrik}</div>
+                    <div className="mt-1 text-xs text-text-svag">
+                      Ingen kostnad · noterat av {getPerson(post.noteradAvPersonId)?.namn ?? "någon"}
+                    </div>
+                  </Fack>
+                ) : (
+                  <Papper key={post.id}>
+                    <div className="mb-1 text-[11px] text-text-svag">{formateraTidslinjedatum(post.datum)}</div>
+                    <div className="mb-1 font-fraunces text-[17px] text-mork">{post.rubrik}</div>
+                    {post.kostnad !== null && (
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-base font-medium text-mork">
+                          {post.kostnad.toLocaleString("sv-SE")} kr
+                        </span>
+                        {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
+                      </div>
+                    )}
+                  </Papper>
+                ),
+              )}
+            </div>
+          )}
+          <Link
+            href={`/tidslinje/ny?rum=${rummet.id}`}
+            className="flex min-h-[44px] items-center justify-center rounded-beslut border-[1.5px] border-streckad px-4 text-sm text-text"
+          >
+            + Lägg till post
+          </Link>
+        </div>
+      )}
 
       {flik === "fakta" && (
         <div className="flex flex-col">

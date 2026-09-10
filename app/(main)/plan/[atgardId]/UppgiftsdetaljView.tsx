@@ -1,16 +1,19 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Pill } from "@/components/ui/Pill";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { getPerson, getPersoner, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const router = useRouter();
   const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
+  const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
   const atgard = atgarder.find((a) => a.id === atgardId);
 
   if (!atgard) {
@@ -127,11 +130,24 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       )}
 
       <div className="mt-auto flex flex-col gap-2 pt-6">
-        <Beslut variant="primar" disabled={klar} onClick={() => markeraAtgardKlar(atgard.id)}>
+        <Beslut
+          variant="primar"
+          disabled={klar}
+          onClick={() => {
+            markeraAtgardKlar(atgard.id);
+            setVisaTidslinjeDialog(true);
+          }}
+        >
           {klar ? "Klar ✓" : "Markera klar ✓"}
         </Beslut>
         <Beslut variant="sekundar">Boka en tid</Beslut>
       </div>
+
+      <TidslinjeDialog
+        atgard={atgard}
+        open={visaTidslinjeDialog}
+        onClose={() => setVisaTidslinjeDialog(false)}
+      />
     </main>
   );
 }
