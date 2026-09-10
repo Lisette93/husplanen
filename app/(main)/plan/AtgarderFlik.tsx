@@ -126,6 +126,38 @@ export function AtgarderFlik() {
   const bekraftade = atgarder.filter((a) => a.tillstand === "bekraftad");
   const dolda = Math.max(foreslagna.length - 2, 0);
 
+  if (atgarder.length === 0) {
+    return (
+      <div className="flex flex-1 flex-col justify-center gap-5 pb-10">
+        <div className="flex gap-2">
+          <span className="h-10 w-10 rounded-beslut border-[1.5px] border-dashed border-streckad" />
+          <span className="h-10 w-10 rounded-beslut border-[1.5px] border-dashed border-streckad" />
+          <span className="h-10 w-10 rounded-beslut border-[1.5px] border-dashed border-streckad" />
+        </div>
+        <h2 className="font-fraunces text-2xl leading-[1.25] text-mork">
+          Planen är tom.
+          <br />
+          Det är helt okej.
+        </h2>
+        <p className="text-sm leading-relaxed text-text-svag">
+          Släng in det första du kommer på — en droppande kran, en tanke om taket. Vi föreslår rum
+          och ordning, du bekräftar.
+        </p>
+        <div className="flex flex-col gap-2">
+          <Link
+            href="/onboarding/dump"
+            className="flex min-h-[52px] items-center justify-center rounded-beslut bg-gron text-[15px] font-medium text-bakgrund"
+          >
+            Dumpa något →
+          </Link>
+          <button className="min-h-[48px] rounded-beslut border-[1.5px] border-streckad text-sm text-text">
+            Se vad som är vanligt i din villa
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-1 flex-col">
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">

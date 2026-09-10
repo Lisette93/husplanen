@@ -16,9 +16,9 @@ export default function PlanPage() {
       <header className="mb-4 flex items-center justify-between">
         <span className="font-fraunces text-sm text-text">Husplanen</span>
         {flik === "atgarder" ? (
-          <button className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
+          <Link href="/onboarding/dump" className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
             + Lägg till
-          </button>
+          </Link>
         ) : (
           <Link href="/plan/rum/ny" className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
             + Lägg till rum

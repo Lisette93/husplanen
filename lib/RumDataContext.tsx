@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { getRum, getAtgarder, getTidslinjeposter } from "./data";
-import type { Atgard, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
+import type { Atgard, Avsandare, Insats, Prioritet, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
   namn: string;
@@ -13,6 +13,17 @@ export type NyttRumIndata = {
 /** Distribuerar Omit över unionen så varje varupptyps egna fält behålls. */
 type UtanId<T> = T extends Tidslinjepost ? Omit<T, "id"> : never;
 export type NyTidslinjepost = UtanId<Tidslinjepost>;
+
+/** Skärm 4 — det stubbade sorteringsresultatet, innan 9.5 kopplar in en riktig modell. */
+export type NyForeslagenAtgard = {
+  rubrik: string;
+  motivering: string;
+  rumId: string;
+  prioritet: Prioritet;
+  insats: Insats;
+  tidsuppskattning: string;
+  avsandare: Avsandare;
+};
 
 type RumDataContextValue = {
   rum: Rum[];
@@ -29,6 +40,7 @@ type RumDataContextValue = {
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
+  laggTillForeslagnaAtgarder: (forslag: NyForeslagenAtgard[]) => void;
 };
 
 const RumDataContext = createContext<RumDataContextValue | null>(null);
@@ -137,6 +149,22 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       setTidslinjeposter((forra) => [{ ...post, id } as Tidslinjepost, ...forra]);
     }
 
+    /** Skärm 4, avslutet av dumpflödet — landar i samma bekräftelsekö som skärm 1. */
+    function laggTillForeslagnaAtgarder(forslag: NyForeslagenAtgard[]) {
+      const nu = new Date().toISOString().slice(0, 10);
+      setAtgarder((forra) => [
+        ...forra,
+        ...forslag.map((f, index) => ({
+          ...f,
+          id: `atgard-dump-${Date.now()}-${index}`,
+          forarbetslista: [],
+          tilldeladePersonIds: [],
+          tillstand: "foreslagen" as const,
+          skapadDatum: nu,
+        })),
+      ]);
+    }
+
     return {
       rum,
       atgarder,
@@ -152,6 +180,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       flyttaAlltFranRum,
       raknaRumskopplingar,
       laggTillTidslinjepost,
+      laggTillForeslagnaAtgarder,
     };
   }, [rum, atgarder, tidslinjeposter]);
 

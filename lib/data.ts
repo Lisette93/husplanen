@@ -124,6 +124,11 @@ export function formateraTidslinjedatum(datum: string): string {
   return Number.isNaN(dag) ? manad : `${dag} ${manad}`;
 }
 
+/** "1970-talet" — skärm 3 och 18:s "Vanligt i en villa från …". */
+export function artionde(byggar: number): string {
+  return `${Math.floor(byggar / 10) * 10}-talet`;
+}
+
 /** En "för gammal"-tröskel (BYGGREGLER §3: varningsfärg på inaktuella fakta). */
 export function faktaArForGammal(fakta: Rumsfakta, referensAr = 2026): boolean {
   if (!fakta.kallaEllerAr) return false;

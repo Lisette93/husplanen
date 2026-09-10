@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Beslut } from "@/components/ui/Beslut";
@@ -8,7 +8,20 @@ import { useRumData } from "@/lib/RumDataContext";
 
 type Posttyp = "atgard" | "handelse";
 
+/**
+ * useSearchParams kräver en Suspense-gräns vid statisk prerendering,
+ * annars misslyckas produktionsbygget (Next.js-varningen
+ * "missing-suspense-with-csr-bailout").
+ */
 export default function NyTidslinjepostPage() {
+  return (
+    <Suspense fallback={<main className="flex flex-1 flex-col px-5 pt-6 pb-4" />}>
+      <NyTidslinjepostFormular />
+    </Suspense>
+  );
+}
+
+function NyTidslinjepostFormular() {
   const router = useRouter();
   const sokparametrar = useSearchParams();
   const { rum, laggTillTidslinjepost } = useRumData();
