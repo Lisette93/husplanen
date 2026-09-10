@@ -1,0 +1,133 @@
+"use client";
+
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { getRum, getAtgarder, getTidslinjeposter } from "./data";
+import type { Atgard, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
+
+export type NyttRumIndata = {
+  namn: string;
+  typ: RumsTyp;
+  vaning: Vaning;
+};
+
+type RumDataContextValue = {
+  rum: Rum[];
+  atgarder: Atgard[];
+  tidslinjeposter: Tidslinjepost[];
+  bekraftaAtgard: (atgardId: string) => void;
+  markeraAtgardKlar: (atgardId: string) => void;
+  skapaRum: (indata: NyttRumIndata) => string;
+  uppdateraRum: (rumId: string, indata: NyttRumIndata) => void;
+  taBortRum: (rumId: string) => void;
+  flyttaAtgard: (atgardId: string, tillRumId: string) => void;
+  flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
+  raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
+};
+
+const RumDataContext = createContext<RumDataContextValue | null>(null);
+
+function nyttRumId(namn: string): string {
+  const bas = namn
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  return `${bas || "rum"}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+/** Utomhus våning hör till huskroppen — de fyra formulären (skärm 20/21) frågar aldrig om grupp. */
+function grupperaEfterVaning(vaning: Vaning) {
+  return vaning === "utomhus" ? ("huskropp" as const) : ("inne" as const);
+}
+
+export function RumDataProvider({ children }: { children: ReactNode }) {
+  const [rum, setRum] = useState<Rum[]>(() => getRum());
+  const [atgarder, setAtgarder] = useState<Atgard[]>(() => getAtgarder());
+  const [tidslinjeposter, setTidslinjeposter] = useState<Tidslinjepost[]>(() => getTidslinjeposter());
+
+  const value = useMemo<RumDataContextValue>(() => {
+    function bekraftaAtgard(atgardId: string) {
+      setAtgarder((forra) =>
+        forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "bekraftad" } : a)),
+      );
+    }
+
+    function markeraAtgardKlar(atgardId: string) {
+      setAtgarder((forra) =>
+        forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
+      );
+    }
+
+    function skapaRum(indata: NyttRumIndata) {
+      const id = nyttRumId(indata.namn);
+      setRum((forra) => [
+        ...forra,
+        {
+          id,
+          husId: forra[0]?.husId ?? "hus-bjorkstigen-14",
+          namn: indata.namn,
+          typ: indata.typ,
+          vaning: indata.vaning,
+          grupp: grupperaEfterVaning(indata.vaning),
+        },
+      ]);
+      return id;
+    }
+
+    function uppdateraRum(rumId: string, indata: NyttRumIndata) {
+      setRum((forra) =>
+        forra.map((r) =>
+          r.id === rumId
+            ? { ...r, namn: indata.namn, typ: indata.typ, vaning: indata.vaning, grupp: grupperaEfterVaning(indata.vaning) }
+            : r,
+        ),
+      );
+    }
+
+    function taBortRum(rumId: string) {
+      setRum((forra) => forra.filter((r) => r.id !== rumId));
+    }
+
+    function flyttaAtgard(atgardId: string, tillRumId: string) {
+      setAtgarder((forra) => forra.map((a) => (a.id === atgardId ? { ...a, rumId: tillRumId } : a)));
+      setTidslinjeposter((forra) =>
+        forra.map((p) => (p.typ === "atgard" && p.atgardId === atgardId ? { ...p, rumId: tillRumId } : p)),
+      );
+    }
+
+    function flyttaAlltFranRum(franRumId: string, tillRumId: string) {
+      setAtgarder((forra) => forra.map((a) => (a.rumId === franRumId ? { ...a, rumId: tillRumId } : a)));
+      setTidslinjeposter((forra) => forra.map((p) => (p.rumId === franRumId ? { ...p, rumId: tillRumId } : p)));
+    }
+
+    function raknaRumskopplingar(rumId: string) {
+      return {
+        atgarder: atgarder.filter((a) => a.rumId === rumId).length,
+        tidslinjeposter: tidslinjeposter.filter((p) => p.rumId === rumId).length,
+      };
+    }
+
+    return {
+      rum,
+      atgarder,
+      tidslinjeposter,
+      bekraftaAtgard,
+      markeraAtgardKlar,
+      skapaRum,
+      uppdateraRum,
+      taBortRum,
+      flyttaAtgard,
+      flyttaAlltFranRum,
+      raknaRumskopplingar,
+    };
+  }, [rum, atgarder, tidslinjeposter]);
+
+  return <RumDataContext.Provider value={value}>{children}</RumDataContext.Provider>;
+}
+
+export function useRumData() {
+  const context = useContext(RumDataContext);
+  if (!context) throw new Error("useRumData måste användas inuti RumDataProvider");
+  return context;
+}

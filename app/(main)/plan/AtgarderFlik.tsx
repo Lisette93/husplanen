@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
-import { getOppnaAtgarder, getPerson, getRumById } from "@/lib/data";
-import type { Atgard, Prioritet } from "@/lib/types";
+import { getPerson } from "@/lib/data";
+import { useRumData } from "@/lib/RumDataContext";
+import type { Atgard, Prioritet, Rum } from "@/lib/types";
 
 const PRIORITETSORDNING: Prioritet[] = ["Gör snart", "Kan vänta"];
 
@@ -24,8 +25,15 @@ function avsandaravatar(atgard: Atgard) {
   return <Avatar initial={person?.initial ?? "?"} farg={person?.avatarfarg ?? "#7A5E4C"} />;
 }
 
-function ForslagskortExpanderat({ atgard, onBekrafta }: { atgard: Atgard; onBekrafta: () => void }) {
-  const rum = getRumById(atgard.rumId);
+function ForslagskortExpanderat({
+  atgard,
+  rum,
+  onBekrafta,
+}: {
+  atgard: Atgard;
+  rum?: Rum;
+  onBekrafta: () => void;
+}) {
   return (
     <Papper variant="streckad" className="mb-2 flex flex-col">
       <div className="mb-2 flex items-center gap-2">
@@ -51,8 +59,15 @@ function ForslagskortExpanderat({ atgard, onBekrafta }: { atgard: Atgard; onBekr
   );
 }
 
-function ForslagsradKompakt({ atgard, onBekrafta }: { atgard: Atgard; onBekrafta: () => void }) {
-  const rum = getRumById(atgard.rumId);
+function ForslagsradKompakt({
+  atgard,
+  rum,
+  onBekrafta,
+}: {
+  atgard: Atgard;
+  rum?: Rum;
+  onBekrafta: () => void;
+}) {
   return (
     <Papper
       as="button"
@@ -74,8 +89,7 @@ function ForslagsradKompakt({ atgard, onBekrafta }: { atgard: Atgard; onBekrafta
   );
 }
 
-function BekraftadRad({ atgard }: { atgard: Atgard }) {
-  const rum = getRumById(atgard.rumId);
+function BekraftadRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
   const tilldelad = atgard.tilldeladePersonIds.map((id) => getPerson(id)?.namn).filter(Boolean);
 
   return (
@@ -103,15 +117,11 @@ function BekraftadRad({ atgard }: { atgard: Atgard }) {
 }
 
 export function AtgarderFlik() {
-  const [atgarder, setAtgarder] = useState<Atgard[]>(() => getOppnaAtgarder());
+  const { atgarder: allaAtgarder, rum, bekraftaAtgard } = useRumData();
   const [visaAlla, setVisaAlla] = useState(false);
 
-  function bekrafta(id: string) {
-    setAtgarder((forra) =>
-      forra.map((a) => (a.id === id ? { ...a, tillstand: "bekraftad" } : a)),
-    );
-  }
-
+  const rumForId = (rumId: string) => rum.find((r) => r.id === rumId);
+  const atgarder = allaAtgarder.filter((a) => a.tillstand !== "klar");
   const foreslagna = atgarder.filter((a) => a.tillstand === "foreslagen");
   const bekraftade = atgarder.filter((a) => a.tillstand === "bekraftad");
   const dolda = Math.max(foreslagna.length - 2, 0);
@@ -131,9 +141,17 @@ export function AtgarderFlik() {
           <div className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             Väntar på bekräftelse
           </div>
-          <ForslagskortExpanderat atgard={foreslagna[0]} onBekrafta={() => bekrafta(foreslagna[0].id)} />
+          <ForslagskortExpanderat
+            atgard={foreslagna[0]}
+            rum={rumForId(foreslagna[0].rumId)}
+            onBekrafta={() => bekraftaAtgard(foreslagna[0].id)}
+          />
           {foreslagna[1] && (
-            <ForslagsradKompakt atgard={foreslagna[1]} onBekrafta={() => bekrafta(foreslagna[1].id)} />
+            <ForslagsradKompakt
+              atgard={foreslagna[1]}
+              rum={rumForId(foreslagna[1].rumId)}
+              onBekrafta={() => bekraftaAtgard(foreslagna[1].id)}
+            />
           )}
           {!visaAlla && dolda > 0 && (
             <button
@@ -147,7 +165,12 @@ export function AtgarderFlik() {
             foreslagna
               .slice(2)
               .map((atgard) => (
-                <ForslagsradKompakt key={atgard.id} atgard={atgard} onBekrafta={() => bekrafta(atgard.id)} />
+                <ForslagsradKompakt
+                  key={atgard.id}
+                  atgard={atgard}
+                  rum={rumForId(atgard.rumId)}
+                  onBekrafta={() => bekraftaAtgard(atgard.id)}
+                />
               ))}
         </>
       )}
@@ -161,7 +184,7 @@ export function AtgarderFlik() {
               {prioritet}
             </div>
             {grupp.map((atgard) => (
-              <BekraftadRad key={atgard.id} atgard={atgard} />
+              <BekraftadRad key={atgard.id} atgard={atgard} rum={rumForId(atgard.rumId)} />
             ))}
           </div>
         );

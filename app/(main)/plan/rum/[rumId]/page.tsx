@@ -1,0 +1,164 @@
+"use client";
+
+import { use, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Fack } from "@/components/ui/Fack";
+import { Rost } from "@/components/ui/Rost";
+import { getRumsfaktaForRum, faktaArForGammal } from "@/lib/data";
+import { useRumData } from "@/lib/RumDataContext";
+
+type Flik = "atgarder" | "historik" | "fakta";
+
+function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[number] }) {
+  const gammal = faktaArForGammal(fakta);
+  const varde = fakta.kand && fakta.kallaEllerAr ? `${fakta.varde} · ${fakta.kallaEllerAr}` : fakta.varde;
+
+  return (
+    <Fack variant={fakta.kand ? "solid" : "streckad"} className="mb-1 items-center py-2.5">
+      <span className="flex-1">
+        <span className="block text-xs text-text-svag">{fakta.nyckel}</span>
+        <span className={`block text-sm font-medium ${gammal ? "text-varning" : "text-mork"}`}>
+          {varde}
+        </span>
+      </span>
+      {fakta.garantidatum && (
+        <span className="rounded-pill border-[1.5px] border-gron px-[10px] py-[4px] text-[11.5px] text-gron">
+          Garanti till {fakta.garantidatum}
+        </span>
+      )}
+      {!fakta.kand && (
+        <span className="text-xs font-medium text-terra">Fyll i</span>
+      )}
+    </Fack>
+  );
+}
+
+export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
+  const { rumId } = use(params);
+  const router = useRouter();
+  const { rum, atgarder } = useRumData();
+  const [flik, setFlik] = useState<Flik>("fakta");
+
+  const rummet = rum.find((r) => r.id === rumId);
+
+  if (!rummet) {
+    return (
+      <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
+        <p className="text-sm text-text-svag">Rummet hittades inte.</p>
+        <button onClick={() => router.back()} className="min-h-[44px] text-sm font-medium text-terra">
+          ← Tillbaka
+        </button>
+      </main>
+    );
+  }
+
+  const oppnaAtgarder = atgarder.filter((a) => a.rumId === rumId && a.tillstand !== "klar");
+  const faktalista = getRumsfaktaForRum(rumId);
+  const gammalFakta = faktalista.find((f) => faktaArForGammal(f));
+
+  return (
+    <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
+      <div className="mb-4.5 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => router.back()}
+            aria-label="Tillbaka"
+            className="flex h-11 w-11 -ml-2.5 items-center justify-center text-lg text-text"
+          >
+            ←
+          </button>
+          <span className="font-fraunces text-[22px] text-mork">{rummet.namn}</span>
+        </div>
+        <Link
+          href={`/plan/rum/${rummet.id}/redigera`}
+          className="min-h-[44px] py-3 text-[13px] font-medium text-terra"
+        >
+          Ändra
+        </Link>
+      </div>
+
+      <div role="tablist" className="mb-5 flex gap-5 border-b border-ram-stark">
+        <button
+          role="tab"
+          aria-selected={flik === "atgarder"}
+          onClick={() => setFlik("atgarder")}
+          className={`flex min-h-[44px] items-center gap-1 pb-2.5 text-sm ${
+            flik === "atgarder" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
+          }`}
+        >
+          Åtgärder <span className="text-[11px]">{oppnaAtgarder.length}</span>
+        </button>
+        <button
+          role="tab"
+          aria-selected={flik === "historik"}
+          onClick={() => setFlik("historik")}
+          className={`min-h-[44px] pb-2.5 text-sm ${
+            flik === "historik" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
+          }`}
+        >
+          Historik
+        </button>
+        <button
+          role="tab"
+          aria-selected={flik === "fakta"}
+          onClick={() => setFlik("fakta")}
+          className={`min-h-[44px] pb-2.5 text-sm ${
+            flik === "fakta" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
+          }`}
+        >
+          Fakta
+        </button>
+      </div>
+
+      {flik === "atgarder" &&
+        (oppnaAtgarder.length === 0 ? (
+          <p className="text-sm text-text-svag">Inget planerat för {rummet.namn.toLowerCase()} just nu.</p>
+        ) : (
+          <div className="flex flex-col gap-1">
+            {oppnaAtgarder.map((a) => (
+              <Link key={a.id} href={`/plan/${a.id}`} className="block">
+                <Fack>
+                  <span className="flex-1">
+                    <span className="block text-sm font-medium text-mork">{a.rubrik}</span>
+                    <span className="block text-xs text-text-svag">{a.prioritet}</span>
+                  </span>
+                </Fack>
+              </Link>
+            ))}
+          </div>
+        ))}
+
+      {flik === "historik" && <p className="text-sm text-text-svag">Kommer i Steg 7 (Tidslinjen).</p>}
+
+      {flik === "fakta" && (
+        <div className="flex flex-col">
+          {faktalista.length === 0 ? (
+            <p className="mb-4 text-sm text-text-svag">Inga fakta registrerade än.</p>
+          ) : (
+            <div className="mb-5 flex flex-col">
+              {faktalista.map((fakta) => (
+                <FaktaRad key={fakta.id} fakta={fakta} />
+              ))}
+            </div>
+          )}
+
+          {gammalFakta && (
+            <Rost className="mb-4">
+              <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
+                Husplanen noterar
+              </div>
+              <p className="mb-3 text-[13px] leading-normal text-gron-ljus">
+                {gammalFakta.nyckel} är den enda uppgiften som är äldre än fem år. Värd en titt innan
+                nästa säsong.
+              </p>
+              <button className="min-h-[44px] rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]">
+                Lägg till som åtgärd
+              </button>
+            </Rost>
+          )}
+        </div>
+      )}
+    </main>
+  );
+}

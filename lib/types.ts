@@ -108,7 +108,7 @@ export type Rumsfakta = {
   id: string;
   rumId: string;
   nyckel: string;
-  /** null när kand är false — okänt värde, visas streckat med "Fyll i". */
+  /** När kand är false: en fråga att fylla i (t.ex. "Vet ni? ..."), visas streckat med "Fyll i". */
   varde: string | null;
   kallaEllerAr: string | null;
   garantidatum: string | null;

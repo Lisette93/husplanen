@@ -1,7 +1,7 @@
 // Enda platsen som läser fixturen. Byts mot riktiga databasanrop den dagen
 // Neon-uppsättningen (en separat uppgift) finns på plats.
 import { hus, personer, rum, atgarder, tidslinjeposter, rumsfakta } from "./fixtures";
-import type { Rum, Atgard, Tidslinjepost } from "./types";
+import type { Atgard, Rum, Rumsfakta, Tidslinjepost } from "./types";
 
 export function getHus() {
   return hus;
@@ -100,4 +100,67 @@ export function getSummaSpenderat(ar: number): number {
   return tidslinjeposter
     .filter((post) => post.typ === "atgard" && post.datum.startsWith(String(ar)))
     .reduce((summa, post) => summa + (post.typ === "atgard" ? (post.kostnad ?? 0) : 0), 0);
+}
+
+const MANADSNAMN = [
+  "januari", "februari", "mars", "april", "maj", "juni",
+  "juli", "augusti", "september", "oktober", "november", "december",
+];
+
+function manadFranDatum(datum: string): string {
+  const manadIndex = Number.parseInt(datum.slice(5, 7), 10) - 1;
+  return MANADSNAMN[manadIndex] ?? datum;
+}
+
+/** En "för gammal"-tröskel (BYGGREGLER §3: varningsfärg på inaktuella fakta). */
+export function faktaArForGammal(fakta: Rumsfakta, referensAr = 2026): boolean {
+  if (!fakta.kallaEllerAr) return false;
+  const ar = Number.parseInt(fakta.kallaEllerAr.slice(0, 4), 10);
+  return !Number.isNaN(ar) && referensAr - ar > 5;
+}
+
+export type RumSekundartext = { text: string; variant: "normal" | "varning" | "positiv" };
+
+/**
+ * Rum-flikens sekundärrad (skärm 13): "senast gjort" eller "vem det väntar
+ * på" — aldrig tomt. Tar emot listorna explicit så samma funktion kan
+ * användas mot både den statiska fixturen och RumDataContexts levande
+ * tillstånd (efter att uppgifter flyttats).
+ */
+export function beraknaRumSekundartext(
+  rumId: string,
+  alla: { atgarder: Atgard[]; tidslinjeposter: Tidslinjepost[] },
+): RumSekundartext {
+  const oppna = alla.atgarder.filter((a) => a.rumId === rumId && a.tillstand !== "klar");
+
+  const vantar = oppna.find((a) => a.tillstand === "foreslagen" && a.avsandare.typ === "person");
+  if (vantar && vantar.avsandare.typ === "person") {
+    const person = getPerson(vantar.avsandare.personId);
+    return { text: `${vantar.rubrik} väntar på ${person?.namn ?? "någon"}`, variant: "normal" };
+  }
+
+  const bekraftad = oppna.find((a) => a.tillstand === "bekraftad");
+  if (bekraftad) {
+    return {
+      text: `${bekraftad.rubrik} · ${bekraftad.prioritet}`,
+      variant: bekraftad.prioritet === "Gör snart" ? "varning" : "normal",
+    };
+  }
+
+  const poster = alla.tidslinjeposter
+    .filter((p) => p.rumId === rumId)
+    .sort((a, b) => (a.datum < b.datum ? 1 : -1));
+  if (poster.length > 0) {
+    return {
+      text: `Senast: ${poster[0].rubrik}, ${manadFranDatum(poster[0].datum)}`,
+      variant: "positiv",
+    };
+  }
+
+  const fakta = getRumsfaktaForRum(rumId).find((f) => f.kand);
+  if (fakta) {
+    return { text: `${fakta.nyckel}: ${fakta.varde}`, variant: "normal" };
+  }
+
+  return { text: "Inget planerat", variant: "normal" };
 }

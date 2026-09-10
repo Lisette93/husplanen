@@ -1,19 +1,31 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Pill } from "@/components/ui/Pill";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { getPerson, getPersoner, getRumById, getAktuellPerson } from "@/lib/data";
-import type { Atgard } from "@/lib/types";
+import { getPerson, getPersoner, getAktuellPerson } from "@/lib/data";
+import { useRumData } from "@/lib/RumDataContext";
 
-export function UppgiftsdetaljView({ atgard }: { atgard: Atgard }) {
+export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const router = useRouter();
-  const [klar, setKlar] = useState(atgard.tillstand === "klar");
+  const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
+  const atgard = atgarder.find((a) => a.id === atgardId);
 
-  const rum = getRumById(atgard.rumId);
+  if (!atgard) {
+    return (
+      <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
+        <p className="text-sm text-text-svag">Åtgärden finns inte längre.</p>
+        <button onClick={() => router.back()} className="min-h-[44px] text-sm font-medium text-terra">
+          ← Tillbaka
+        </button>
+      </main>
+    );
+  }
+
+  const rum = allaRum.find((r) => r.id === atgard.rumId);
+  const klar = atgard.tillstand === "klar";
   const tilldelade = atgard.tilldeladePersonIds
     .map((id) => getPerson(id))
     .filter((person): person is NonNullable<typeof person> => Boolean(person));
@@ -115,7 +127,7 @@ export function UppgiftsdetaljView({ atgard }: { atgard: Atgard }) {
       )}
 
       <div className="mt-auto flex flex-col gap-2 pt-6">
-        <Beslut variant="primar" disabled={klar} onClick={() => setKlar(true)}>
+        <Beslut variant="primar" disabled={klar} onClick={() => markeraAtgardKlar(atgard.id)}>
           {klar ? "Klar ✓" : "Markera klar ✓"}
         </Beslut>
         <Beslut variant="sekundar">Boka en tid</Beslut>

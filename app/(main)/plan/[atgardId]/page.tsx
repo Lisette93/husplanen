@@ -8,5 +8,5 @@ export default async function UppgiftsdetaljPage({ params }: PageProps<"/plan/[a
 
   if (!atgard) notFound();
 
-  return <UppgiftsdetaljView atgard={atgard} />;
+  return <UppgiftsdetaljView atgardId={atgard.id} />;
 }

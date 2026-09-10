@@ -1,8 +1,9 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, Ref } from "react";
 import { cn } from "@/lib/cn";
 
 type BeslutProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primar" | "sekundar";
+  ref?: Ref<HTMLButtonElement>;
 };
 
 /** Beslut — knapp, val, bekräftelse. Fylld grön = primär, transparent = sekundär. */

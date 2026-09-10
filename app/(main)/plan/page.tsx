@@ -1,18 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AtgarderFlik } from "./AtgarderFlik";
-import { getOppnaAtgarder } from "@/lib/data";
+import { RumFlik } from "./RumFlik";
+import { useRumData } from "@/lib/RumDataContext";
 
 export default function PlanPage() {
   const [flik, setFlik] = useState<"atgarder" | "rum">("atgarder");
-  const antalForeslagna = getOppnaAtgarder().filter((a) => a.tillstand === "foreslagen").length;
+  const { atgarder } = useRumData();
+  const antalForeslagna = atgarder.filter((a) => a.tillstand === "foreslagen").length;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      <header className="mb-5 flex items-center justify-between">
-        <h1 className="font-fraunces text-xl text-mork">Husplanen</h1>
-        <button className="min-h-[44px] text-sm font-medium text-terra">+ Lägg till</button>
+      <header className="mb-4 flex items-center justify-between">
+        <span className="font-fraunces text-sm text-text">Husplanen</span>
+        {flik === "atgarder" ? (
+          <button className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
+            + Lägg till
+          </button>
+        ) : (
+          <Link href="/plan/rum/ny" className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
+            + Lägg till rum
+          </Link>
+        )}
       </header>
 
       <div role="tablist" className="mb-5 flex gap-6 border-b border-ram-stark">
@@ -45,11 +56,7 @@ export default function PlanPage() {
         </button>
       </div>
 
-      {flik === "atgarder" ? (
-        <AtgarderFlik />
-      ) : (
-        <p className="text-sm text-text-svag">Rum-fliken kommer i Steg 6.</p>
-      )}
+      {flik === "atgarder" ? <AtgarderFlik /> : <RumFlik />}
     </main>
   );
 }
