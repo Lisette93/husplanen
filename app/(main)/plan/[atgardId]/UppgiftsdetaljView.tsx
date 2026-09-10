@@ -7,6 +7,7 @@ import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
+import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { getPerson, getPersoner, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
@@ -14,6 +15,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const router = useRouter();
   const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
   const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
+  const [visaTilldelaDialog, setVisaTilldelaDialog] = useState(false);
   const atgard = atgarder.find((a) => a.id === atgardId);
 
   if (!atgard) {
@@ -78,7 +80,11 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         {atgard.tidsuppskattning} · {atgard.prioritet} · {rum?.namn}
       </p>
 
-      <div className="mb-3 flex items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3">
+      <button
+        type="button"
+        onClick={() => setVisaTilldelaDialog(true)}
+        className="mb-3 flex min-h-[44px] items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3 text-left"
+      >
         <div className="flex">
           {tilldelade.map((person, index) => (
             <Avatar
@@ -91,13 +97,16 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           ))}
           {tilldelade.length === 0 && <Avatar initial="?" farg="#7A5E4C" storlek={30} />}
         </div>
-        <div>
+        <div className="flex-1">
           <div className="text-[11px] uppercase tracking-[0.5px] text-text-svag">
             {tilldelningsetikett}
           </div>
           <div className="text-sm font-medium text-mork">{tilldelningsnamn}</div>
         </div>
-      </div>
+        <span aria-hidden="true" className="px-1 text-lg text-text-svag">
+          ›
+        </span>
+      </button>
 
       <div className="mb-5 flex items-start gap-2.5 rounded-beslut border-[1.5px] border-dashed border-streckad p-[14px]">
         <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-text-svag text-xs text-text-svag">
@@ -147,6 +156,13 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         atgard={atgard}
         open={visaTidslinjeDialog}
         onClose={() => setVisaTidslinjeDialog(false)}
+      />
+      <TilldelaDialog
+        key={visaTilldelaDialog ? "oppen" : "stangd"}
+        atgard={atgard}
+        rumNamn={rum?.namn}
+        open={visaTilldelaDialog}
+        onClose={() => setVisaTilldelaDialog(false)}
       />
     </main>
   );

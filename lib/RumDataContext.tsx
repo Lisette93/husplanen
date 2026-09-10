@@ -20,6 +20,8 @@ type RumDataContextValue = {
   tidslinjeposter: Tidslinjepost[];
   bekraftaAtgard: (atgardId: string) => void;
   markeraAtgardKlar: (atgardId: string) => void;
+  tilldelaAtgard: (atgardId: string, personIds: string[]) => void;
+  avtilldelaPerson: (atgardId: string, personId: string) => void;
   skapaRum: (indata: NyttRumIndata) => string;
   uppdateraRum: (rumId: string, indata: NyttRumIndata) => void;
   taBortRum: (rumId: string) => void;
@@ -61,6 +63,23 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
     function markeraAtgardKlar(atgardId: string) {
       setAtgarder((forra) =>
         forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
+      );
+    }
+
+    function tilldelaAtgard(atgardId: string, personIds: string[]) {
+      setAtgarder((forra) =>
+        forra.map((a) => (a.id === atgardId ? { ...a, tilldeladePersonIds: personIds } : a)),
+      );
+    }
+
+    /** Skärm 16, "Inte jag": lämnar tilldelningen utan bekräftelsedialog — åtgärden ligger kvar bekräftad i planerarens kö. */
+    function avtilldelaPerson(atgardId: string, personId: string) {
+      setAtgarder((forra) =>
+        forra.map((a) =>
+          a.id === atgardId
+            ? { ...a, tilldeladePersonIds: a.tilldeladePersonIds.filter((id) => id !== personId) }
+            : a,
+        ),
       );
     }
 
@@ -124,6 +143,8 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       tidslinjeposter,
       bekraftaAtgard,
       markeraAtgardKlar,
+      tilldelaAtgard,
+      avtilldelaPerson,
       skapaRum,
       uppdateraRum,
       taBortRum,
