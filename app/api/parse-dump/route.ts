@@ -1,0 +1,128 @@
+// Steg 9.5 — ersätter den fasta stubben i lib/dumpStub.ts (borttagen). Tar
+// emot fritexten från skärm 3, ber Claude Haiku dela upp den i uppgifter och
+// gissa rum/prioritet, och validerar svaret innan det går vidare till
+// väntan/sorterings-skärmen (skärm 4). Nyckeln (.env.local) läses bara här,
+// aldrig i klientkod.
+import { NextResponse } from "next/server";
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
+
+const MAX_TEXT_LENGTH = 2000;
+
+const ForslagSchema = z.object({
+  rubrik: z.string().describe("Kort rubrik på svenska, t.ex. 'Byt packning i kranen'."),
+  rumId: z.string().describe("Id för rummet uppgiften hör till — måste vara ett av de angivna rum-id:na."),
+  prioritet: z.enum(["Gör snart", "Kan vänta"]),
+  insats: z.enum(["Liten insats", "Medel insats", "Stor insats"]),
+  tidsuppskattning: z
+    .string()
+    .describe("Kort tidsangivelse på svenska, t.ex. '30 min', '2–3 timmar' eller 'En dag'."),
+  motivering: z
+    .string()
+    .describe("En till två meningar på svenska som förklarar varför uppgiften är värd att göra."),
+});
+
+const SvarSchema = z.object({
+  forslag: z.array(ForslagSchema),
+});
+
+function systemPrompt(rumlista: string): string {
+  return `Du är sorteringsmotorn i Husplanen, en app som hjälper husägare hålla koll på husunderhåll.
+
+Användaren har skrivit av sig i fritext — en sak per rad är vanligast, men raderna kan vara slarviga: flera saker på samma rad, ingen radbrytning alls, eller väldigt kortfattat. Din uppgift är att dela upp texten i enskilda uppgifter och för varje uppgift avgöra rum, prioritet, insats, tidsuppskattning och en kort motivering — exakt som en omtänksam partner som läser igenom listan och sorterar den.
+
+Tillgängliga rum (välj rumId ENDAST bland dessa, ange id:t exakt som det står):
+${rumlista}
+
+Regler:
+- En rad kan innehålla flera separata uppgifter (t.ex. "kranen droppar, måla om staket, byta filter i ventilationen" är TRE uppgifter) — dela upp dem.
+- Om rummet inte nämns eller är oklart (t.ex. "fixa lampan"): gissa det mest sannolika rummet utifrån vad uppgiften faktiskt handlar om — tänk på var i ett svenskt hem den sortens sak vanligtvis finns eller sköts (husteknik som värmepump, ventilation eller vattenledningar hör t.ex. oftast hemma i tvättstugan eller motsvarande utrymme om inget bättre rum finns). Välj aldrig samma rum slentrianmässigt för flera orelaterade uppgifter bara för att det är enklast — om osäker, variera hellre mellan rimliga alternativ än att alltid falla tillbaka på det första rummet i listan.
+- Prioritet "Gör snart": akut, risk för skada på huset, eller säkerhet (läckor, elfel, trasiga lås). Annars "Kan vänta".
+- Insats: "Liten insats" (under en timme, klarar man själv), "Medel insats" (några timmar, visst kunnande), "Stor insats" (en dag eller mer, oftast hantverkare).
+- Motivering: konkret och sakligt, aldrig alarmistiskt — samma ton som resten av appen. Förklara varför just den här uppgiften är värd att göra.
+- Rubriken ska vara kort och gå att förstå utan resten av texten.
+- Hitta inte på uppgifter som inte finns i texten, och hoppa inte över någon rad som beskriver något konkret att göra.`;
+}
+
+type Rum = { id: string; namn: string };
+
+function parseRum(input: unknown): Rum[] {
+  if (!Array.isArray(input)) return [];
+  return input.filter((r): r is Rum => {
+    return (
+      typeof r === "object" &&
+      r !== null &&
+      typeof (r as { id?: unknown }).id === "string" &&
+      typeof (r as { namn?: unknown }).namn === "string"
+    );
+  });
+}
+
+export async function POST(request: Request) {
+  let body: { text?: unknown; rum?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Ogiltig förfrågan." }, { status: 400 });
+  }
+
+  const text = typeof body.text === "string" ? body.text.trim() : "";
+  const rum = parseRum(body.rum);
+
+  if (!text) {
+    return NextResponse.json({ ok: false, error: "Ingen text att sortera." }, { status: 400 });
+  }
+  if (text.length > MAX_TEXT_LENGTH) {
+    return NextResponse.json(
+      { ok: false, error: `Texten är för lång (max ${MAX_TEXT_LENGTH} tecken).` },
+      { status: 400 },
+    );
+  }
+  if (rum.length === 0) {
+    return NextResponse.json({ ok: false, error: "Inga rum att välja mellan." }, { status: 400 });
+  }
+
+  const client = new Anthropic();
+  const rumlista = rum.map((r) => `${r.id}: ${r.namn}`).join("\n");
+
+  try {
+    const response = await client.messages.parse({
+      model: "claude-haiku-4-5",
+      max_tokens: 4096,
+      system: systemPrompt(rumlista),
+      messages: [{ role: "user", content: text }],
+      output_config: { format: zodOutputFormat(SvarSchema) },
+    });
+
+    if (!response.parsed_output) {
+      return NextResponse.json({ ok: false, error: "Kunde inte tolka svaret från modellen." }, { status: 502 });
+    }
+
+    const rumIds = new Set(rum.map((r) => r.id));
+    const forslag = response.parsed_output.forslag.map((f) => ({
+      ...f,
+      rumId: rumIds.has(f.rumId) ? f.rumId : rum[0].id,
+      traffatRum: rumIds.has(f.rumId),
+    }));
+
+    return NextResponse.json({ ok: true, forslag });
+  } catch (error) {
+    if (error instanceof Anthropic.AuthenticationError) {
+      console.error("parse-dump: ogiltig eller saknad API-nyckel", error);
+      return NextResponse.json({ ok: false, error: "Serverkonfigurationen saknar en giltig API-nyckel." }, { status: 500 });
+    }
+    if (error instanceof Anthropic.RateLimitError) {
+      return NextResponse.json(
+        { ok: false, error: "För många förfrågningar just nu — försök igen om en liten stund." },
+        { status: 429 },
+      );
+    }
+    if (error instanceof Anthropic.APIError) {
+      console.error("parse-dump: API-fel", error);
+      return NextResponse.json({ ok: false, error: "Kunde inte nå modellen just nu." }, { status: 502 });
+    }
+    console.error("parse-dump: okänt fel", error);
+    return NextResponse.json({ ok: false, error: "Något gick fel." }, { status: 500 });
+  }
+}
