@@ -72,7 +72,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           >
             ←
           </button>
-          <span className="font-fraunces text-[22px] text-mork">{rummet.namn}</span>
+          <h1 className="font-fraunces text-[22px] text-mork">{rummet.namn}</h1>
         </div>
         <Link
           href={`/plan/rum/${rummet.id}/redigera`}
@@ -84,8 +84,10 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
 
       <div role="tablist" className="mb-5 flex gap-5 border-b border-ram-stark">
         <button
+          id="flik-rum-atgarder"
           role="tab"
           aria-selected={flik === "atgarder"}
+          aria-controls="panel-rum-atgarder"
           onClick={() => setFlik("atgarder")}
           className={`flex min-h-[44px] items-center gap-1 pb-2.5 text-sm ${
             flik === "atgarder" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
@@ -94,8 +96,10 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           Åtgärder <span className="text-[11px]">{oppnaAtgarder.length}</span>
         </button>
         <button
+          id="flik-rum-historik"
           role="tab"
           aria-selected={flik === "historik"}
+          aria-controls="panel-rum-historik"
           onClick={() => setFlik("historik")}
           className={`min-h-[44px] pb-2.5 text-sm ${
             flik === "historik" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
@@ -104,8 +108,10 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           Historik
         </button>
         <button
+          id="flik-rum-fakta"
           role="tab"
           aria-selected={flik === "fakta"}
+          aria-controls="panel-rum-fakta"
           onClick={() => setFlik("fakta")}
           className={`min-h-[44px] pb-2.5 text-sm ${
             flik === "fakta" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
@@ -115,26 +121,29 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
         </button>
       </div>
 
-      {flik === "atgarder" &&
-        (oppnaAtgarder.length === 0 ? (
-          <p className="text-sm text-text-svag">Inget planerat för {rummet.namn.toLowerCase()} just nu.</p>
-        ) : (
-          <div className="flex flex-col gap-1">
-            {oppnaAtgarder.map((a) => (
-              <Link key={a.id} href={`/plan/${a.id}`} className="block">
-                <Fack>
-                  <span className="flex-1">
-                    <span className="block text-sm font-medium text-mork">{a.rubrik}</span>
-                    <span className="block text-xs text-text-svag">{a.prioritet}</span>
-                  </span>
-                </Fack>
-              </Link>
-            ))}
-          </div>
-        ))}
+      {flik === "atgarder" && (
+        <div role="tabpanel" id="panel-rum-atgarder" aria-labelledby="flik-rum-atgarder">
+          {oppnaAtgarder.length === 0 ? (
+            <p className="text-sm text-text-svag">Inget planerat för {rummet.namn.toLowerCase()} just nu.</p>
+          ) : (
+            <div className="flex flex-col gap-1">
+              {oppnaAtgarder.map((a) => (
+                <Link key={a.id} href={`/plan/${a.id}`} className="block">
+                  <Fack>
+                    <span className="flex-1">
+                      <span className="block text-sm font-medium text-mork">{a.rubrik}</span>
+                      <span className="block text-xs text-text-svag">{a.prioritet}</span>
+                    </span>
+                  </Fack>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {flik === "historik" && (
-        <div className="flex flex-col">
+        <div role="tabpanel" id="panel-rum-historik" aria-labelledby="flik-rum-historik" className="flex flex-col">
           {rumsposter.length === 0 ? (
             <p className="mb-4 text-sm text-text-svag">Inget noterat för {rummet.namn.toLowerCase()} än.</p>
           ) : (
@@ -177,7 +186,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
       )}
 
       {flik === "fakta" && (
-        <div className="flex flex-col">
+        <div role="tabpanel" id="panel-rum-fakta" aria-labelledby="flik-rum-fakta" className="flex flex-col">
           {faktalista.length === 0 ? (
             <p className="mb-4 text-sm text-text-svag">Inga fakta registrerade än.</p>
           ) : (

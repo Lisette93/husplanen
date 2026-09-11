@@ -61,3 +61,14 @@ body {
   background: var(--color-bakgrund);
   color: var(--color-text);
 }
+
+/*
+  BYGGREGLER §5: "outline: 3px solid #A34E26; outline-offset: 2px. Aldrig
+  outline: none." De flesta kontroller sätter det själva via Tailwinds
+  focus-visible-klasser, men rubriker som får fokus programmatiskt vid
+  skärmbyte (FokusVidSkarmbyte) har ingen egen — den här täcker dem.
+*/
+[tabindex="-1"]:focus-visible {
+  outline: 3px solid var(--color-terra);
+  outline-offset: 2px;
+}

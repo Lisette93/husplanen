@@ -28,9 +28,11 @@ export default function PlanPage() {
 
       <div role="tablist" className="mb-5 flex gap-6 border-b border-ram-stark">
         <button
+          id="flik-atgarder"
           role="tab"
           onClick={() => setFlik("atgarder")}
           aria-selected={flik === "atgarder"}
+          aria-controls="panel-atgarder"
           className={`flex min-h-[44px] items-center gap-1.5 pb-2.5 text-[15px] ${
             flik === "atgarder"
               ? "border-b-2 border-terra font-medium text-mork"
@@ -39,15 +41,17 @@ export default function PlanPage() {
         >
           Åtgärder
           {antalForeslagna > 0 && (
-            <span className="flex h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-terra px-1 text-[11px] font-bold text-papper">
+            <span className="flex min-h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-terra px-1 text-[11px] font-bold text-papper">
               {antalForeslagna}
             </span>
           )}
         </button>
         <button
+          id="flik-rum"
           role="tab"
           onClick={() => setFlik("rum")}
           aria-selected={flik === "rum"}
+          aria-controls="panel-rum"
           className={`flex min-h-[44px] items-center pb-2.5 text-[15px] ${
             flik === "rum" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
           }`}
@@ -56,7 +60,15 @@ export default function PlanPage() {
         </button>
       </div>
 
-      {flik === "atgarder" ? <AtgarderFlik /> : <RumFlik />}
+      {flik === "atgarder" ? (
+        <div role="tabpanel" id="panel-atgarder" aria-labelledby="flik-atgarder" className="flex flex-1 flex-col">
+          <AtgarderFlik />
+        </div>
+      ) : (
+        <div role="tabpanel" id="panel-rum" aria-labelledby="flik-rum" className="flex flex-1 flex-col">
+          <RumFlik />
+        </div>
+      )}
     </main>
   );
 }

@@ -64,7 +64,7 @@ export default function OnboardingDelaPage() {
                 />
                 <span
                   className={cn(
-                    "mt-0.5 flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-pill text-[11px] text-bakgrund",
+                    "mt-0.5 flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-pill text-[11px] text-bakgrund",
                     vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-streckad",
                   )}
                 >

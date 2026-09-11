@@ -59,7 +59,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
         <Link href={`/plan/rum/${rumId}`} className="min-h-[44px] py-3 text-[13px] text-text-svag">
           Avbryt
         </Link>
-        <span className="font-fraunces text-[17px] text-mork">Ändra rum</span>
+        <h1 className="font-fraunces text-[17px] text-mork">Ändra rum</h1>
         <button onClick={sparaRummet} className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
           Spara
         </button>

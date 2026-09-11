@@ -59,7 +59,17 @@ export function Dialog({ open, onClose, title, children, className, initialFocus
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-[rgba(28,24,16,.55)]" onClick={onClose}>
+    <div className="fixed inset-0 z-50 bg-[rgba(28,24,16,.55)]">
+      {/* Overlayn stänger vid klick men är inte en egen stoppunkt i tangentbordsordningen —
+          Escape (ovan) är keyboard-vägen, och en riktig <button> (inte en div med onClick,
+          BYGGREGLER §5) håller ändå samma beteende för musen. */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={onClose}
+        className="absolute inset-0 h-full w-full cursor-default"
+      />
       <div
         ref={kortRef}
         role="dialog"

@@ -28,7 +28,7 @@ export default function NyttRumPage() {
         <Link href="/plan" className="min-h-[44px] py-3 text-[13px] text-text-svag">
           Avbryt
         </Link>
-        <span className="font-fraunces text-[17px] text-mork">Nytt rum</span>
+        <h1 className="font-fraunces text-[17px] text-mork">Nytt rum</h1>
         <button
           onClick={sparaRummet}
           disabled={!varde.namn.trim()}

@@ -60,7 +60,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
   return (
     <Dialog open={open} onClose={hoppaOver} title="Lägg till i Tidslinjen?" initialFocusRef={sparaKnappRef}>
       <div className="mb-2.5 flex items-center gap-2">
-        <span className="flex h-[22px] w-[22px] items-center justify-center rounded-pill bg-gron text-[11px] text-bakgrund">
+        <span className="flex min-h-[22px] min-w-[22px] items-center justify-center rounded-pill bg-gron text-[11px] text-bakgrund">
           ✓
         </span>
         <span className="text-[11px] font-medium uppercase tracking-[1.5px] text-gron">
@@ -74,7 +74,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
       <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vad kostade det?
       </label>
-      <div className="mb-2.5 flex min-h-[48px] items-center justify-between rounded-beslut border border-ram px-[14px]">
+      <div className="mb-2.5 flex min-h-[48px] items-center justify-between rounded-beslut border border-ram px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
         <input
           type="number"
           min={0}
@@ -95,7 +95,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         placeholder="Firma eller ni själva"
         value={leverantor}
         onChange={(event) => setLeverantor(event.target.value)}
-        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-ram px-[14px] text-sm text-mork placeholder:text-streckad focus:outline-none"
+        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-ram px-[14px] text-sm text-mork placeholder:text-streckad focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
 
       <div className="mb-4 flex gap-2">
@@ -115,7 +115,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
             autoFocus
             value={garantiAr}
             onChange={(event) => setGarantiAr(event.target.value)}
-            className="min-h-[44px] flex-1 rounded-pill border-[1.5px] border-gron px-3 text-center text-[13px] text-mork focus:outline-none"
+            className="min-h-[44px] flex-1 rounded-pill border-[1.5px] border-gron px-3 text-center text-[13px] text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
           />
         ) : (
           <button

@@ -78,7 +78,7 @@ function NyTidslinjepostFormular() {
         >
           Avbryt
         </Link>
-        <span className="font-fraunces text-[17px] text-mork">Ny post</span>
+        <h1 className="font-fraunces text-[17px] text-mork">Ny post</h1>
         <button
           onClick={sparaPosten}
           disabled={!giltigt}
@@ -184,7 +184,7 @@ function NyTidslinjepostFormular() {
               <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
                 Kostnad
               </label>
-              <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-ram bg-papper px-[14px]">
+              <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-ram bg-papper px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
                 <input
                   type="number"
                   min={0}
