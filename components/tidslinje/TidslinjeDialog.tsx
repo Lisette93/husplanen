@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
 import { formateraDagOchManad, getAktuellPerson } from "@/lib/data";
@@ -17,6 +17,7 @@ type TidslinjeDialogProps = {
 export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps) {
   const { laggTillTidslinjepost } = useRumData();
   const sparaKnappRef = useRef<HTMLButtonElement>(null);
+  const faltId = useId();
 
   const [kostnad, setKostnad] = useState("");
   const [leverantor, setLeverantor] = useState("");
@@ -72,11 +73,12 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         Om du fyller i det nu har ni det kvar när garantin ska användas — eller när huset ska säljas.
       </p>
 
-      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+      <label htmlFor={`${faltId}-kostnad`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vad kostade det?
       </label>
       <div className="mb-2.5 flex min-h-[48px] items-center justify-between rounded-beslut border border-ram px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
         <input
+          id={`${faltId}-kostnad`}
           type="number"
           min={0}
           inputMode="numeric"
@@ -88,10 +90,11 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         <span className="text-[13px] text-text-svag">kr</span>
       </div>
 
-      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+      <label htmlFor={`${faltId}-leverantor`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vem gjorde det?
       </label>
       <input
+        id={`${faltId}-leverantor`}
         type="text"
         placeholder="Firma eller ni själva"
         value={leverantor}
@@ -113,6 +116,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
             type="text"
             inputMode="numeric"
             placeholder="År"
+            aria-label="Garanti till år"
             autoFocus
             value={garantiAr}
             onChange={(event) => setGarantiAr(event.target.value)}

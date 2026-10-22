@@ -99,6 +99,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
                 {visaFlyttaFor === a.id && (
                   <select
                     autoFocus
+                    aria-label={`Flytta ${a.rubrik} till rum`}
                     className="mt-1.5 min-h-[44px] w-full rounded-beslut border border-ram bg-papper px-3 text-sm text-text"
                     defaultValue=""
                     onChange={(event) => {
@@ -124,6 +125,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
             {visaFlyttaAllt ? (
               <select
                 autoFocus
+                aria-label="Flytta allt till rum"
                 className="min-h-[44px] w-full rounded-beslut border border-ram bg-papper px-3 text-sm text-text"
                 defaultValue=""
                 onChange={(event) => {

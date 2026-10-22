@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useId, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Beslut } from "@/components/ui/Beslut";
@@ -27,6 +27,7 @@ function NyTidslinjepostFormular() {
   const sokparametrar = useSearchParams();
   const { rum, laggTillTidslinjepost } = useRumData();
   const forvaldRum = sokparametrar.get("rum");
+  const faltId = useId();
 
   const [typ, setTyp] = useState<Posttyp>("atgard");
   const [rubrik, setRubrik] = useState("");
@@ -137,10 +138,11 @@ function NyTidslinjepostFormular() {
         </div>
       </fieldset>
 
-      <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+      <label htmlFor={`${faltId}-rubrik`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vad hände?
       </label>
       <input
+        id={`${faltId}-rubrik`}
         type="text"
         value={rubrik}
         onChange={(event) => setRubrik(event.target.value)}
@@ -149,10 +151,11 @@ function NyTidslinjepostFormular() {
 
       <div className="mb-1.5 flex gap-2">
         <div className="flex-1">
-          <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+          <label htmlFor={`${faltId}-nar`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             När
           </label>
           <input
+            id={`${faltId}-nar`}
             type="month"
             value={manad}
             onChange={(event) => setManad(event.target.value)}
@@ -160,10 +163,11 @@ function NyTidslinjepostFormular() {
           />
         </div>
         <div className="flex-1">
-          <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+          <label htmlFor={`${faltId}-rum`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             Rum
           </label>
           <select
+            id={`${faltId}-rum`}
             value={rumId}
             onChange={(event) => setRumId(event.target.value)}
             className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
@@ -182,11 +186,12 @@ function NyTidslinjepostFormular() {
         <>
           <div className="mb-2 flex gap-2">
             <div className="flex-1">
-              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+              <label htmlFor={`${faltId}-kostnad`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
                 Kostnad
               </label>
               <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-ram bg-papper px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
                 <input
+                  id={`${faltId}-kostnad`}
                   type="number"
                   min={0}
                   inputMode="numeric"
@@ -199,11 +204,19 @@ function NyTidslinjepostFormular() {
               </div>
             </div>
             <div className="flex-1">
-              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-                Garanti till
-              </label>
+              {/* Etiketten kopplas bara till fältet; knappen bär ett eget namn tills fältet visas. */}
+              {garantiAktiv ? (
+                <label htmlFor={`${faltId}-garanti`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+                  Garanti till
+                </label>
+              ) : (
+                <div aria-hidden="true" className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+                  Garanti till
+                </div>
+              )}
               {garantiAktiv ? (
                 <input
+                  id={`${faltId}-garanti`}
                   type="text"
                   inputMode="numeric"
                   autoFocus
@@ -215,6 +228,7 @@ function NyTidslinjepostFormular() {
               ) : (
                 <button
                   onClick={() => setGarantiAktiv(true)}
+                  aria-label="Lägg till garanti"
                   className="flex min-h-[52px] w-full items-center rounded-beslut border-[1.5px] border-dashed border-streckad bg-papper px-[14px] text-sm text-terra"
                 >
                   Lägg till
