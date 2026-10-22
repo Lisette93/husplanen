@@ -14,7 +14,7 @@ import { useTillbaka } from "@/components/nav/AppHistorik";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const tillbaka = useTillbaka("/plan");
-  const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
+  const { atgarder, rum: allaRum, markeraAtgardKlar, vaxlaForarbete } = useRumData();
   const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
   const [visaTilldelaDialog, setVisaTilldelaDialog] = useState(false);
   const [visaAndraDialog, setVisaAndraDialog] = useState(false);
@@ -128,7 +128,12 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           </legend>
           <div className="divide-y divide-ram-ljus">
             {atgard.forarbetslista.map((punkt) => (
-              <Checkbox key={punkt} label={punkt} />
+              <Checkbox
+                key={punkt}
+                label={punkt}
+                checked={atgard.avbockatForarbete?.includes(punkt) ?? false}
+                onChange={() => vaxlaForarbete(atgard.id, punkt)}
+              />
             ))}
           </div>
         </fieldset>

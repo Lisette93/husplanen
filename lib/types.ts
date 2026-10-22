@@ -70,6 +70,8 @@ export type Atgard = {
   insats: Insats;
   tidsuppskattning: string;
   forarbetslista: string[];
+  /** De punkter i forarbetslista som bockats av (skärm 2). */
+  avbockatForarbete?: string[];
   tilldeladePersonIds: string[];
   avsandare: Avsandare;
   tillstand: AtgardTillstand;

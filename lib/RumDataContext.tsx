@@ -31,6 +31,7 @@ type RumDataContextValue = {
   tidslinjeposter: Tidslinjepost[];
   bekraftaAtgard: (atgardId: string) => void;
   markeraAtgardKlar: (atgardId: string) => void;
+  vaxlaForarbete: (atgardId: string, punkt: string) => void;
   tilldelaAtgard: (atgardId: string, personIds: string[]) => void;
   avtilldelaPerson: (atgardId: string, personId: string) => void;
   skapaRum: (indata: NyttRumIndata) => string;
@@ -77,6 +78,22 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
     function markeraAtgardKlar(atgardId: string) {
       setAtgarder((forra) =>
         forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
+      );
+    }
+
+    /** Uppgiftsdetaljens förarbetslista — kryssen ligger i state så de finns kvar när man går tillbaka (QA-17). */
+    function vaxlaForarbete(atgardId: string, punkt: string) {
+      setAtgarder((forra) =>
+        forra.map((a) => {
+          if (a.id !== atgardId) return a;
+          const avbockat = a.avbockatForarbete ?? [];
+          return {
+            ...a,
+            avbockatForarbete: avbockat.includes(punkt)
+              ? avbockat.filter((p) => p !== punkt)
+              : [...avbockat, punkt],
+          };
+        }),
       );
     }
 
@@ -198,6 +215,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       tidslinjeposter,
       bekraftaAtgard,
       markeraAtgardKlar,
+      vaxlaForarbete,
       tilldelaAtgard,
       avtilldelaPerson,
       skapaRum,
