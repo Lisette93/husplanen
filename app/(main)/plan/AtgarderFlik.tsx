@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
+import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { getPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
@@ -34,6 +35,8 @@ function ForslagskortExpanderat({
   rum?: Rum;
   onBekrafta: () => void;
 }) {
+  const [visaAndra, setVisaAndra] = useState(false);
+
   return (
     <Papper variant="streckad" className="mb-2 flex flex-col">
       <div className="mb-2 flex items-center gap-2">
@@ -51,10 +54,16 @@ function ForslagskortExpanderat({
         <Beslut variant="primar" className="flex-1" onClick={onBekrafta}>
           Bekräfta
         </Beslut>
-        <Beslut variant="sekundar" className="px-[18px]">
+        <Beslut variant="sekundar" className="px-[18px]" onClick={() => setVisaAndra(true)}>
           Ändra
         </Beslut>
       </div>
+      <AndraForslagDialog
+        key={visaAndra ? `${atgard.id}-oppen` : `${atgard.id}-stangd`}
+        atgard={atgard}
+        open={visaAndra}
+        onClose={() => setVisaAndra(false)}
+      />
     </Papper>
   );
 }

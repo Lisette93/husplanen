@@ -37,6 +37,7 @@ type RumDataContextValue = {
   uppdateraRum: (rumId: string, indata: NyttRumIndata) => void;
   taBortRum: (rumId: string) => void;
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
+  andraRumOchPrioritet: (atgardId: string, andring: { rumId: string; prioritet: Prioritet }) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
@@ -132,6 +133,14 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    /** Förslagskortets "Ändra" (skärm 1) — rum och prioritet rättas innan bekräftelse. */
+    function andraRumOchPrioritet(atgardId: string, andring: { rumId: string; prioritet: Prioritet }) {
+      flyttaAtgard(atgardId, andring.rumId);
+      setAtgarder((forra) =>
+        forra.map((a) => (a.id === atgardId ? { ...a, prioritet: andring.prioritet } : a)),
+      );
+    }
+
     function flyttaAlltFranRum(franRumId: string, tillRumId: string) {
       setAtgarder((forra) => forra.map((a) => (a.rumId === franRumId ? { ...a, rumId: tillRumId } : a)));
       setTidslinjeposter((forra) => forra.map((p) => (p.rumId === franRumId ? { ...p, rumId: tillRumId } : p)));
@@ -177,6 +186,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       uppdateraRum,
       taBortRum,
       flyttaAtgard,
+      andraRumOchPrioritet,
       flyttaAlltFranRum,
       raknaRumskopplingar,
       laggTillTidslinjepost,
