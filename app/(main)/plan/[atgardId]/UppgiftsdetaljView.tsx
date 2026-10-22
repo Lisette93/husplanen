@@ -145,7 +145,9 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         >
           {klar ? "Klar ✓" : "Markera klar ✓"}
         </Beslut>
+        {/* // DOLD till efter användartest — bokning finns inte än (QA-10).
         <Beslut variant="sekundar">Boka en tid</Beslut>
+        */}
       </div>
 
       <TidslinjeDialog

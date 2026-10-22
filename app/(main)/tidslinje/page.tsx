@@ -131,7 +131,7 @@ export default function TidslinjePage() {
       </h1>
 
       <Papper className="mb-5">
-        <div className="mb-3.5 flex gap-5">
+        <div className="flex gap-5">
           <div>
             <div className="font-fraunces text-2xl text-mork">{summa.toLocaleString("sv-SE")} kr</div>
             <div className="text-xs text-text-svag">Lagt på huset i år</div>
@@ -141,9 +141,11 @@ export default function TidslinjePage() {
             <div className="text-xs text-text-svag">garantier löper</div>
           </div>
         </div>
-        <button className="min-h-[44px] w-full rounded-beslut border-[1.5px] border-streckad text-[13.5px] text-text">
+        {/* // DOLD till efter användartest — PDF-exporten finns inte än (QA-37).
+        <button className="mt-3.5 min-h-[44px] w-full rounded-beslut border-[1.5px] border-streckad text-[13.5px] text-text">
           Spara som PDF till mäklaren
         </button>
+        */}
       </Papper>
 
       <label htmlFor={sokfaltId} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">

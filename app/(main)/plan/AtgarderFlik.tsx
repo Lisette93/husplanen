@@ -159,9 +159,11 @@ export function AtgarderFlik() {
           >
             Dumpa något →
           </Link>
+          {/* // DOLD till efter användartest — förslag utifrån hustyp finns inte än (QA-12).
           <button className="min-h-[48px] rounded-beslut border-[1.5px] border-streckad text-sm text-text">
             Se vad som är vanligt i din villa
           </button>
+          */}
         </div>
       </div>
     );

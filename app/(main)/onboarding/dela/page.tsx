@@ -90,12 +90,15 @@ export default function OnboardingDelaPage() {
           <div className="mb-1.5 font-fraunces text-2xl tracking-[2px] text-mork">
             {hus.delningskod}
           </div>
-          <p className="mb-3.5 text-[12.5px] leading-normal text-text-svag">
+          <p className="text-[12.5px] leading-normal text-text-svag">
             Den som har koden kommer in i ert hus. Den går att byta senare.
           </p>
+          {/* // DOLD till efter användartest — delning finns inte än (QA-08). Lägg tillbaka "mb-3.5"
+              på stycket ovan när knappen visas igen.
           <button className="min-h-[44px] w-full rounded-beslut border-[1.5px] border-streckad text-sm text-text">
             Dela länk
           </button>
+          */}
         </Papper>
       )}
       {delning === "flera" && (
