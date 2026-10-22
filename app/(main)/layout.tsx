@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ConditionalBottomNav } from "@/components/nav/ConditionalBottomNav";
 import { FokusVidSkarmbyte } from "@/components/a11y/FokusVidSkarmbyte";
+import { AppHistorik } from "@/components/nav/AppHistorik";
 import { RumDataProvider } from "@/lib/RumDataContext";
 
 export default function HuvudLayout({ children }: { children: ReactNode }) {
@@ -12,6 +13,7 @@ export default function HuvudLayout({ children }: { children: ReactNode }) {
       <div className="flex w-full max-w-[390px] flex-col bg-bakgrund">
         <RumDataProvider>
           <FokusVidSkarmbyte />
+          <AppHistorik />
           {children}
           <ConditionalBottomNav />
         </RumDataProvider>

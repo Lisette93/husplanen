@@ -2,7 +2,6 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Fack } from "@/components/ui/Fack";
 import { Papper } from "@/components/ui/Papper";
 import { Rost } from "@/components/ui/Rost";
@@ -14,6 +13,7 @@ import {
   formateraTidslinjedatum,
 } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
+import { useTillbaka } from "@/components/nav/AppHistorik";
 
 type Flik = "atgarder" | "historik" | "fakta";
 
@@ -43,7 +43,7 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
-  const router = useRouter();
+  const tillbaka = useTillbaka("/plan");
   const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
   const [nyssTillagd, setNyssTillagd] = useState(false);
@@ -54,7 +54,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
         <p className="text-sm text-text-svag">Rummet hittades inte.</p>
-        <button onClick={() => router.back()} className="min-h-[44px] text-sm font-medium text-terra">
+        <button onClick={tillbaka} className="min-h-[44px] text-sm font-medium text-terra">
           ← Tillbaka
         </button>
       </main>
@@ -90,7 +90,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
       <div className="mb-4.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => router.back()}
+            onClick={tillbaka}
             aria-label="Tillbaka"
             className="flex h-11 w-11 -ml-2.5 items-center justify-center text-lg text-text"
           >

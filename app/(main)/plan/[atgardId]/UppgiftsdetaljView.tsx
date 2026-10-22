@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Pill } from "@/components/ui/Pill";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
@@ -11,9 +10,10 @@ import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { getPerson, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
+import { useTillbaka } from "@/components/nav/AppHistorik";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
-  const router = useRouter();
+  const tillbaka = useTillbaka("/plan");
   const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
   const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
   const [visaTilldelaDialog, setVisaTilldelaDialog] = useState(false);
@@ -24,7 +24,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
         <p className="text-sm text-text-svag">Åtgärden finns inte längre.</p>
-        <button onClick={() => router.back()} className="min-h-[44px] text-sm font-medium text-terra">
+        <button onClick={tillbaka} className="min-h-[44px] text-sm font-medium text-terra">
           ← Tillbaka
         </button>
       </main>
@@ -58,7 +58,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
       <div className="mb-5 flex items-center justify-between">
         <button
-          onClick={() => router.back()}
+          onClick={tillbaka}
           className="min-h-[44px] py-3 text-sm text-text-svag"
         >
           ← Tillbaka
