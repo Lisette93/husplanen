@@ -9,14 +9,12 @@ import {
   getPerson,
   getRumById,
   getAktuellPerson,
-  getSummaSpenderat,
-  getAktivaGarantier,
+  beraknaSummaSpenderat,
+  beraknaAktivaGarantier,
   formateraTidslinjedatum,
 } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Rum, Tidslinjepost } from "@/lib/types";
-
-const REFERENSAR = 2026;
 
 /**
  * Sökbar historik (CLAUDE.md): varje ord i frågan ska träffa titel, rum, år
@@ -99,8 +97,10 @@ export default function TidslinjePage() {
   const [sokning, setSokning] = useState("");
   const sokord = sokning.toLocaleLowerCase("sv-SE").split(/\s+/).filter(Boolean);
   const viewer = getAktuellPerson();
-  const summa = getSummaSpenderat(REFERENSAR);
-  const antalGarantier = getAktivaGarantier(REFERENSAR).length;
+  // Räknas på hela historiken (inte sökträffarna) och innevarande år.
+  const iAr = new Date().getFullYear();
+  const summa = beraknaSummaSpenderat(tidslinjeposter, iAr);
+  const antalGarantier = beraknaAktivaGarantier(tidslinjeposter, iAr).length;
 
   const sorterade = tidslinjeposter
     .filter((post) => matcharSokning(post, sokord, rum))

@@ -86,9 +86,13 @@ function garantiAr(garantidatum: string | null): number | null {
   return Number.isNaN(ar) ? null : ar;
 }
 
-/** Tidslinjeposter (typ åtgärd) med en garanti som fortfarande löper. */
-export function getAktivaGarantier(referensAr = 2026): Tidslinjepost[] {
-  return tidslinjeposter.filter((post) => {
+/**
+ * Tidslinjeposter (typ åtgärd) med en garanti som fortfarande löper. Tar
+ * emot posterna explicit så siffran räknas på RumDataContexts levande
+ * tillstånd, inte fixturen.
+ */
+export function beraknaAktivaGarantier(poster: Tidslinjepost[], referensAr: number): Tidslinjepost[] {
+  return poster.filter((post) => {
     if (post.typ !== "atgard") return false;
     const ar = garantiAr(post.garantidatum);
     return ar !== null && ar >= referensAr;
@@ -96,8 +100,8 @@ export function getAktivaGarantier(referensAr = 2026): Tidslinjepost[] {
 }
 
 /** "Lagt på huset i år" (skärm 15) — summan av kostnad för ett givet år. */
-export function getSummaSpenderat(ar: number): number {
-  return tidslinjeposter
+export function beraknaSummaSpenderat(poster: Tidslinjepost[], ar: number): number {
+  return poster
     .filter((post) => post.typ === "atgard" && post.datum.startsWith(String(ar)))
     .reduce((summa, post) => summa + (post.typ === "atgard" ? (post.kostnad ?? 0) : 0), 0);
 }
