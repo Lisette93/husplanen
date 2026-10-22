@@ -169,6 +169,9 @@ export const atgarder: Atgard[] = [
  * 2026-daterade posterna räknas mot "i år" (28 400 + 3 400 = 31 800 kr).
  * De tre garantierna (2036, 2028, 2027) sträcker sig över hela historiken,
  * inte bara 2026 — annars saknas två av de tre.
+ *
+ * Takbytet 2019 används i användartestet (sökning på kvitto/rum/år) och
+ * saknar medvetet garanti så att "3 garantier löper" står kvar.
  */
 export const tidslinjeposter: Tidslinjepost[] = [
   {
@@ -181,6 +184,7 @@ export const tidslinjeposter: Tidslinjepost[] = [
     leverantor: "Uppsala Mark & Grund",
     garantidatum: "2036",
     kvitto: true,
+    dokument: ["Kvitto Uppsala Mark & Grund 2026-05.pdf"],
     foton: 2,
     utforarePersonId: "karl",
     kalla: "manuell",
@@ -203,6 +207,7 @@ export const tidslinjeposter: Tidslinjepost[] = [
     leverantor: "Elgiganten",
     garantidatum: "2028",
     kvitto: true,
+    dokument: ["Kvitto Elgiganten diskmaskin.pdf"],
     foton: 0,
     utforarePersonId: "karl",
     kalla: "manuell",
@@ -217,6 +222,7 @@ export const tidslinjeposter: Tidslinjepost[] = [
     leverantor: "Uppsala VVS",
     garantidatum: null,
     kvitto: true,
+    dokument: ["Faktura Uppsala VVS golvbrunn.pdf"],
     foton: 0,
     utforarePersonId: "sara",
     kalla: "manuell",
@@ -231,8 +237,24 @@ export const tidslinjeposter: Tidslinjepost[] = [
     leverantor: "Elgiganten",
     garantidatum: "2027",
     kvitto: true,
+    dokument: ["Kvitto Elgiganten tvättmaskin.pdf"],
     foton: 0,
     utforarePersonId: "karl",
+    kalla: "manuell",
+  },
+  {
+    id: "tp-takbyte",
+    typ: "atgard",
+    datum: "2019-08-20",
+    rumId: "tak",
+    rubrik: "Takbyte, nya betongpannor",
+    kostnad: 186000,
+    leverantor: "Uppsala Takservice",
+    garantidatum: null,
+    kvitto: true,
+    dokument: ["Kvitto Uppsala Takservice takbyte 2019.pdf"],
+    foton: 4,
+    utforarePersonId: "sara",
     kalla: "manuell",
   },
 ];

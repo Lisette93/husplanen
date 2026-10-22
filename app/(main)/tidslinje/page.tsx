@@ -1,5 +1,6 @@
 "use client";
 
+import { useId, useState } from "react";
 import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Fack } from "@/components/ui/Fack";
@@ -13,9 +14,21 @@ import {
   formateraTidslinjedatum,
 } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
-import type { Tidslinjepost } from "@/lib/types";
+import type { Rum, Tidslinjepost } from "@/lib/types";
 
 const REFERENSAR = 2026;
+
+/**
+ * Sökbar historik (CLAUDE.md): varje ord i frågan ska träffa titel, rum, år
+ * eller ett dokumentnamn — "tak 2019" hittar takbytet, "kvitto" alla kvitton.
+ */
+function matcharSokning(post: Tidslinjepost, ord: string[], allaRum: Rum[]): boolean {
+  if (ord.length === 0) return true;
+  const rumNamn = allaRum.find((r) => r.id === post.rumId)?.namn ?? "";
+  const dokument = post.typ === "atgard" ? (post.dokument ?? []) : [];
+  const text = [post.rubrik, rumNamn, post.datum.slice(0, 4), ...dokument].join(" ").toLocaleLowerCase("sv-SE");
+  return ord.every((o) => text.includes(o));
+}
 
 function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
   const rum = getRumById(post.rumId);
@@ -49,16 +62,23 @@ function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
           {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
         </div>
       )}
-      {(post.garantidatum || post.kvitto || post.foton > 0) && (
+      {(post.garantidatum || post.kvitto || post.foton > 0 || (post.dokument?.length ?? 0) > 0) && (
         <div className="mb-2.5 flex flex-wrap gap-1.5">
           {post.garantidatum && (
             <span className="rounded-pill border-[1.5px] border-gron px-[10px] py-[4px] text-[11.5px] text-gron">
               Garanti till {post.garantidatum}
             </span>
           )}
-          {(post.kvitto || post.foton > 0) && (
+          {post.dokument?.map((namn) => (
+            <span key={namn} className="rounded-pill bg-ram-ljus px-[10px] py-[4px] text-[11.5px] text-text">
+              {namn}
+            </span>
+          ))}
+          {((post.kvitto && !post.dokument?.length) || post.foton > 0) && (
             <span className="rounded-pill bg-ram-ljus px-[10px] py-[4px] text-[11.5px] text-text">
-              {[post.kvitto && "Kvitto", post.foton > 0 && `${post.foton} foton`].filter(Boolean).join(" · ")}
+              {[post.kvitto && !post.dokument?.length && "Kvitto", post.foton > 0 && `${post.foton} foton`]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
           )}
         </div>
@@ -74,12 +94,17 @@ function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
 }
 
 export default function TidslinjePage() {
-  const { tidslinjeposter } = useRumData();
+  const { tidslinjeposter, rum } = useRumData();
+  const sokfaltId = useId();
+  const [sokning, setSokning] = useState("");
+  const sokord = sokning.toLocaleLowerCase("sv-SE").split(/\s+/).filter(Boolean);
   const viewer = getAktuellPerson();
   const summa = getSummaSpenderat(REFERENSAR);
   const antalGarantier = getAktivaGarantier(REFERENSAR).length;
 
-  const sorterade = [...tidslinjeposter].sort((a, b) => (a.datum < b.datum ? 1 : -1));
+  const sorterade = tidslinjeposter
+    .filter((post) => matcharSokning(post, sokord, rum))
+    .sort((a, b) => (a.datum < b.datum ? 1 : -1));
   const arGrupper = new Map<string, Tidslinjepost[]>();
   for (const post of sorterade) {
     const ar = post.datum.slice(0, 4);
@@ -114,6 +139,27 @@ export default function TidslinjePage() {
           Spara som PDF till mäklaren
         </button>
       </Papper>
+
+      <label htmlFor={sokfaltId} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+        Sök i historiken
+      </label>
+      <input
+        id={sokfaltId}
+        type="search"
+        value={sokning}
+        onChange={(event) => setSokning(event.target.value)}
+        placeholder="T.ex. tak, 2019 eller kvitto"
+        className="mb-5 min-h-[48px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-[15px] text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+      />
+
+      {/* Live-regionen står kvar i DOM:en så skärmläsare hör när antalet ändras. */}
+      <p role="status" className={sokord.length > 0 ? "mb-3 text-[13px] text-text-svag" : "sr-only"}>
+        {sokord.length === 0
+          ? ""
+          : sorterade.length === 0
+            ? `Inget i historiken matchar ”${sokning.trim()}”.`
+            : `${sorterade.length} ${sorterade.length === 1 ? "post" : "poster"} matchar.`}
+      </p>
 
       {[...arGrupper.entries()].map(([ar, poster]) => (
         <div key={ar}>

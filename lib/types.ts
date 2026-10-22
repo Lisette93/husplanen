@@ -90,6 +90,8 @@ export type TidslinjepostAtgard = TidslinjepostBas & {
   leverantor: string | null;
   garantidatum: string | null;
   kvitto: boolean;
+  /** Filnamn på bifogade dokument (kvitton, intyg) — sökbara i Tidslinjen. */
+  dokument?: string[];
   foton: number;
   utforarePersonId: string | null;
   kalla: "uppgift" | "manuell";
