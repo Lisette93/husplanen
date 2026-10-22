@@ -8,6 +8,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
+import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { getPerson, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
@@ -16,6 +17,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const { atgarder, rum: allaRum, markeraAtgardKlar } = useRumData();
   const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
   const [visaTilldelaDialog, setVisaTilldelaDialog] = useState(false);
+  const [visaAndraDialog, setVisaAndraDialog] = useState(false);
   const atgard = atgarder.find((a) => a.id === atgardId);
 
   if (!atgard) {
@@ -70,9 +72,21 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       </div>
 
       <h1 className="mb-1.5 font-fraunces text-2xl text-mork">{atgard.rubrik}</h1>
-      <p className="mb-5 text-[13px] text-text-svag">
-        {atgard.tidsuppskattning} · {atgard.prioritet} · {rum?.namn}
-      </p>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <p className="text-[13px] text-text-svag">
+          {atgard.tidsuppskattning} · {atgard.prioritet} · {rum?.namn}
+        </p>
+        {!klar && (
+          <button
+            type="button"
+            onClick={() => setVisaAndraDialog(true)}
+            aria-label="Ändra rum och prioritet"
+            className="min-h-[44px] shrink-0 px-1 text-[13px] font-medium text-terra"
+          >
+            Ändra
+          </button>
+        )}
+      </div>
 
       <button
         type="button"
@@ -138,6 +152,13 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         atgard={atgard}
         open={visaTidslinjeDialog}
         onClose={() => setVisaTidslinjeDialog(false)}
+      />
+      <AndraForslagDialog
+        key={visaAndraDialog ? "andra-oppen" : "andra-stangd"}
+        atgard={atgard}
+        titel="Ändra rum och prioritet"
+        open={visaAndraDialog}
+        onClose={() => setVisaAndraDialog(false)}
       />
       <TilldelaDialog
         key={visaTilldelaDialog ? "oppen" : "stangd"}
