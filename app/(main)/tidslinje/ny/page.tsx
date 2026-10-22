@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Beslut } from "@/components/ui/Beslut";
+import { getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 type Posttyp = "atgard" | "handelse";
@@ -49,7 +50,7 @@ function NyTidslinjepostFormular() {
         datum,
         rumId,
         rubrik: rubrik.trim(),
-        noteradAvPersonId: "sara",
+        noteradAvPersonId: getAktuellPerson().id,
       });
     } else {
       laggTillTidslinjepost({

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
-import { formateraDagOchManad } from "@/lib/data";
+import { formateraDagOchManad, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard } from "@/lib/types";
 
@@ -44,7 +44,8 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
       garantidatum: garantiAktiv && garantiAr ? garantiAr : null,
       kvitto,
       foton: 0,
-      utforarePersonId: null,
+      // Den som markerar klar är den som höll i den.
+      utforarePersonId: getAktuellPerson().id,
       kalla: "uppgift",
       atgardId: atgard.id,
     });
