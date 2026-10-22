@@ -1,0 +1,202 @@
+[
+  {
+    "model": "claude-haiku-4-5",
+    "korning": 1,
+    "ms": 4171,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 1399,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 282,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "forslag": [
+      {
+        "rubrik": "Byt packning i kranen",
+        "rumId": "badrum",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran slösar vatten och kan leda till vattenskador under tiden. Det är vanligtvis en enkel reparation med byte av packning."
+      },
+      {
+        "rubrik": "Måla om staket",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag eller mer",
+        "motivering": "Målning av staket är en estetisk och skyddande åtgärd som kan planeras när vädret är bra och tiden finns."
+      },
+      {
+        "rubrik": "Byta filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Ett dammigt ventilationsfilter minskar luftkvaliteten och gör systemet mindre effektivt. Regelbundna byten förhindrar problem."
+      }
+    ],
+    "blocktyper": [
+      "text"
+    ]
+  },
+  {
+    "model": "claude-haiku-4-5",
+    "korning": 2,
+    "ms": 3440,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 1399,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 283,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "forslag": [
+      {
+        "rubrik": "Byt packning i kranen",
+        "rumId": "badrum",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran slösar vatten och kan leda till vattenskador under tiden. En ny packning löser problemet snabbt."
+      },
+      {
+        "rubrik": "Måla om staket",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "Halv dag",
+        "motivering": "Målning av staket förlänger dess livslängd och förbättrar utseendet, men kan skjutas upp tills väder och tid tillåter."
+      },
+      {
+        "rubrik": "Byta filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Ett tätt ventilationsfilter försämrar luftväxlingen och ökar energiförbrukningen. Regelbundna byten håller systemet effektivt."
+      }
+    ],
+    "blocktyper": [
+      "text"
+    ]
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 6655,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 1731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 781,
+      "output_tokens_details": {
+        "thinking_tokens": 375
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "forslag": [
+      {
+        "rubrik": "Byt packning i kranen",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30–60 min",
+        "motivering": "En droppande kran slösar vatten och kan på sikt ge fuktskador och kalkavlagringar. Det är oftast en enkel åtgärd med en ny packning eller tätning."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Ny målning skyddar träet mot fukt och väder så att det håller längre. Arbetet kan planeras till en torr period när det passar."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15–30 min",
+        "motivering": "Ett rent filter ger bättre luftflöde och minskar risken för att damm och fukt sätter sig i systemet. Det är en återkommande underhållspunkt som tar kort tid."
+      }
+    ],
+    "blocktyper": [
+      "thinking",
+      "text"
+    ]
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 5548,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 1731,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 856,
+      "output_tokens_details": {
+        "thinking_tokens": 397
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "forslag": [
+      {
+        "rubrik": "Byt packning i droppande kran",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30–60 min",
+        "motivering": "En droppande kran slösar vatten och kan på sikt ge förhöjd vattenräkning. Oftast räcker det att byta packning eller tätning, vilket de flesta klarar själva med enkla verktyg."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "2–3 dagar",
+        "motivering": "Ny målning skyddar träet mot fukt och väder och förlänger livslängden. Arbetet tar tid eftersom det kräver förberedelse, slipning och flera strykningar, så det kan planeras in när vädret är lämpligt."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15–30 min",
+        "motivering": "Ett rent filter ger bättre luftflöde och gör att ventilationen fungerar som den ska. Det är en enkel åtgärd som görs med jämna mellanrum och brukar gå snabbt."
+      }
+    ],
+    "blocktyper": [
+      "thinking",
+      "text"
+    ]
+  }
+]
