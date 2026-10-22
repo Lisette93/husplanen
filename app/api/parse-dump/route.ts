@@ -83,7 +83,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Inga rum att välja mellan." }, { status: 400 });
   }
 
-  const client = new Anthropic();
+  // Standard är 10 min + 2 omförsök — för länge för en väntskärm (QA-15). Håll serverns
+  // gräns under klientens (lib/parseDump.ts) så användaren får serverns meddelande.
+  const client = new Anthropic({ timeout: 15_000, maxRetries: 1 });
   const rumlista = rum.map((r) => `${r.id}: ${r.namn}`).join("\n");
 
   try {
@@ -117,6 +119,9 @@ export async function POST(request: Request) {
         { ok: false, error: "För många förfrågningar just nu — försök igen om en liten stund." },
         { status: 429 },
       );
+    }
+    if (error instanceof Anthropic.APIConnectionTimeoutError) {
+      return NextResponse.json({ ok: false, error: "Det tog för lång tid att sortera. Kontrollera uppkopplingen och försök igen." }, { status: 504 });
     }
     if (error instanceof Anthropic.APIError) {
       console.error("parse-dump: API-fel", error);

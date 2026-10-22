@@ -15,15 +15,27 @@ export type DumpForslag = {
 
 export class DumpSorteringError extends Error {}
 
+/** Över serverns egen gräns (15 s × ett omförsök) men långt under SDK:ns standard på 10 min (QA-15). */
+const TIDSGRANS_MS = 35_000;
+
 export async function sorteraDumptext(text: string, rum: Rum[]): Promise<DumpForslag[]> {
-  const response = await fetch("/api/parse-dump", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      text,
-      rum: rum.map((r) => ({ id: r.id, namn: r.namn })),
-    }),
-  });
+  let response: Response;
+  try {
+    response = await fetch("/api/parse-dump", {
+      method: "POST",
+      signal: AbortSignal.timeout(TIDSGRANS_MS),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text,
+        rum: rum.map((r) => ({ id: r.id, namn: r.namn })),
+      }),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new DumpSorteringError("Det tog för lång tid att sortera. Kontrollera uppkopplingen och försök igen.");
+    }
+    throw new DumpSorteringError("Kunde inte nå Husplanen. Kontrollera uppkopplingen och försök igen.");
+  }
 
   const data = await response.json().catch(() => null);
 
