@@ -85,7 +85,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
-    /** Skärm 16, "Inte jag": lämnar tilldelningen utan bekräftelsedialog — åtgärden ligger kvar bekräftad i planerarens kö. */
+    /** Skärm 16, "Inte jag": lämnar tilldelningen utan bekräftelsedialog — åtgärden ligger kvar bekräftad i Plan. */
     function avtilldelaPerson(atgardId: string, personId: string) {
       setAtgarder((forra) =>
         forra.map((a) =>

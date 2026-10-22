@@ -28,7 +28,6 @@ export type Person = {
   namn: string;
   initial: string;
   avatarfarg: string;
-  planerare: boolean;
   /** Minimal stub tills en skärm kräver mer detaljerade notisinställningar. */
   notiser: boolean;
 };

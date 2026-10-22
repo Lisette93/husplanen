@@ -84,7 +84,7 @@ function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
       {utforare && (
         <div className="flex items-center gap-2 border-t border-ram-ljus pt-2.5">
           <Avatar initial={utforare.initial} farg={utforare.avatarfarg} />
-          <span className="text-xs text-text-svag">{utforare.namn} höll i den</span>
+          <span className="text-xs text-text-svag">{utforare.namn} gjorde den</span>
         </div>
       )}
     </Papper>

@@ -44,7 +44,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
       garantidatum: garantiAktiv && garantiAr ? garantiAr : null,
       kvitto,
       foton: 0,
-      // Den som markerar klar är den som höll i den.
+      // Den som markerar klar är den som gjorde den.
       utforarePersonId: getAktuellPerson().id,
       kalla: "uppgift",
       atgardId: atgard.id,

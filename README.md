@@ -58,7 +58,7 @@ Förslagskortets fyra fasta delar: avatar + avsändarrad ("Karl la till · igår
 
 Pills högst upp (prioritet + insats), rubrik Fraunces 24px, metarad "2–3 timmar · Kan vänta · Kök".
 
-Tilldelningsblock: avatarstapel (30px, andra avataren `margin-left: -10px`), etikett "Ni gör den tillsammans", namn. Därunder en streckad ruta som i klartext säger vad du får göra: "Sara planerar den här. Du kan göra den och markera den klar."
+Tilldelningsblock: avatarstapel (30px, andra avataren `margin-left: -10px`), etikett "Ni gör den tillsammans", namn. Tilldelningen visar bara vem som gör uppgiften — ingen ruta om vad man "får" göra, eftersom alla i hushållet kan ändra och markera klar (rollmodellen är borttagen, se BYGGREGLER §9).
 
 Sedan "Varför" (motivering), "Förarbete" (kryssrutelista, 44px rader, `1px solid #EDE4D3` mellan), och primär åtgärdsknapp.
 
@@ -138,11 +138,11 @@ Sedan årsetikett och trådade poster: en vertikal 1px-linje `#D9CFC4` med en pr
 
 ## 16 · Karls vy · tilldelat till dig
 
-Vyn för den som **inte** planerar. Överst ett mörkt notiskort (Röst): avatar + "Sara la **Rensa hängrännan** på dig." + "Före hösten · Trädgård · ingen brådska den här veckan". Den sista delen är avsiktlig — den gör att det inte känns som en order.
+Vyn för den som har något tilldelat. Överst ett mörkt notiskort (Röst): egen avatar + "**Rensa hängrännan** är din." (inget namn på vem som tilldelade) + "Före hösten · Trädgård · ingen brådska den här veckan". Den sista delen är avsiktlig — den gör att det inte känns som en order.
 
-Därunder Karls Hem: rubrik "Två saker ligger på dig, Karl.", avlastande underrad, det tilldelade som Papper-kort med två knappar — primär "Markera klar" och sekundär **"Inte jag"** (skickar tillbaka till Saras kö; en tilldelning måste kunna lämnas tillbaka utan konflikt).
+Därunder Karls Hem: rubrik "Två saker ligger på dig, Karl.", avlastande underrad, det tilldelade som Papper-kort (överrad: vem som lade till den, t.ex. "Sara la till" eller "Husplanen föreslår") med två knappar — primär "Markera klar" och sekundär **"Inte jag"** (tar bort tilldelningen; åtgärden ligger kvar bekräftad i Plan, och en tilldelning måste kunna lämnas tillbaka utan konflikt).
 
-Nederst en streckad ruta som i klartext säger vad Karl kan göra. Det är enda gången rollerna nämns — i handlingen, inte i inställningarna.
+Nederst en streckad ruta: "Allt du lägger till hamnar i Plan. Där kan ni båda ändra och välja vem som gör vad." Tomt läge: "Inget här än. Lägg till något så hamnar det i Plan."
 
 ## 17 · Onboarding steg 1 · Ditt hus
 
@@ -171,7 +171,7 @@ Primärknappen räknar med: **"Nästa · 8 rum"** — konsekvensen syns före tr
 Två radioalternativ som Papper-kort med 22px rund markör, rubrik och en förklarande rad:
 
 - **Bara jag** — "Ingen tilldelning, inga notiser till någon annan."
-- **Vi är flera** — "Du planerar. De andra kan lägga till saker och markera sina klara."
+- **Vi är flera** — "Ni delar planen. Alla kan lägga till, ändra och bocka av, och ni ser vem som gör vad."
 
 Vid "Vi är flera" visas delningskortet: eyebrow "Husets delningskod", koden i Fraunces 24px med `letter-spacing: 2px` (`BJÖRK-14-2F`), förklaring att koden går att byta, och sekundärknapp "Dela länk". Under det textknappen "Hoppa över, bjud in senare".
 
@@ -247,7 +247,7 @@ Månadsprecision är ett avsiktligt beslut: kravet på exakt datum är vad som g
 - **Dumpflödet:** fritext → väntan/sortering (skärm 4) → förslag i Plans kö med streckad ram → godkänns i en klump, inte post för post.
 - **Rumsborttagning:** har rummet kopplade uppgärder eller tidslinjeposter är borttagning blockerad (skärm 21) tills de flyttats — historiken följer med till det nya rummet. Är rummet tomt krävs bekräftelsedialogen (skärm 22).
 - **Klarmarkering:** öppnar alltid Tidslinje-dialogen (skärm 23). Att hoppa över markerar ändå uppgiften klar — dialogen får aldrig blockera själva klarmarkeringen.
-- **"Inte jag":** tar bort tilldelningen och lägger åtgärden i planerarens kö igen. Ingen bekräftelsedialog.
+- **"Inte jag":** tar bort tilldelningen; åtgärden ligger kvar bekräftad i Plan. Ingen bekräftelsedialog.
 - **Bekräftelse:** planen godkänns i en klump. Frågorna om hus och vanor ställs i onboarding, en gång — aldrig igen.
 - **Modaler:** skärm 22 och 23 kräver fokusfångst och att fokus landar på den ofarliga knappen när dialogen öppnas.
 - **Animationer:** inga utom väntan-spinnern och normala navigeringsövergångar. Appen ska kännas stillsam.
@@ -258,7 +258,7 @@ Månadsprecision är ett avsiktligt beslut: kravet på exakt datum är vad som g
 Minsta datamodell som skärmarna kräver:
 
 - **Hus:** adress, byggår, boyta, ort, **bostadstyp** (villa/radhus/lägenhet), **byggårsspann**, **klimatzon** (1–4), **delningskod**, rumslista (inne + huskropp)
-- **Person:** namn, initial, avatarfärg, planerare ja/nej, notisinställningar
+- **Person:** namn, initial, avatarfärg, notisinställningar
 - **Rum:** namn, typ (kök/badrum/sovrum/vardagsrum/hall/utomhus/garage/annat), våning (entréplan/övervåning/källare/utomhus)
 - **Åtgärd:** rubrik, motivering, rum, prioritet, insats, tidsuppskattning, förarbetslista, tilldelade personer, avsändare (person eller appen), tillstånd (föreslagen / bekräftad / klar), skapad-datum
 - **Tidslinjepost, typ åtgärd:** datum (månadsprecision räcker), rum, rubrik, kostnad, leverantör, garantidatum, kvitto, foton, utförare, **källa** (ur uppgift eller manuellt tillagd)
@@ -293,7 +293,7 @@ Måste lösas i kod: `aria-live` på väntan/sortering, fokusfångst i modaler (
 
 Fast profil, används i alla skärmar. Seeda med exakt detta — se `BYGGREGLER.md` avsnitt 6 för fullständiga värden.
 
-Björkstigen 14, Uppsala · villa från 1974 · 132 m² · Sara (planerar, grön avatar S) och Karl (medlem, terra avatar K).
+Björkstigen 14, Uppsala · villa från 1974 · 132 m² · Sara (grön avatar S) och Karl (terra avatar K).
 
 # Utanför det här handoffet
 

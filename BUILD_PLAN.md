@@ -81,7 +81,7 @@ Sedan de två ingångarna: dialogen efter klarmarkering (23) och det fristående
 
 ## Steg 8 · Karls vy och tilldelning (skärm 12 och 16)
 
-Tilldela-skärmen med verkliga kryssrutor, och Karls vy med notiskortet och "Inte jag" som skickar tillbaka till planerarens kö.
+Tilldela-skärmen med verkliga kryssrutor, och Karls vy med notiskortet och "Inte jag" som tar bort tilldelningen (åtgärden ligger kvar i Plan). *Uppdaterat 2026-10-22: rollmodellen är borttagen — alla i hushållet kan bekräfta och ändra rum/prioritet; tilldelning visar bara vem som gör vad.*
 
 **Klart när:** man kan tilldela, lämna tillbaka, och se båda perspektiven.
 

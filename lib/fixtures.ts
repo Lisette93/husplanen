@@ -28,7 +28,6 @@ export const personer: Person[] = [
     namn: "Sara",
     initial: "S",
     avatarfarg: "#3A5A40",
-    planerare: true,
     notiser: true,
   },
   {
@@ -36,7 +35,6 @@ export const personer: Person[] = [
     namn: "Karl",
     initial: "K",
     avatarfarg: "#A34E26",
-    planerare: false,
     notiser: true,
   },
 ];

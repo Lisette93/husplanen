@@ -18,9 +18,8 @@ export function getPerson(personId: string) {
 /**
  * TILLFÄLLIG STUBB: appen har ingen inloggning än (README, "Utanför det här
  * handoffet" — Profil och konto ritas när autentisering är vald). Skärmar
- * som beror på vem som tittar (2, 16) utgår tills vidare från Karl —
- * hushållets icke-planerare, precis som skärm 2 är annoterad "utan
- * planerarrätt". Byt ut den dagen inloggning finns.
+ * som beror på vem som tittar (2, 16) utgår tills vidare från Karl.
+ * Byt ut den dagen inloggning finns.
  */
 export function getAktuellPerson() {
   return getPerson("karl")!;

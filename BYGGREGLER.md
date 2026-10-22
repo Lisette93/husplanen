@@ -70,7 +70,7 @@ Tangentbordsordning och skärmläsarupplevelse kräver implementation:
 Alla skärmar visar samma hushåll. Seeda med detta.
 
 **Huset:** Björkstigen 14, Uppsala · villa från 1974 · 132 m²
-**Personer:** Sara (planerar, avatar S, grön `#3A5A40`) · Karl (medlem, avatar K, terra `#A34E26`)
+**Personer:** Sara (avatar S, grön `#3A5A40`) · Karl (avatar K, terra `#A34E26`) — samma rättigheter, ingen planerare
 **Rum, inne:** Hall, Vardagsrum, Kök, Badrum, Sovrum, Tvättstuga
 **Huskroppen:** Tak, Fasad, Dränering, Trädgård
 

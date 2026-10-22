@@ -29,9 +29,9 @@ function forklaringstext(namn: string[]): string {
     return "Ingen är tilldelad. Åtgärden ligger kvar bekräftad, redo att tilldelas senare.";
   }
   if (namn.length === 1) {
-    return `${namn[0]} får en notis och kan markera den klar. Hen kan inte ändra prioritet eller rum.`;
+    return `${namn[0]} gör den.`;
   }
-  return `${namn.join(" och ")} delar den och kan markera den klar tillsammans. Ingen av dem kan ändra prioritet eller rum.`;
+  return `${namn.join(" och ")} gör den tillsammans.`;
 }
 
 /**
@@ -84,7 +84,7 @@ export function TilldelaDialog({ atgard, rumNamn, open, onClose }: TilldelaDialo
                   {person.id === viewer.id ? " (du)" : ""}
                 </span>
                 <span className="block text-xs text-text-svag">
-                  {person.planerare ? "Kan planera" : "Medlem"} · {pagaende} pågående
+                  {pagaende} pågående
                 </span>
               </span>
               <input

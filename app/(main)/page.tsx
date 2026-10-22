@@ -8,22 +8,34 @@ import { Rost } from "@/components/ui/Rost";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
-import { getPersoner, getAktuellPerson, getRumById, formateraDagOchManad } from "@/lib/data";
+import { getPerson, getAktuellPerson, getRumById, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
 
+/** Kortets överrad: vem som lade till åtgärden — samma avsändare som i Plan. */
+function avsandare(atgard: Atgard) {
+  if (atgard.avsandare.typ === "app") {
+    return { text: "Husplanen föreslår", initial: "H", farg: "#2C2416" };
+  }
+  const person = getPerson(atgard.avsandare.personId);
+  return {
+    text: `${person?.namn ?? "Någon"} la till`,
+    initial: person?.initial ?? "?",
+    farg: person?.avatarfarg ?? "#7A5E4C",
+  };
+}
+
 /**
- * Skärm 16 — Karls vy. Appen har ingen inloggning än (lib/data.ts,
- * getAktuellPerson), så Hem-fliken visar tills vidare alltid
- * icke-planerarens perspektiv — Plan-fliken bär planerarens kö (skärm 1),
- * vilket tillsammans täcker "se båda perspektiven" i steg 8.
+ * Skärm 16 — det som är tilldelat dig. Appen har ingen inloggning än
+ * (lib/data.ts, getAktuellPerson), så Hem visar tills vidare Karls
+ * perspektiv. Det finns ingen planerarroll: alla i hushållet kan bekräfta
+ * och ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
 export default function Home() {
   const { atgarder, markeraAtgardKlar, avtilldelaPerson } = useRumData();
   const viewer = getAktuellPerson();
-  const planerare = getPersoner().find((person) => person.planerare) ?? viewer;
   const [tidslinjeDialogFor, setTidslinjeDialogFor] = useState<Atgard | null>(null);
 
   const mina = atgarder
@@ -35,15 +47,16 @@ export default function Home() {
     );
   const [forsta, ...resten] = mina;
   const forstaRum = forsta ? getRumById(forsta.rumId) : undefined;
+  const forstaAvsandare = forsta ? avsandare(forsta) : undefined;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
       {forsta && (
         <Rost className="mb-5 flex gap-3">
-          <Avatar initial={planerare.initial} farg={planerare.avatarfarg} storlek={26} />
+          <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={26} />
           <div className="flex-1">
             <p className="text-[13.5px] leading-normal text-bakgrund">
-              {planerare.namn} la <strong>{forsta.rubrik}</strong> på dig.
+              <strong>{forsta.rubrik}</strong> är din.
             </p>
             <p className="mt-0.5 text-xs text-streckad">
               {forstaRum?.namn} ·{" "}
@@ -77,9 +90,9 @@ export default function Home() {
 
           <Papper className="mb-2">
             <div className="mb-2 flex items-center gap-2">
-              <Avatar initial={planerare.initial} farg={planerare.avatarfarg} storlek={22} />
+              <Avatar initial={forstaAvsandare!.initial} farg={forstaAvsandare!.farg} storlek={22} />
               <span className="text-[11px] font-medium uppercase tracking-[1px] text-text-svag">
-                {planerare.namn} planerade
+                {forstaAvsandare!.text}
               </span>
             </div>
             <div className="mb-1.5 font-fraunces text-lg text-mork">{forsta.rubrik}</div>
@@ -123,9 +136,8 @@ export default function Home() {
 
           <div className="mt-2 flex items-start gap-2.5 rounded-beslut border-[1.5px] border-dashed border-streckad p-[14px]">
             <p className="text-[12.5px] leading-normal text-text">
-              Du kan lägga till saker och markera dina klara.{" "}
-              <strong className="text-mork">{planerare.namn} planerar</strong> — det du dumpar hamnar i{" "}
-              {planerare.namn}s kö.
+              Allt du lägger till hamnar i <strong className="text-mork">Plan</strong>. Där kan ni båda ändra
+              och välja vem som gör vad.
             </p>
           </div>
         </>
@@ -135,7 +147,7 @@ export default function Home() {
             Inget ligger på dig just nu, {viewer.namn}.
           </h1>
           <p className="text-sm leading-relaxed text-text-svag">
-            {planerare.namn} planerar — det du lägger till hamnar i {planerare.namn}s kö.
+            Inget här än. Lägg till något så hamnar det i Plan.
           </p>
         </>
       )}

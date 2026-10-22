@@ -13,7 +13,7 @@ const ALTERNATIV: { value: Delning; titel: string; beskrivning: string }[] = [
   {
     value: "flera",
     titel: "Vi är flera",
-    beskrivning: "Du planerar. De andra kan lägga till saker och markera sina klara.",
+    beskrivning: "Ni delar planen. Alla kan lägga till, ändra och bocka av, och ni ser vem som gör vad.",
   },
 ];
 

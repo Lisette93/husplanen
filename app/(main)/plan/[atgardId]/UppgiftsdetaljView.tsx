@@ -8,7 +8,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
-import { getPerson, getPersoner, getAktuellPerson } from "@/lib/data";
+import { getPerson, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
@@ -35,8 +35,6 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
     .map((id) => getPerson(id))
     .filter((person): person is NonNullable<typeof person> => Boolean(person));
   const viewer = getAktuellPerson();
-  const planerare = getPersoner().find((person) => person.planerare);
-  const viewarAssigned = atgard.tilldeladePersonIds.includes(viewer.id);
 
   let tilldelningsetikett: string;
   let tilldelningsnamn: string;
@@ -53,10 +51,6 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
     tilldelningsetikett = "Ingen tilldelad";
     tilldelningsnamn = "—";
   }
-
-  const restriktionstext = viewarAssigned
-    ? `${planerare?.namn ?? "Planeraren"} planerar den här. Du kan göra den och markera den klar.`
-    : `${tilldelade.map((person) => person.namn).join(" och ") || "Ingen"} är tilldelad den här.`;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -83,7 +77,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       <button
         type="button"
         onClick={() => setVisaTilldelaDialog(true)}
-        className="mb-3 flex min-h-[44px] items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3 text-left"
+        className="mb-5 flex min-h-[44px] items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3 text-left"
       >
         <div className="flex">
           {tilldelade.map((person, index) => (
@@ -107,18 +101,6 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           ›
         </span>
       </button>
-
-      <div className="mb-5 flex items-start gap-2.5 rounded-beslut border-[1.5px] border-dashed border-streckad p-[14px]">
-        <span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-pill border-[1.5px] border-text-svag text-xs text-text-svag">
-          i
-        </span>
-        <p className="text-[13px] leading-normal text-text">
-          <strong className="text-mork">{restriktionstext}</strong>{" "}
-          <button className="font-medium text-terra underline underline-offset-2">
-            Föreslå en ändring
-          </button>
-        </p>
-      </div>
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Varför

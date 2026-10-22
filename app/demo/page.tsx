@@ -111,7 +111,7 @@ export default function DemoPage() {
           <RadioRow
             name="demo-bor"
             label="Vi är flera"
-            description="Du planerar. De andra kan lägga till saker och markera sina klara."
+            description="Ni delar planen. Alla kan lägga till, ändra och bocka av, och ni ser vem som gör vad."
           />
         </fieldset>
       </Sektion>
