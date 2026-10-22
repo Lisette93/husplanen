@@ -42,6 +42,7 @@ type RumDataContextValue = {
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
   laggTillForeslagnaAtgarder: (forslag: NyForeslagenAtgard[]) => void;
+  laggTillBekraftadAtgard: (atgard: NyForeslagenAtgard) => string;
 };
 
 const RumDataContext = createContext<RumDataContextValue | null>(null);
@@ -174,6 +175,23 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       ]);
     }
 
+    /** Rumsdetaljens "Lägg till som åtgärd" (Fakta) — hamnar bekräftad i Plan direkt. */
+    function laggTillBekraftadAtgard(ny: NyForeslagenAtgard) {
+      const id = `atgard-fakta-${Date.now()}`;
+      setAtgarder((forra) => [
+        ...forra,
+        {
+          ...ny,
+          id,
+          forarbetslista: [],
+          tilldeladePersonIds: [],
+          tillstand: "bekraftad",
+          skapadDatum: new Date().toISOString().slice(0, 10),
+        },
+      ]);
+      return id;
+    }
+
     return {
       rum,
       atgarder,
@@ -191,6 +209,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       raknaRumskopplingar,
       laggTillTidslinjepost,
       laggTillForeslagnaAtgarder,
+      laggTillBekraftadAtgard,
     };
   }, [rum, atgarder, tidslinjeposter]);
 

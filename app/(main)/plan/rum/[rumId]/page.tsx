@@ -6,7 +6,13 @@ import { useRouter } from "next/navigation";
 import { Fack } from "@/components/ui/Fack";
 import { Papper } from "@/components/ui/Papper";
 import { Rost } from "@/components/ui/Rost";
-import { getRumsfaktaForRum, faktaArForGammal, getPerson, formateraTidslinjedatum } from "@/lib/data";
+import {
+  getRumsfaktaForRum,
+  faktaArForGammal,
+  getPerson,
+  getAktuellPerson,
+  formateraTidslinjedatum,
+} from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 type Flik = "atgarder" | "historik" | "fakta";
@@ -38,8 +44,9 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
   const router = useRouter();
-  const { rum, atgarder, tidslinjeposter } = useRumData();
+  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
+  const [nyssTillagd, setNyssTillagd] = useState(false);
 
   const rummet = rum.find((r) => r.id === rumId);
 
@@ -60,6 +67,23 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
     .sort((a, b) => (a.datum < b.datum ? 1 : -1));
   const faktalista = getRumsfaktaForRum(rumId);
   const gammalFakta = faktalista.find((f) => faktaArForGammal(f));
+  const gammalFaktaRubrik = gammalFakta ? `Se över ${gammalFakta.nyckel.toLocaleLowerCase("sv-SE")}` : "";
+  // Finns åtgärden redan (öppen, i samma rum) visas återkopplingen i stället för knappen — inga dubbletter.
+  const tillagdAtgard = oppnaAtgarder.find((a) => a.rubrik === gammalFaktaRubrik);
+
+  function laggTillFaktaSomAtgard() {
+    if (!gammalFakta) return;
+    laggTillBekraftadAtgard({
+      rubrik: gammalFaktaRubrik,
+      motivering: `${gammalFakta.nyckel}: ${gammalFakta.varde}. Uppgiften är äldre än fem år — värd en titt innan nästa säsong.`,
+      rumId,
+      prioritet: "Kan vänta",
+      insats: "Liten insats",
+      tidsuppskattning: "1 timme",
+      avsandare: { typ: "person", personId: getAktuellPerson().id },
+    });
+    setNyssTillagd(true);
+  }
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -206,9 +230,26 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
                 {gammalFakta.nyckel} är den enda uppgiften som är äldre än fem år. Värd en titt innan
                 nästa säsong.
               </p>
-              <button className="min-h-[44px] rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]">
-                Lägg till som åtgärd
-              </button>
+              {tillagdAtgard ? (
+                <Link
+                  // Knappen ersätts av länken — flytta fokus hit så tangentbord och skärmläsare inte tappas.
+                  ref={(el) => {
+                    if (nyssTillagd) el?.focus();
+                  }}
+                  href={`/plan/${tillagdAtgard.id}`}
+                  className="inline-flex min-h-[44px] items-center rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]"
+                >
+                  Tillagd i Plan →
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={laggTillFaktaSomAtgard}
+                  className="min-h-[44px] rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]"
+                >
+                  Lägg till som åtgärd
+                </button>
+              )}
             </Rost>
           )}
         </div>
