@@ -7,7 +7,6 @@ import { Fack } from "@/components/ui/Fack";
 import { Avatar } from "@/components/ui/Avatar";
 import {
   getPerson,
-  getRumById,
   getAktuellPerson,
   beraknaSummaSpenderat,
   beraknaAktivaGarantier,
@@ -34,8 +33,8 @@ function matcharSokning(post: Tidslinjepost, ord: string[], allaRum: Rum[]): boo
   return ord.every((o) => text.includes(o));
 }
 
-function TidslinjepostRad({ post }: { post: Tidslinjepost }) {
-  const rum = getRumById(post.rumId);
+/** rum kommer från RumDataContext, så omdöpta och nya rum visas som de heter nu — samma som sökningen. */
+function TidslinjepostRad({ post, rum }: { post: Tidslinjepost; rum?: Rum }) {
 
   if (post.typ === "handelse") {
     const noterare = getPerson(post.noteradAvPersonId);
@@ -187,7 +186,7 @@ export default function TidslinjePage() {
                 )}
               </div>
               <div className="flex-1">
-                <TidslinjepostRad post={post} />
+                <TidslinjepostRad post={post} rum={rum.find((r) => r.id === post.rumId)} />
               </div>
             </div>
           ))}
