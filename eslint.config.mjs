@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Designfiler (exporterade .dc.html med support.js), inte appkod.
+    "design/**",
   ]),
 ]);
 
