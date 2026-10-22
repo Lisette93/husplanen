@@ -76,7 +76,10 @@ export function Dialog({ open, onClose, title, children, className, initialFocus
         aria-modal="true"
         aria-labelledby="dialog-titel"
         className={cn(
-          "absolute inset-x-4 bottom-5 rounded-papper bg-bakgrund p-5 shadow-[0_20px_50px_rgba(0,0,0,.4)]",
+          // Fast mot skärmen, inom 390px-ramen, och scrollbar om innehållet inte ryms (ner till 320×568).
+          "absolute bottom-5 left-1/2 w-[min(358px,calc(100vw-2rem))] -translate-x-1/2",
+          "max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain",
+          "rounded-papper bg-bakgrund p-5 shadow-[0_20px_50px_rgba(0,0,0,.4)]",
           className,
         )}
         onClick={(event) => event.stopPropagation()}

@@ -191,7 +191,7 @@ export default function TidslinjePage() {
       <Link
         href="/tidslinje/ny"
         aria-label="Lägg till manuellt"
-        className="fixed bottom-24 right-5 flex h-14 w-14 items-center justify-center rounded-pill bg-gron text-2xl text-bakgrund shadow-[0_8px_20px_rgba(0,0,0,.25)]"
+        className="fixed bottom-24 right-[max(1.25rem,calc((100vw-390px)/2+1.25rem))] z-10 flex h-14 w-14 items-center justify-center rounded-pill bg-gron text-2xl text-bakgrund shadow-[0_8px_20px_rgba(0,0,0,.25)]"
       >
         +
       </Link>
