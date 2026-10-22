@@ -121,6 +121,7 @@ Fokusfångst i modaler, fokus till rubrik vid skärmbyte, `aria-label` på ikonk
 - **Historik-fliken** i rumsdetaljen
 - **Tom Tidslinje**
 - **PDF-exportens faktiska innehåll**
+- **Kalender, utöver en enkel agendavy** — egna kalenderhändelser, extern kalendersynk (Google Calendar m.fl.), recurring-rule-editor. Den här rundan visar Kalender bara en datumgrupperad vy av befintlig uppgiftsdata (due dates från prioriterade åtgärder + återkommande sysslor) — ingen ny datamodell, inga egna events.
 - **Databasen** — schema, migrationer, Neon-uppsättning
 - **AI-kategoriseringen** — anropet som tolkar fritextdumpen till strukturerade förslag. Stubba med fasta svar.
 - **Moodboard-generering** (DALL-E)
