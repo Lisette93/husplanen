@@ -18,13 +18,19 @@ import type { Rum, Tidslinjepost } from "@/lib/types";
 
 /**
  * Sökbar historik (CLAUDE.md): varje ord i frågan ska träffa titel, rum, år
- * eller ett dokumentnamn — "tak 2019" hittar takbytet, "kvitto" alla kvitton.
+ * ett dokumentnamn eller en bilaga — "tak 2019" hittar takbytet, "kvitto" alla
+ * poster med kvitto, "foto" alla med foton.
  */
 function matcharSokning(post: Tidslinjepost, ord: string[], allaRum: Rum[]): boolean {
   if (ord.length === 0) return true;
   const rumNamn = allaRum.find((r) => r.id === post.rumId)?.namn ?? "";
   const dokument = post.typ === "atgard" ? (post.dokument ?? []) : [];
-  const text = [post.rubrik, rumNamn, post.datum.slice(0, 4), ...dokument].join(" ").toLocaleLowerCase("sv-SE");
+  // Poster skapade med "+ Kvitto"/"+ Foto" har inget filnamn men ska ändå hittas på orden.
+  const bilagor =
+    post.typ === "atgard" ? [post.kvitto && "kvitto", post.foton > 0 && "foto foton"].filter(Boolean) : [];
+  const text = [post.rubrik, rumNamn, post.datum.slice(0, 4), ...dokument, ...bilagor]
+    .join(" ")
+    .toLocaleLowerCase("sv-SE");
   return ord.every((o) => text.includes(o));
 }
 
