@@ -52,7 +52,7 @@ export default function OnboardingDumpPage() {
         onChange={(event) => setDumptext(event.target.value)}
         placeholder={"T.ex.\ntaket läcker vid skorsten\ndiskmaskinen läcker\nmåla staketet nån gång"}
         rows={6}
-        className="mb-3 min-h-[168px] w-full resize-none rounded-beslut border-[1.5px] border-ram-stark bg-papper p-3.5 text-sm leading-relaxed text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+        className="mb-3 min-h-[168px] w-full resize-none rounded-beslut border-[1.5px] border-kontroll bg-papper p-3.5 text-sm leading-relaxed text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
 
       <div className="mb-5 flex items-center gap-2">

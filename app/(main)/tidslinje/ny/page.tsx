@@ -122,7 +122,7 @@ function NyTidslinjepostFormular() {
                 />
                 <span
                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill text-[10px] text-bakgrund ${
-                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-streckad"
+                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll"
                   }`}
                 >
                   {vald && "✓"}
@@ -147,7 +147,7 @@ function NyTidslinjepostFormular() {
         type="text"
         value={rubrik}
         onChange={(event) => setRubrik(event.target.value)}
-        className="mb-3.5 min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-[15px] text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+        className="mb-3.5 min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-[15px] text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
 
       <div className="mb-1.5 flex gap-2">
@@ -160,7 +160,7 @@ function NyTidslinjepostFormular() {
             type="month"
             value={manad}
             onChange={(event) => setManad(event.target.value)}
-            className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
+            className="min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork"
           />
         </div>
         <div className="flex-1">
@@ -185,7 +185,7 @@ function NyTidslinjepostFormular() {
               id={`${faltId}-rum`}
               value={rumId}
               onChange={(event) => setRumId(event.target.value)}
-              className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
+              className="min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork"
             >
               {rum.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -205,7 +205,7 @@ function NyTidslinjepostFormular() {
               <label htmlFor={`${faltId}-kostnad`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
                 Kostnad
               </label>
-              <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-ram bg-papper px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
+              <div className="flex min-h-[52px] items-center justify-between rounded-beslut border border-kontroll bg-papper px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
                 <input
                   id={`${faltId}-kostnad`}
                   type="number"

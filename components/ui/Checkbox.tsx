@@ -25,7 +25,7 @@ export function Checkbox({ label, id, className, ...props }: CheckboxProps) {
           type="checkbox"
           id={inputId}
           className={cn(
-            "peer h-[22px] w-[22px] shrink-0 appearance-none rounded-kontroll border-[1.5px] border-streckad bg-transparent",
+            "peer h-[22px] w-[22px] shrink-0 appearance-none rounded-kontroll border-[1.5px] border-kontroll bg-transparent",
             "checked:border-gron checked:bg-gron",
             "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2",
             className,

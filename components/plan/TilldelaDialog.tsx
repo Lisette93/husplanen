@@ -97,7 +97,7 @@ export function TilldelaDialog({ atgard, rumNamn, open, onClose }: TilldelaDialo
                 aria-hidden="true"
                 className={cn(
                   "flex h-6 w-6 shrink-0 items-center justify-center rounded-kontroll border-[1.5px] text-xs text-bakgrund",
-                  checked ? "border-gron bg-gron" : "border-streckad bg-transparent",
+                  checked ? "border-gron bg-gron" : "border-kontroll bg-transparent",
                 )}
               >
                 {checked && "✓"}

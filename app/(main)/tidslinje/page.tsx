@@ -174,7 +174,7 @@ export default function TidslinjePage() {
             value={sokning}
             onChange={(event) => setSokning(event.target.value)}
             placeholder="T.ex. tak, 2019 eller kvitto"
-            className="mb-5 min-h-[48px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-[15px] text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+            className="mb-5 min-h-[48px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-[15px] text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
           />
 
           {/* Live-regionen står kvar i DOM:en så skärmläsare hör när antalet ändras. */}

@@ -26,7 +26,7 @@ export function RadioRow({ label, description, id, className, ...props }: RadioR
           type="radio"
           id={inputId}
           className={cn(
-            "peer h-[22px] w-[22px] shrink-0 appearance-none rounded-pill border-[1.5px] border-streckad bg-transparent",
+            "peer h-[22px] w-[22px] shrink-0 appearance-none rounded-pill border-[1.5px] border-kontroll bg-transparent",
             "checked:border-gron",
             "focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2",
             className,

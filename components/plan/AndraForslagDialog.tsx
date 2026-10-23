@@ -50,7 +50,7 @@ export function AndraForslagDialog({ atgard, titel = "Ändra förslaget", open, 
         id={rumfaltId}
         value={rumId}
         onChange={(event) => setRumId(event.target.value)}
-        className="mb-4 min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+        className="mb-4 min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       >
         {rum.map((r) => (
           <option key={r.id} value={r.id}>

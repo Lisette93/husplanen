@@ -77,7 +77,7 @@ export default function OnboardingHusPage() {
                   "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
                   vald
                     ? "bg-gron font-medium text-bakgrund"
-                    : "border-[1.5px] border-ram-stark bg-papper text-text",
+                    : "border-[1.5px] border-kontroll bg-papper text-text",
                 )}
               >
                 <input
@@ -110,7 +110,7 @@ export default function OnboardingHusPage() {
                   "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
                   vald
                     ? "bg-gron font-medium text-bakgrund"
-                    : "border-[1.5px] border-ram-stark bg-papper text-text",
+                    : "border-[1.5px] border-kontroll bg-papper text-text",
                 )}
               >
                 <input
@@ -138,7 +138,7 @@ export default function OnboardingHusPage() {
           placeholder="T.ex. 1974"
           value={exaktAr}
           onChange={(event) => setExaktAr(event.target.value)}
-          className="mb-3 min-h-[44px] w-full rounded-beslut border border-ram bg-papper px-3.5 text-sm text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+          className="mb-3 min-h-[44px] w-full rounded-beslut border border-kontroll bg-papper px-3.5 text-sm text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
         />
       ) : (
         <button

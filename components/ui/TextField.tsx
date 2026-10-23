@@ -23,7 +23,7 @@ export function TextField({ label, hint, id, className, ...props }: TextFieldPro
       <input
         id={inputId}
         className={cn(
-          "min-h-[52px] rounded-beslut border border-ram bg-papper px-[14px] text-[15px] text-mork",
+          "min-h-[52px] rounded-beslut border border-kontroll bg-papper px-[14px] text-[15px] text-mork",
           "placeholder:text-text-svag",
           "focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2",
           className,

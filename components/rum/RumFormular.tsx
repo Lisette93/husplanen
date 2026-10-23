@@ -55,7 +55,7 @@ export function RumFormular({ varde, onAndra }: RumFormularProps) {
                 "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
                 varde.typ === alt.value
                   ? "border-transparent bg-gron font-medium text-bakgrund"
-                  : "border-ram-stark bg-papper text-text",
+                  : "border-kontroll bg-papper text-text",
               )}
             >
               <input
@@ -99,7 +99,7 @@ export function RumFormular({ varde, onAndra }: RumFormularProps) {
                 <span
                   className={cn(
                     "flex h-5 w-5 shrink-0 items-center justify-center rounded-pill border-[1.5px] text-[10px] text-bakgrund",
-                    vald ? "border-gron bg-gron" : "border-streckad",
+                    vald ? "border-gron bg-gron" : "border-kontroll",
                   )}
                 >
                   {vald && "✓"}

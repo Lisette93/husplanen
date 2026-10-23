@@ -103,7 +103,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
                   <select
                     autoFocus
                     aria-label={`Flytta ${a.rubrik} till rum`}
-                    className="mt-1.5 min-h-[44px] w-full rounded-beslut border border-ram bg-papper px-3 text-sm text-text"
+                    className="mt-1.5 min-h-[44px] w-full rounded-beslut border border-kontroll bg-papper px-3 text-sm text-text"
                     defaultValue=""
                     onChange={(event) => {
                       if (event.target.value) {
@@ -129,7 +129,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
               <select
                 autoFocus
                 aria-label="Flytta allt till rum"
-                className="min-h-[44px] w-full rounded-beslut border border-ram bg-papper px-3 text-sm text-text"
+                className="min-h-[44px] w-full rounded-beslut border border-kontroll bg-papper px-3 text-sm text-text"
                 defaultValue=""
                 onChange={(event) => {
                   if (event.target.value) {

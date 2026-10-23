@@ -102,7 +102,7 @@ export default function OnboardingRumPage() {
                 <span
                   className={cn(
                     "flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-kontroll text-xs text-bakgrund",
-                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-streckad",
+                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll",
                   )}
                 >
                   {vald && "✓"}
