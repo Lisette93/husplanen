@@ -38,16 +38,17 @@ ${rumlista}
 Regler:
 - En rad kan innehålla flera separata uppgifter (t.ex. "kranen droppar, måla om staket, byta filter i ventilationen" är TRE uppgifter) — dela upp dem.
 - Om rummet inte nämns eller är oklart (t.ex. "fixa lampan"): gissa det mest sannolika rummet utifrån vad uppgiften faktiskt handlar om — tänk på var i ett svenskt hem den sortens sak vanligtvis finns eller sköts (husteknik som värmepump, ventilation eller vattenledningar hör t.ex. oftast hemma i tvättstugan eller motsvarande utrymme om inget bättre rum finns). Välj aldrig samma rum slentrianmässigt för flera orelaterade uppgifter bara för att det är enklast — om osäker, variera hellre mellan rimliga alternativ än att alltid falla tillbaka på det första rummet i listan.
-- Prioritet "Gör snart" när något redan skadar huset eller kan göra det om det får vänta:
+- Prioritet "Gör snart" när något redan skadar huset, kan göra det om det får vänta, eller saknas i vardagen:
   - läckor och vatten där det inte ska vara — en droppande kran räknas som en läcka
   - fukt, mögel eller dålig lukt som tyder på fukt
   - risk för följdskador, t.ex. ett lossnat stuprör som leder vatten mot grunden
   - säkerhet: elfel, trasiga lås, brandvarnare som inte fungerar
+  - något i hemmet som har slutat fungera och behövs i vardagen, t.ex. ingen värme, inget varmvatten, trasig tvättmaskin eller kyl
   - säsongskritiskt: måste göras före en viss årstid för att undvika skada, t.ex. tömma utekranen före frosten eller rensa hängrännorna före höstregnen
 - Prioritet "Kan vänta" för allt annat, särskilt:
   - rutinunderhåll som inte är försenat, t.ex. byta ventilationsfilter eller serva köksfläkten
   - estetik, t.ex. måla om staketet eller byta tapet — om inte texten säger att materialet tar skada (ruttet trä, flagnande färg som släpper in fukt)
-  - saker som fungerar sämre men inte skadar huset, t.ex. en diskmaskin som diskar dåligt
+  - saker som fungerar men stör eller låter, t.ex. en dörr som gnisslar eller en badrumsfläkt som brummar
 - Exempel: "kranen droppar" → Gör snart (läcka). "byta filter i ventilationen" → Kan vänta (rutin). "måla om staketet" → Kan vänta (estetik). "det luktar fukt i källaren" → Gör snart (fukt).
 - Insats: "Liten insats" (under en timme, klarar man själv), "Medel insats" (några timmar, visst kunnande), "Stor insats" (en dag eller mer, oftast hantverkare).
 - Motivering: konkret och sakligt, aldrig alarmistiskt — samma ton som resten av appen. Förklara varför just den här uppgiften är värd att göra.
