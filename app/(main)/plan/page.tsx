@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AtgarderFlik } from "./AtgarderFlik";
 import { RumFlik } from "./RumFlik";
 import { useRumData } from "@/lib/RumDataContext";
+import { fliktangenter } from "@/lib/fliktangenter";
 
 export default function PlanPage() {
   const [flik, setFlik] = useState<"atgarder" | "rum">("atgarder");
@@ -26,12 +27,18 @@ export default function PlanPage() {
         )}
       </header>
 
-      <div role="tablist" className="mb-5 flex gap-6 border-b border-ram-stark">
+      <div
+        role="tablist"
+        aria-label="Plan"
+        onKeyDown={fliktangenter(["atgarder", "rum"] as const, flik, setFlik, (f) => `flik-${f}`)}
+        className="mb-5 flex gap-6 border-b border-ram-stark"
+      >
         <button
           id="flik-atgarder"
           role="tab"
           onClick={() => setFlik("atgarder")}
           aria-selected={flik === "atgarder"}
+          tabIndex={flik === "atgarder" ? 0 : -1}
           aria-controls="panel-atgarder"
           className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 pb-2.5 text-[15px] ${
             flik === "atgarder"
@@ -51,6 +58,7 @@ export default function PlanPage() {
           role="tab"
           onClick={() => setFlik("rum")}
           aria-selected={flik === "rum"}
+          tabIndex={flik === "rum" ? 0 : -1}
           aria-controls="panel-rum"
           className={`flex min-h-[44px] min-w-[44px] items-center justify-center pb-2.5 text-[15px] ${
             flik === "rum" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"

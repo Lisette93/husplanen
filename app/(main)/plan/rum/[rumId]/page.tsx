@@ -14,8 +14,10 @@ import {
 } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
+import { fliktangenter } from "@/lib/fliktangenter";
 
-type Flik = "atgarder" | "historik" | "fakta";
+const FLIKAR = ["atgarder", "historik", "fakta"] as const;
+type Flik = (typeof FLIKAR)[number];
 
 function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[number] }) {
   const gammal = faktaArForGammal(fakta);
@@ -111,11 +113,17 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
         </Link>
       </div>
 
-      <div role="tablist" className="mb-5 flex gap-5 border-b border-ram-stark">
+      <div
+        role="tablist"
+        aria-label={rummet.namn}
+        onKeyDown={fliktangenter(FLIKAR, flik, setFlik, (f) => `flik-rum-${f}`)}
+        className="mb-5 flex gap-5 border-b border-ram-stark"
+      >
         <button
           id="flik-rum-atgarder"
           role="tab"
           aria-selected={flik === "atgarder"}
+          tabIndex={flik === "atgarder" ? 0 : -1}
           aria-controls="panel-rum-atgarder"
           onClick={() => setFlik("atgarder")}
           className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 pb-2.5 text-sm ${
@@ -128,6 +136,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           id="flik-rum-historik"
           role="tab"
           aria-selected={flik === "historik"}
+          tabIndex={flik === "historik" ? 0 : -1}
           aria-controls="panel-rum-historik"
           onClick={() => setFlik("historik")}
           className={`min-h-[44px] min-w-[44px] pb-2.5 text-sm ${
@@ -140,6 +149,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           id="flik-rum-fakta"
           role="tab"
           aria-selected={flik === "fakta"}
+          tabIndex={flik === "fakta" ? 0 : -1}
           aria-controls="panel-rum-fakta"
           onClick={() => setFlik("fakta")}
           className={`min-h-[44px] min-w-[44px] pb-2.5 text-sm ${
