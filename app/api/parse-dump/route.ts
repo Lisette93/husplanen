@@ -44,11 +44,12 @@ Regler:
   - risk för följdskador, t.ex. ett lossnat stuprör som leder vatten mot grunden
   - säkerhet: elfel, trasiga lås, brandvarnare som inte fungerar
   - något i hemmet som har slutat fungera och behövs i vardagen, t.ex. ingen värme, inget varmvatten, trasig tvättmaskin eller kyl
-  - säsongskritiskt: måste göras före en viss årstid för att undvika skada, t.ex. tömma utekranen före frosten eller rensa hängrännorna före höstregnen
+  - säsongskritiskt: måste göras före en viss årstid för att undvika skada på huset eller fasta installationer (tak, fasad, dränering, vatten- och värmesystem), t.ex. tömma utekranen före frosten eller rensa hängrännorna före höstregnen
 - Prioritet "Kan vänta" för allt annat, särskilt:
   - rutinunderhåll som inte är försenat, t.ex. byta ventilationsfilter eller serva köksfläkten
   - estetik, t.ex. måla om staketet eller byta tapet — om inte texten säger att materialet tar skada (ruttet trä, flagnande färg som släpper in fukt)
   - saker som fungerar men stör eller låter, t.ex. en dörr som gnisslar eller en badrumsfläkt som brummar
+  - lösöre, även när det hör till en årstid, t.ex. ställa in cyklarna eller tvätta utemattorna — säsongskritiskt gäller bara huset och fasta installationer
 - Exempel: "kranen droppar" → Gör snart (läcka). "byta filter i ventilationen" → Kan vänta (rutin). "måla om staketet" → Kan vänta (estetik). "det luktar fukt i källaren" → Gör snart (fukt).
 - Insats: "Liten insats" (under en timme, klarar man själv), "Medel insats" (några timmar, visst kunnande), "Stor insats" (en dag eller mer, oftast hantverkare).
 - Motivering: konkret och sakligt, aldrig alarmistiskt — samma ton som resten av appen. Förklara varför just den här uppgiften är värd att göra.
