@@ -24,7 +24,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   if (!atgard) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
-        <p className="text-sm text-text-svag">Åtgärden finns inte längre.</p>
+        <h1 className="text-sm text-text-svag">Åtgärden finns inte längre.</h1>
         <button onClick={tillbaka} className="min-h-[44px] text-sm font-medium text-terra">
           ← Tillbaka
         </button>

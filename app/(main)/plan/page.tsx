@@ -14,6 +14,8 @@ export default function PlanPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
+      {/* QA-30: sidans h1 för skärmläsare; den synliga rubriken ligger i flikens h2. */}
+      <h1 className="sr-only">Plan</h1>
       <header className="mb-4 flex items-center justify-between">
         <span className="font-fraunces text-sm text-text">Husplanen</span>
         {flik === "atgarder" ? (

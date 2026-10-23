@@ -84,9 +84,9 @@ export function Dialog({ open, onClose, title, children, className, initialFocus
         )}
         onClick={(event) => event.stopPropagation()}
       >
-        <h3 id="dialog-titel" className="mb-2 font-fraunces text-[21px] text-mork">
+        <h2 id="dialog-titel" className="mb-2 font-fraunces text-[21px] text-mork">
           {title}
-        </h3>
+        </h2>
         {children}
       </div>
     </div>
