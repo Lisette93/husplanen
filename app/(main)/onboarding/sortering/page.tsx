@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Beslut } from "@/components/ui/Beslut";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
 import { sorteraDumptext, DumpSorteringError, type DumpForslag, type RumForSortering } from "@/lib/parseDump";
@@ -168,9 +167,14 @@ export default function OnboardingSorteringPage() {
           </h1>
           <p className="text-sm leading-relaxed text-gron-ljus">{fel}</p>
           <div className="flex w-full flex-col gap-2 pt-2">
-            <Beslut variant="primar" className="w-full min-h-[52px]" onClick={startSortering}>
+            {/* QA-24: en grön Beslut-knapp försvann mot den gröna ytan — ljus knapp med grön text här. */}
+            <button
+              type="button"
+              onClick={startSortering}
+              className="inline-flex min-h-[52px] w-full items-center justify-center rounded-beslut bg-bakgrund px-4 text-sm font-medium text-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-bakgrund focus-visible:outline-offset-2"
+            >
               Försök igen
-            </Beslut>
+            </button>
             <button
               type="button"
               onClick={() => router.replace("/onboarding/dump")}
