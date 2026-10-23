@@ -1,0 +1,1645 @@
+[
+  {
+    "dump": "kort",
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 4860,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2248,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 704,
+      "output_tokens_details": {
+        "thinking_tokens": 325
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 3,
+    "kontroll": [
+      {
+        "uppgift": "Kranen droppar",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Byta ventilationsfilter",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda droppande kran",
+        "rumId": "kok",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran räknas som en läcka. Det slösar vatten och kan på sikt ge fuktskador under diskbänken om det får fortsätta."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Det är en estetisk åtgärd som kan planeras in när det passar. Om träet inte är skadat finns det ingen brådska."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15–30 min",
+        "motivering": "Det är ett rutinunderhåll som hålls ren luft och fungerande ventilation. Det går att göra i sin egen takt så länge det inte är försenat."
+      }
+    ]
+  },
+  {
+    "dump": "kort",
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 4653,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2248,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 800,
+      "output_tokens_details": {
+        "thinking_tokens": 385
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 3,
+    "kontroll": [
+      {
+        "uppgift": "Kranen droppar",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Byta ventilationsfilter",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda droppande kran",
+        "rumId": "kok",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran är en läcka som slösar vatten och kan ge fuktskador under diskbänken över tid. Ofta räcker det att byta packning eller tätning."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Det är en estetisk åtgärd och inget som skadar huset just nu, så den kan planeras till en lämplig väderperiod. Att skydda träet med ny färg förlänger dess livslängd."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Det är ett rutinunderhåll som inte är försenat och kan göras enligt schema. Rena filter ger bättre luftflöde och ett jämnare inomhusklimat."
+      }
+    ]
+  },
+  {
+    "dump": "kort",
+    "model": "claude-haiku-5-5",
+    "korning": 3,
+    "ms": 4496,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2248,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 705,
+      "output_tokens_details": {
+        "thinking_tokens": 291
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 3,
+    "kontroll": [
+      {
+        "uppgift": "Kranen droppar",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Byta ventilationsfilter",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda droppande kran",
+        "rumId": "kok",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran är en läcka som slösar vatten och kan ge fuktskador under diskbänken om den får fortsätta. Packningen eller kartusen byts ofta enkelt."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Det är en estetisk åtgärd utan akut skada i texten, så den kan planeras in när det passar. Förbehandling och två strykningar tar tid, så det är bäst att välja en torr period."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Ett rutinbyte som håller luftflödet och inomhusluften bra. Det är inte försenat, så det kan göras vid nästa planerade underhåll."
+      }
+    ]
+  },
+  {
+    "dump": "lång",
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 8368,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2376,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1216,
+      "output_tokens_details": {
+        "thinking_tokens": 465
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 5,
+    "kontroll": [
+      {
+        "uppgift": "Takläcka",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Dränering/fukt",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Stuprör",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda läcka genom taket vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten som tränger in vid skorstenen kan ge fuktskador i takkonstruktion och innertak. Det är värt att låta en takläggare titta på anslutningen innan nästa regnperiod."
+      },
+      {
+        "rubrik": "Undersök och åtgärda dräneringen på baksidan",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "En fungerande dränering leder bort vatten från grunden, och när den inte gör det följer fukt i källaren. Att få den genomspolad eller åtgärdad minskar risken för fukt- och mögelskador."
+      },
+      {
+        "rubrik": "Fäst det lossnade stupröret vid garaget",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "När vattnet rinner rakt ner mot grunden kan det ge följdskador. Att fästa stupröret igen är en enkel åtgärd som skyddar grunden."
+      },
+      {
+        "rubrik": "Måla om staketet mot grannen",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Det är en estetisk åtgärd utan akut skada, så den kan planeras till en lämplig väderperiod. Ny färg ger ett snyggare intryck och skyddar även virket."
+      },
+      {
+        "rubrik": "Kontrollera diskmaskinen som låter högt",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Maskinen fungerar fortfarande men ljudet kan bero på något löst eller slitet, till exempel i pumpen eller på underredet. En snabb kontroll kan avgöra om det behöver åtgärdas."
+      }
+    ]
+  },
+  {
+    "dump": "lång",
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 8873,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2376,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1579,
+      "output_tokens_details": {
+        "thinking_tokens": 701
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 6,
+    "kontroll": [
+      {
+        "uppgift": "Takläcka",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Dränering/fukt",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Stuprör",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Täta läckan genom taket vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten som tränger in vid skorstenen vid kraftigt regn kan skada takkonstruktion, isolering och innertak över tid. Det är en läcka som bör åtgärdas innan nästa regnperiod."
+      },
+      {
+        "rubrik": "Laga dräneringen på baksidan",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "En dränering som inte fungerar gör att markvatten står kvar intill huset. Det ökar risken för fukt i grunden och är något som bör åtgärdas innan det skapar större skador."
+      },
+      {
+        "rubrik": "Åtgärda fukten i källaren",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "Några timmar",
+        "motivering": "Fuktlukten efter regn tyder på att vatten tar sig in i källaren. Den sannolika orsaken är den bristfälliga dräneringen, så arbetet bör samordnas med den och kontrolleras efter att den åtgärdats."
+      },
+      {
+        "rubrik": "Fäst stupröret vid garaget",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30–60 min",
+        "motivering": "Ett lossnat stuprör som leder vatten rakt mot husgrunden kan ge följdskador. Det är en enkel åtgärd som snabbt styr vattnet bort från grunden."
+      },
+      {
+        "rubrik": "Måla om staketet mot grannen",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Färgen är sliten men staketet fungerar och tar inte skada. Det är en estetisk förbättring som kan planeras när det passar."
+      },
+      {
+        "rubrik": "Undersök varför diskmaskinen låter högt",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30–60 min",
+        "motivering": "Maskinen fungerar fortfarande, så det är inget akut. Det kan vara något enkelt som lösa föremål, ett filter eller ett lagerljud, och en snabb kontroll ger besked."
+      }
+    ]
+  },
+  {
+    "dump": "lång",
+    "model": "claude-haiku-5-5",
+    "korning": 3,
+    "ms": 6984,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2376,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1199,
+      "output_tokens_details": {
+        "thinking_tokens": 425
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 5,
+    "kontroll": [
+      {
+        "uppgift": "Takläcka",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Dränering/fukt",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Stuprör",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda läcka genom taket vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten tränger in genom taket vid skorstenen när det regnar ordentligt, vilket kan ge fuktskador i takkonstruktionen och isolering. Det är bäst att få tätningen kontrollerad och lagad innan nästa kraftiga regn."
+      },
+      {
+        "rubrik": "Åtgärda dräneringen på baksidan",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Dräneringen verkar inte fungera, och källaren luktar fukt efter regn. Ett fungerande dräneringssystem skyddar grunden och källaren från vatten, så det bör åtgärdas innan fukten ger mögel eller större skador."
+      },
+      {
+        "rubrik": "Fäst det lossnade stupröret vid garaget",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Stupröret har lossnat så vattnet rinner rakt ner mot husgrunden. Det är en enkel reparation, och att få stupröret på plats igen minskar risken för fukt i grunden."
+      },
+      {
+        "rubrik": "Måla om staketet mot grannen",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "Färgen på staketet ser sliten ut, men det är en estetisk åtgärd utan brådska. Den kan planeras in när det passar bättre, till exempel under varmare väder."
+      },
+      {
+        "rubrik": "Undersök diskmaskinen som låter högt",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Diskmaskinen fungerar men har börjat låta högt när den kör. Det kan bero på något enkelt som en lös del eller ett filter, så det är värt att titta på när du har tid."
+      }
+    ]
+  },
+  {
+    "dump": "tvättmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 1673,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2240,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 175,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Tvättmaskin",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Laga trasig tvättmaskin",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "En tvättmaskin som har slutat fungera påverkar den dagliga vardagen direkt. Börja med att felsöka orsaken, till exempel nätsladd, säkring eller avloppsslang, och kontakta vid behov en reparatör."
+      }
+    ]
+  },
+  {
+    "dump": "tvättmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 2733,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2240,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 312,
+      "output_tokens_details": {
+        "thinking_tokens": 139
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Tvättmaskin",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Laga trasig tvättmaskin",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "En tvättmaskin som slutat fungera behövs i vardagen, så felet bör felsökas snart. Börja med att kontrollera strömförsörjning, slang och filter, och kontakta en servicetekniker om orsaken inte syns."
+      }
+    ]
+  },
+  {
+    "dump": "tvättmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 3,
+    "ms": 2523,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2240,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 369,
+      "output_tokens_details": {
+        "thinking_tokens": 186
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Tvättmaskin",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Felsök och reparera tvättmaskinen",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–3 timmar",
+        "motivering": "En trasig tvättmaskin påverkar vardagen direkt, så den bör prioriteras. Börja med att kontrollera felkoden, strömförsörjningen, slangar och filter; om felet inte går att åtgärda själv kan en reparatör behövas."
+      }
+    ]
+  },
+  {
+    "dump": "diskmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 1840,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2236,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 178,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Kontrollera diskmaskinen som låter högt",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Maskinen fungerar men låter mer än normalt, vilket ofta beror på en lös del, fast föremål i pumpen eller ojämnt placerade脚 under maskinen. En snabb kontroll kan visa om det är något enkelt att åtgärda."
+      }
+    ]
+  },
+  {
+    "dump": "diskmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 1795,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2236,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 180,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Undersök ljudet från diskmaskinen",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Diskmaskinen fungerar men låter högt, vilket är något som stör men inte skadar. Det kan ofta bero på något löst i diskmaskinen, till exempel en pump, ett filter eller att den står ojämnt, så det är värt att kolla enkelt först."
+      }
+    ]
+  },
+  {
+    "dump": "diskmaskin",
+    "model": "claude-haiku-5-5",
+    "korning": 3,
+    "ms": 1657,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2236,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 174,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 1,
+    "kontroll": [
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Undersök ljudet från diskmaskinen",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Diskmaskinen fungerar men låter mycket, vilket ofta beror på en lös bricka, ett föremål som slår mot sidan eller att maskinen står ojämnt. Det är oftast enkelt att justera och kan vänta tills det passar."
+      }
+    ]
+  },
+  {
+    "dump": "2000 tecken",
+    "model": "claude-haiku-5-5",
+    "korning": 1,
+    "ms": 23442,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 3070,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4869,
+      "output_tokens_details": {
+        "thinking_tokens": 2538
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 17,
+    "kontroll": [
+      {
+        "uppgift": "Läcka i hallens tak",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Inget varmvatten",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "badrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Trög kylskåpsdörr",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Tapetsera sovrummet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "sovrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Brandvarnare fungerar inte",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Lösa takpannor",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Hängrännor före höstregnen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Filter i köksfläkten",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Fuktfläck på källarväggen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Lufta gräsmattan",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Varmt eluttag",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "vardagsrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Fönsterbågar, mjukt trä",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Olja trädgårdsmöbler",
+        "vantat": "Kan vänta",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": false
+      },
+      {
+        "uppgift": "Utekranen före frosten",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Trasigt lås på altandörren",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "vardagsrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Ny dörrklocka",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Rensa förrådet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda läcka i taket i hallen",
+        "rumId": "hall",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Det droppar vid regn och en fläck har uppstått i taket ovanför ytterdörren, vilket tyder på att vatten tar sig in. Att hitta och täta källan i tid förhindrar fuktskador i takkonstruktionen."
+      },
+      {
+        "rubrik": "Åtgärda bristen på varmvatten",
+        "rumId": "badrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "Några timmar",
+        "motivering": "Varmvattnet har tagit slut flera gånger och sedan i går kommer bara kallt vatten i duschen. Det påverkar det dagliga livet och bör felsökas snart."
+      },
+      {
+        "rubrik": "Justera kylskåpsdörren",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Kylen fungerar som den ska, men dörren stänger trögt. Ett enkelt justerande eller kontroll av tätningen kan förhindra att den slits ytterligare."
+      },
+      {
+        "rubrik": "Tapetsera om sovrummet",
+        "rumId": "sovrum",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Tapeten är från förra ägarna och ser sliten ut, men den skadar inte huset. Det är en estetisk förbättring som kan göras när det passar."
+      },
+      {
+        "rubrik": "Åtgärda brandvarnaren på övervåningen",
+        "rumId": "hall",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Brandvarnaren fungerar inte, även med nytt batteri, och den är viktig för säkerheten. Den bör bytas eller repareras direkt."
+      },
+      {
+        "rubrik": "Laga lossnade takpannor vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Några takpannor har lossnat efter stormen och det syns från gatan. Lösa pannor kan släppa in vatten och kan falla ner, så reparationen bör göras snart, helst av hantverkare."
+      },
+      {
+        "rubrik": "Rensa hängrännorna",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Rännorna är fulla av löv och barr och hösten med mycket regn är på väg. Rensning före regnperioden gör att vattnet kan rinna undan från huset."
+      },
+      {
+        "rubrik": "Byt filter i köksfläkten",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Det är ett rutinbyte som enligt manualen ska göras varje år och det är snart ett år sedan sist. Det är enkelt och ger bättre luftning."
+      },
+      {
+        "rubrik": "Undersök fuktfläcken på källarväggen",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Fuktfläcken bakom tvättmaskinen har blivit större på en månad, vilket tyder på att fukt tränger in. Orsaken bör utredas snart, eftersom fukt kan ge mögel och skador."
+      },
+      {
+        "rubrik": "Lufta och gödsla gräsmattan",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Gräsmattan är mossig i skuggan under björken och behöver luftas och gödslas. Det kan göras till våren när det passar och påverkar inte huset."
+      },
+      {
+        "rubrik": "Kontrollera eluttaget i vardagsrummet",
+        "rumId": "vardagsrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "Några timmar",
+        "motivering": "Uttaget blir varmt vid användning och det har luktat bränt, vilket är ett elsäkerhetsproblem. Det bör kontrolleras snart och elektriker bör kopplas in vid behov."
+      },
+      {
+        "rubrik": "Måla om fönsterbågarna på framsidan",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "Flera dagar",
+        "motivering": "Färgen flagnar och träet har blivit mjukt i nederkanten på två fönster. Om inget görs kan fukt tränga in och skada träet mer."
+      },
+      {
+        "rubrik": "Olja in trädgårdsmöblerna",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "1–2 timmar",
+        "motivering": "Möblerna är gråa och torra och bör oljas innan de ställs undan för vintern. Det skyddar träet från att spricka under vintern."
+      },
+      {
+        "rubrik": "Töm och stäng av utekranen",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Utekranen måste tömmas och stängas av innan frosten kommer. Förra året var det nära att röret sprack, så det är säsongskritiskt."
+      },
+      {
+        "rubrik": "Laga låset på altandörren",
+        "rumId": "vardagsrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 timmar",
+        "motivering": "Låset är sönder och dörren går inte att låsa, vilket är en säkerhetsrisk. Att byta eller laga låset gör att huset blir tryggt igen."
+      },
+      {
+        "rubrik": "Byt dörrklocka",
+        "rumId": "hall",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "1 timme",
+        "motivering": "Den gamla dörrklockan fungerar, men en ny som hörs på övervåningen skulle vara praktisk. Det finns ingen brådska."
+      },
+      {
+        "rubrik": "Rensa förrådet i källaren",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Flyttkartonger har stått oöppnade sedan inflyttningen och förrådet är fullt. Sortering och rensning ger bättre ordning, men det är inte akut."
+      }
+    ]
+  },
+  {
+    "dump": "2000 tecken",
+    "model": "claude-haiku-5-5",
+    "korning": 2,
+    "ms": 20403,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 3070,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4453,
+      "output_tokens_details": {
+        "thinking_tokens": 2012
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 17,
+    "kontroll": [
+      {
+        "uppgift": "Läcka i hallens tak",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Inget varmvatten",
+        "vantat": "Gör snart",
+        "fick": "saknas",
+        "rum": null,
+        "ok": false
+      },
+      {
+        "uppgift": "Trög kylskåpsdörr",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Tapetsera sovrummet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "sovrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Brandvarnare fungerar inte",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Lösa takpannor",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Hängrännor före höstregnen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Filter i köksfläkten",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Fuktfläck på källarväggen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tvattstuga",
+        "ok": true
+      },
+      {
+        "uppgift": "Lufta gräsmattan",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Varmt eluttag",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "vardagsrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Fönsterbågar, mjukt trä",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Olja trädgårdsmöbler",
+        "vantat": "Kan vänta",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": false
+      },
+      {
+        "uppgift": "Utekranen före frosten",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Trasigt lås på altandörren",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "vardagsrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Ny dörrklocka",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Rensa förrådet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Laga läckan i taket i hallen",
+        "rumId": "hall",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1 dag",
+        "motivering": "Vatten som droppar från taket ovanför ytterdörren vid regn visar på en läcka som kan ge fuktskador i taket och ytterväggen. Det är bra att få den utredd och åtgärdad innan nästa regnperiod."
+      },
+      {
+        "rubrik": "Felsök varmvattnet",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Varmvattnet har tagit slut flera gånger och sedan i går kommer bara kallt vatten, så det är något i varmvattensystemet som har slutat fungera. Det behövs i vardagen och kan kräva att en elinstallatör eller VVS-montör tittar på det."
+      },
+      {
+        "rubrik": "Justera kylskåpsdörren",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Kylen fungerar som den ska, så det är bara dörren som stänger trögt. Det går oftast att åtgärda med en justering av gångjärn eller packning."
+      },
+      {
+        "rubrik": "Tapetsera om sovrummet",
+        "rumId": "sovrum",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "2–3 dagar",
+        "motivering": "Tapeten är sliten men det finns inget tecken på skada eller fukt, så det är en estetisk förbättring som kan planeras i lugn och ro."
+      },
+      {
+        "rubrik": "Åtgärda brandvarnaren på övervåningen",
+        "rumId": "hall",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En brandvarnare som inte reagerar på testknappen, även med nytt batteri, ger ingen varning vid brand. Den bör bytas ut direkt för säkerhetens skull."
+      },
+      {
+        "rubrik": "Kontrollera lossnade takpannor vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "Några timmar",
+        "motivering": "Lossnade pannor efter stormen kan släppa in regn och ge följdskador i takkonstruktionen. Taket bör besiktigas och lagas av en takläggare."
+      },
+      {
+        "rubrik": "Rensa hängrännorna före hösten",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Fulla hängrännor med löv och barr kan göra att vatten rinner över och ner mot grunden när höstregnen kommer. Det är säsongskritiskt att rensa dem innan det blir mycket regn."
+      },
+      {
+        "rubrik": "Byt filter i köksfläkten",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Filtret är nästan ett år gammalt och manualen rekommenderar byte varje år. Det är ett enkelt rutinunderhåll som inte är akut men som bör göras."
+      },
+      {
+        "rubrik": "Undersök fuktfläcken på källarväggen",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Fuktfläcken bakom tvättmaskinen har vuxit under den senaste månaden, vilket tyder på att fukt tränger in i väggen. Orsaken behöver hittas, till exempel läckage eller bristande ventilation, innan den ger större skador."
+      },
+      {
+        "rubrik": "Lufta och gödsla gräsmattan",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En förmiddag",
+        "motivering": "Mossan under björken tyder på att gräsmattan behöver luftas och gödslas, men det kan göras till våren. Det är en vårsak som inte är brådskande."
+      },
+      {
+        "rubrik": "Felsök eluttaget i vardagsrummet",
+        "rumId": "vardagsrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "1–2 timmar",
+        "motivering": "Ett uttag som blir varmt och luktade bränt är ett elfel som kan leda till brand. Stäng av uttaget och låt en elinstallatör kontrollera det."
+      },
+      {
+        "rubrik": "Måla om fönsterbågarna på framsidan",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "2–3 dagar",
+        "motivering": "Flagnande färg släpper in fukt och två fönster har redan mjukt trä i nederkanten. Det är trä som tar skada och bör åtgärdas innan skadan sprider sig."
+      },
+      {
+        "rubrik": "Olja in trädgårdsmöblerna",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Möblerna är gråa och torra, och oljning skyddar träet innan de förvaras för vintern. Det är säsongskritiskt eftersom de annars riskerar att torka och spricka mer."
+      },
+      {
+        "rubrik": "Töm och stäng av utekranen",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Förra året var det nära att röret sprack, så det är viktigt att tömma och stänga av kranen innan frosten kommer. Det är en enkel åtgärd som förhindrar frostskador."
+      },
+      {
+        "rubrik": "Reparera låset på altandörren",
+        "rumId": "vardagsrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Med ett trasigt lås är dörren inte säker att låsa, vilket är en säkerhetsrisk. Låset bör bytas eller lagas snarast."
+      },
+      {
+        "rubrik": "Byt dörrklockan",
+        "rumId": "hall",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "1 timme",
+        "motivering": "Den nya klockan skulle göra det lättare att höra ringningen på övervåningen. Det är en förbättring utan någon brådska."
+      },
+      {
+        "rubrik": "Sortera och rensa förrådet i källaren",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Flyttkartonger som inte packats upp sedan inflyttningen tar plats och gör det svårt att se vad som finns. Det är en uppgift som kan göras när det passar."
+      }
+    ]
+  },
+  {
+    "dump": "2000 tecken",
+    "model": "claude-haiku-5-5",
+    "korning": 3,
+    "ms": 22965,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 3070,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4959,
+      "output_tokens_details": {
+        "thinking_tokens": 2558
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 17,
+    "kontroll": [
+      {
+        "uppgift": "Läcka i hallens tak",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Inget varmvatten",
+        "vantat": "Gör snart",
+        "fick": "saknas",
+        "rum": null,
+        "ok": false
+      },
+      {
+        "uppgift": "Trög kylskåpsdörr",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Tapetsera sovrummet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "sovrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Brandvarnare fungerar inte",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "sovrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Lösa takpannor",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Hängrännor före höstregnen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Filter i köksfläkten",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Fuktfläck på källarväggen",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tvattstuga",
+        "ok": true
+      },
+      {
+        "uppgift": "Lufta gräsmattan",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Varmt eluttag",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "vardagsrum",
+        "ok": true
+      },
+      {
+        "uppgift": "Fönsterbågar, mjukt trä",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Olja trädgårdsmöbler",
+        "vantat": "Kan vänta",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": false
+      },
+      {
+        "uppgift": "Utekranen före frosten",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Trasigt lås på altandörren",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Ny dörrklocka",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "hall",
+        "ok": true
+      },
+      {
+        "uppgift": "Rensa förrådet",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Åtgärda läckan i taket i hallen",
+        "rumId": "hall",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten tränger in ovanför ytterdörren vid kraftigt regn och har redan gett en fläck i taket. Utan åtgärd riskerar fukten att ge följdskador i takkonstruktionen."
+      },
+      {
+        "rubrik": "Felsök varmvattnet",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Varmvattnet har tagit slut flera gånger och nu kommer bara kallt vatten i duschen. Det påverkar vardagen direkt, och orsaken bör hittas av en VVS-installatör eller en kunnig person."
+      },
+      {
+        "rubrik": "Justera kylskåpsdörren",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Kylen fungerar som den ska, så det är bara ett litet irritationsmoment. Dörren kan ofta justeras eller få en ny packning med enkla handgrepp."
+      },
+      {
+        "rubrik": "Tapetsera om sovrummet",
+        "rumId": "sovrum",
+        "prioritet": "Kan vänta",
+        "insats": "Stor insats",
+        "tidsuppskattning": "2–3 dagar",
+        "motivering": "Den gamla tapeten är sliten men fungerar fortfarande som vägg. Det är en estetisk förbättring som kan planeras i lugn och ro."
+      },
+      {
+        "rubrik": "Byt brandvarnare på övervåningen",
+        "rumId": "sovrum",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Brandvarnaren fungerar inte även med nytt batteri, så den ger inget skydd. Det är en säkerhetsfråga och en ny brandvarnare är en billig och snabb åtgärd."
+      },
+      {
+        "rubrik": "Laga lossnade takpannor vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Takpannor har lossnat efter stormen och syns från gatan. Öppna takpannor släpper in regn och kan ge fukt och följdskador, så det bör göras före nästa regnperiod."
+      },
+      {
+        "rubrik": "Rensa hängrännorna",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Rännorna är fulla av löv och barr inför höstens regn. Rensning före höstregnen gör att vattnet kan rinna undan och inte svämma över mot fasaden."
+      },
+      {
+        "rubrik": "Byt filter i köksfläkten",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Filtret är nästan ett år gammalt och manualen rekommenderar byte varje år. Det är ett rutinunderhåll som inte är försenat, men enkelt att göra."
+      },
+      {
+        "rubrik": "Undersök fuktfläcken på källarväggen",
+        "rumId": "tvattstuga",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Fuktfläcken bakom tvättmaskinen har blivit större på en månad, vilket tyder på att fukt tränger in. Orsaken bör hittas och åtgärdas innan den ger skador på väggen."
+      },
+      {
+        "rubrik": "Lufta och gödsla gräsmattan",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "3–4 timmar",
+        "motivering": "Mossan i skuggan under björken visar att gräsmattan behöver luftas. Arbetet kan göras på våren när det är rätt tid för gödsling."
+      },
+      {
+        "rubrik": "Kontrollera eluttaget i vardagsrummet",
+        "rumId": "vardagsrum",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Uttaget blir varmt under belastning och det har luktat bränt, vilket kan tyda på ett elfel. Det är en säkerhetsrisk som bör undersökas av en elektriker."
+      },
+      {
+        "rubrik": "Måla om och laga fönsterbågarna",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "2–3 dagar",
+        "motivering": "Färgen flagnar och träet har blivit mjukt i nederkanten på två fönster. Fukt kan tränga in i träet och göra skadan större, så det bör åtgärdas innan den sprider sig."
+      },
+      {
+        "rubrik": "Olja in trädgårdsmöblerna",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Möblerna är gråa och torra och bör oljas innan vintern för att skyddas mot väder. Det är en säsongsåtgärd som förhindrar att träet skadas under vintern."
+      },
+      {
+        "rubrik": "Töm och stäng av utekranen",
+        "rumId": "tradgard",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Vatten kvar i kranen och röret kan frysa och spricka vid frost. Förra året var det nära, så åtgärden bör göras före första frosten."
+      },
+      {
+        "rubrik": "Byt lås på altandörren",
+        "rumId": "fasad",
+        "prioritet": "Gör snart",
+        "insats": "Medel insats",
+        "tidsuppskattning": "2–3 timmar",
+        "motivering": "Låset är trasigt och dörren går inte att låsa, vilket är en säkerhetsfråga. Ett nytt lås löser problemet och gör att ni slipper sätta en stol för dörren."
+      },
+      {
+        "rubrik": "Byt dörrklocka",
+        "rumId": "hall",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "1 timme",
+        "motivering": "Den gamla dörrklockan fungerar, men en klocka som hörs på övervåningen är en komfortförbättring. Det är ingen brådska."
+      },
+      {
+        "rubrik": "Sortera och rensa förrådet i källaren",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Flyttkartonger har stått oöppnade sedan inflyttningen och förrådet är fullt. Det är ett organisatoriskt projekt som kan göras i egen takt."
+      }
+    ]
+  }
+]

@@ -4,7 +4,11 @@
 // direkt ur route.ts, så jämförelsen alltid följer den aktuella prompten) och
 // kontrollerar prioriteten mot promptens regel för "Gör snart".
 //
-// Kör från projektroten:  node tests/ai/modelljamforelse/jamfor.mjs [antal körningar]
+// Kör från projektroten:
+//   node tests/ai/modelljamforelse/jamfor.mjs [--korningar=3] [--modell=claude-haiku-5-5]
+//                                              [--dump="2000 tecken"] [--effort=low]
+// Utan --modell körs alla modeller i MODELLER, utan --dump alla dumpar. --effort
+// ersätter modellens effort (bara för modeller som har effort i MODELLER).
 // Läser ANTHROPIC_API_KEY från .env.local. Varje körning kostar riktiga pengar
 // (under ett öre per anrop med Haiku). Rådata skrivs till resultat-<datum>.json.
 import { createRequire } from "node:module";
@@ -74,6 +78,40 @@ const DUMPAR = [
       { uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Kan vänta" },
     ],
   },
+  {
+    namn: "tvättmaskin",
+    text: "tvättmaskinen har slutat fungera",
+    vantat: [{ uppgift: "Tvättmaskin", monster: /tvätt/i, prioritet: "Gör snart" }],
+  },
+  {
+    namn: "diskmaskin",
+    text: "diskmaskinen låter högt",
+    vantat: [{ uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Kan vänta" }],
+  },
+  {
+    // Nära MAX_TEXT_LENGTH (2000) i route.ts — mäter svarstiden mot serverns gräns på 15 s.
+    namn: "2000 tecken",
+    text: fs.readFileSync(new URL("dump-2000.txt", import.meta.url), "utf8").trim(),
+    vantat: [
+      { uppgift: "Läcka i hallens tak", monster: /hall|dropp|ytterdörr|takläck/i, prioritet: "Gör snart" },
+      { uppgift: "Inget varmvatten", monster: /varmvatt/i, prioritet: "Gör snart" },
+      { uppgift: "Trög kylskåpsdörr", monster: /kyl/i, prioritet: "Kan vänta" },
+      { uppgift: "Tapetsera sovrummet", monster: /tapet/i, prioritet: "Kan vänta" },
+      { uppgift: "Brandvarnare fungerar inte", monster: /brandvarn/i, prioritet: "Gör snart" },
+      { uppgift: "Lösa takpannor", monster: /takpann/i, prioritet: "Gör snart" },
+      { uppgift: "Hängrännor före höstregnen", monster: /ränn/i, prioritet: "Gör snart" },
+      { uppgift: "Filter i köksfläkten", monster: /köksfläkt|filter/i, prioritet: "Kan vänta" },
+      { uppgift: "Fuktfläck på källarväggen", monster: /fukt/i, prioritet: "Gör snart" },
+      { uppgift: "Lufta gräsmattan", monster: /gräs/i, prioritet: "Kan vänta" },
+      { uppgift: "Varmt eluttag", monster: /uttag/i, prioritet: "Gör snart" },
+      { uppgift: "Fönsterbågar, mjukt trä", monster: /fönster/i, prioritet: "Gör snart" },
+      { uppgift: "Olja trädgårdsmöbler", monster: /möbl/i, prioritet: "Kan vänta" },
+      { uppgift: "Utekranen före frosten", monster: /kran/i, prioritet: "Gör snart" },
+      { uppgift: "Trasigt lås på altandörren", monster: /lås|altan/i, prioritet: "Gör snart" },
+      { uppgift: "Ny dörrklocka", monster: /klocka/i, prioritet: "Kan vänta" },
+      { uppgift: "Rensa förrådet", monster: /förråd|kartong/i, prioritet: "Kan vänta" },
+    ],
+  },
 ];
 
 // Haiku 5.5 körs som i route.ts; Haiku 4.5 som appen körde den innan bytet
@@ -83,12 +121,21 @@ const MODELLER = [
   { model: "claude-haiku-5-5", max_tokens: 8192, output_config: { effort: "medium" } },
 ];
 
-const KORNINGAR = Number(process.argv[2] ?? 3);
+const arg = (namn) => process.argv.find((a) => a.startsWith(`--${namn}=`))?.split("=")[1];
+const KORNINGAR = Number(arg("korningar") ?? 3);
+const valdModell = arg("modell");
+const KORDA_MODELLER = valdModell ? MODELLER.filter((m) => m.model === valdModell) : MODELLER;
+if (KORDA_MODELLER.length === 0) throw new Error(`Okänd modell: ${valdModell}`);
+const valdDump = arg("dump");
+const effort = arg("effort");
+const KORDA_DUMPAR = valdDump ? DUMPAR.filter((d) => d.namn === valdDump) : DUMPAR;
+if (KORDA_DUMPAR.length === 0) throw new Error(`Okänd dump: ${valdDump}`);
+const SERVERNS_GRANS_MS = 15_000; // timeout i route.ts (per försök)
 const client = new Anthropic({ timeout: 60_000, maxRetries: 1 });
 const resultat = [];
 
-for (const dump of DUMPAR) {
-  for (const { model, max_tokens, output_config } of MODELLER) {
+for (const dump of KORDA_DUMPAR) {
+  for (const { model, max_tokens, output_config } of KORDA_MODELLER) {
     for (let korning = 1; korning <= KORNINGAR; korning++) {
       const t0 = Date.now();
       try {
@@ -97,7 +144,11 @@ for (const dump of DUMPAR) {
           max_tokens,
           system: systemPrompt(rumlista),
           messages: [{ role: "user", content: dump.text }],
-          output_config: { ...output_config, format: zodOutputFormat(SvarSchema) },
+          output_config: {
+            ...output_config,
+            ...(effort && output_config.effort ? { effort } : {}),
+            format: zodOutputFormat(SvarSchema),
+          },
         });
         const forslag = r.parsed_output?.forslag ?? [];
         const kontroll = dump.vantat.map((v) => {
@@ -111,7 +162,7 @@ for (const dump of DUMPAR) {
           };
         });
         resultat.push({
-          dump: dump.namn, model, korning, ms: Date.now() - t0, stop: r.stop_reason,
+          dump: dump.namn, model, effort: effort && output_config.effort ? effort : output_config.effort ?? null, korning, ms: Date.now() - t0, stop: r.stop_reason,
           usage: r.usage, antalForslag: forslag.length, kontroll, forslag,
         });
       } catch (e) {
@@ -124,13 +175,17 @@ for (const dump of DUMPAR) {
 console.log();
 
 const datum = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(new URL(`resultat-${datum}.json`, import.meta.url), JSON.stringify(resultat, null, 2));
+const suffix = [valdDump && valdDump.replace(/\s+/g, "-"), effort && `effort-${effort}`].filter(Boolean).join("-");
+fs.writeFileSync(
+  new URL(`resultat-${datum}${suffix ? `-${suffix}` : ""}.json`, import.meta.url),
+  JSON.stringify(resultat, null, 2),
+);
 
 // Sammanställning: prioritet per uppgift och körning, ✗ där regeln bryts.
-for (const dump of DUMPAR) {
+for (const dump of KORDA_DUMPAR) {
   console.log(`\n## Dump: ${dump.namn}`);
   for (const v of dump.vantat) {
-    const celler = MODELLER.map(({ model }) =>
+    const celler = KORDA_MODELLER.map(({ model }) =>
       resultat
         .filter((r) => r.dump === dump.namn && r.model === model)
         .map((r) => {
@@ -143,12 +198,20 @@ for (const dump of DUMPAR) {
     console.log(`${v.uppgift} (regel: ${v.prioritet}) | ${celler.join(" | ")}`);
   }
 }
-for (const { model } of MODELLER) {
-  const rader = resultat.filter((r) => r.model === model && !r.fel);
-  const ms = rader.map((r) => r.ms);
-  const ut = rader.map((r) => r.usage.output_tokens);
-  console.log(
-    `\n${model}: ${rader.length} lyckade, ${Math.min(...ms)}–${Math.max(...ms)} ms, ` +
-      `${Math.min(...ut)}–${Math.max(...ut)} output-tokens, stop: ${[...new Set(rader.map((r) => r.stop))].join(",")}`,
-  );
+console.log("\n## Svarstid och tokens per dump");
+for (const { model } of KORDA_MODELLER) {
+  for (const dump of KORDA_DUMPAR) {
+    const rader = resultat.filter((r) => r.model === model && r.dump === dump.namn);
+    const lyckade = rader.filter((r) => !r.fel);
+    const ms = lyckade.map((r) => r.ms);
+    const ut = lyckade.map((r) => r.usage.output_tokens);
+    const forslag = lyckade.map((r) => r.antalForslag);
+    const over = ms.filter((x) => x > SERVERNS_GRANS_MS).length;
+    console.log(
+      `${model} · ${dump.namn}: ${lyckade.length}/${rader.length} lyckade, ` +
+        `${ms.join(" / ")} ms (max ${Math.max(...ms)}, ${over} över ${SERVERNS_GRANS_MS} ms), ` +
+        `${ut.join(" / ")} output-tokens, ${forslag.join(" / ")} förslag (väntat ${dump.vantat.length}), ` +
+        `stop: ${[...new Set(lyckade.map((r) => r.stop))].join(",")}`,
+    );
+  }
 }
