@@ -33,7 +33,7 @@ export default function PlanPage() {
           onClick={() => setFlik("atgarder")}
           aria-selected={flik === "atgarder"}
           aria-controls="panel-atgarder"
-          className={`flex min-h-[44px] items-center gap-1.5 pb-2.5 text-[15px] ${
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 pb-2.5 text-[15px] ${
             flik === "atgarder"
               ? "border-b-2 border-terra font-medium text-mork"
               : "text-text-svag"
@@ -52,7 +52,7 @@ export default function PlanPage() {
           onClick={() => setFlik("rum")}
           aria-selected={flik === "rum"}
           aria-controls="panel-rum"
-          className={`flex min-h-[44px] items-center pb-2.5 text-[15px] ${
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center pb-2.5 text-[15px] ${
             flik === "rum" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
           }`}
         >

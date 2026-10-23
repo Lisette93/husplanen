@@ -73,7 +73,7 @@ export default function OnboardingDumpPage() {
             key={chip}
             type="button"
             onClick={() => laggTillChip(chip)}
-            className="min-h-[40px] rounded-pill border-[1.5px] border-ram-stark bg-papper px-3.5 text-[13px] text-text"
+            className="min-h-[44px] rounded-pill border-[1.5px] border-ram-stark bg-papper px-3.5 text-[13px] text-text"
           >
             + {chip}
           </button>

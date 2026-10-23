@@ -105,7 +105,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
         </div>
         <Link
           href={`/plan/rum/${rummet.id}/redigera`}
-          className="min-h-[44px] py-3 text-[13px] font-medium text-terra"
+          className="min-h-[44px] min-w-[44px] py-3 text-center text-[13px] font-medium text-terra"
         >
           Ändra
         </Link>
@@ -118,7 +118,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           aria-selected={flik === "atgarder"}
           aria-controls="panel-rum-atgarder"
           onClick={() => setFlik("atgarder")}
-          className={`flex min-h-[44px] items-center gap-1 pb-2.5 text-sm ${
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1 pb-2.5 text-sm ${
             flik === "atgarder" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
           }`}
         >
@@ -130,7 +130,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           aria-selected={flik === "historik"}
           aria-controls="panel-rum-historik"
           onClick={() => setFlik("historik")}
-          className={`min-h-[44px] pb-2.5 text-sm ${
+          className={`min-h-[44px] min-w-[44px] pb-2.5 text-sm ${
             flik === "historik" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
           }`}
         >
@@ -142,7 +142,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           aria-selected={flik === "fakta"}
           aria-controls="panel-rum-fakta"
           onClick={() => setFlik("fakta")}
-          className={`min-h-[44px] pb-2.5 text-sm ${
+          className={`min-h-[44px] min-w-[44px] pb-2.5 text-sm ${
             flik === "fakta" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
           }`}
         >

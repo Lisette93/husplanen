@@ -26,14 +26,14 @@ export default function NyttRumPage() {
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
       <div className="mb-4.5 flex items-center justify-between">
-        <button type="button" onClick={tillbaka} className="min-h-[44px] py-3 text-[13px] text-text-svag">
+        <button type="button" onClick={tillbaka} className="min-h-[44px] min-w-[44px] py-3 text-[13px] text-text-svag">
           Avbryt
         </button>
         <h1 className="font-fraunces text-[17px] text-mork">Nytt rum</h1>
         <button
           onClick={sparaRummet}
           disabled={!varde.namn.trim()}
-          className={`min-h-[44px] py-3 text-[13px] font-medium ${
+          className={`min-h-[44px] min-w-[44px] py-3 text-[13px] font-medium ${
             varde.namn.trim() ? "text-terra" : "text-streckad"
           }`}
         >
