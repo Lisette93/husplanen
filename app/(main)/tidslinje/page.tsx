@@ -52,7 +52,14 @@ function TidslinjepostRad({ post, rum }: { post: Tidslinjepost; rum?: Rum }) {
     );
   }
 
-  const utforare = post.utforarePersonId ? getPerson(post.utforarePersonId) : undefined;
+  // Utföraren är leverantören när en sådan finns ("Uppsala Takservice gjorde den"); annars
+  // den i hushållet som markerade klart. Leverantören står därför bara i utförarraden.
+  const person = post.utforarePersonId ? getPerson(post.utforarePersonId) : undefined;
+  const utforare = post.leverantor
+    ? { namn: post.leverantor, initial: post.leverantor.charAt(0).toUpperCase(), farg: "#7A5E4C" }
+    : person
+      ? { namn: person.namn, initial: person.initial, farg: person.avatarfarg }
+      : undefined;
 
   return (
     <Papper className="mb-3">
@@ -60,14 +67,8 @@ function TidslinjepostRad({ post, rum }: { post: Tidslinjepost; rum?: Rum }) {
         {formateraTidslinjedatum(post.datum)} · {rum?.namn}
       </div>
       <div className="mb-2 font-fraunces text-[17px] text-mork">{post.rubrik}</div>
-      {/* Leverantören visas även utan kostnad — den är sökbar och ska synas på träffen. */}
-      {(post.kostnad !== null || post.leverantor) && (
-        <div className="mb-2.5 flex items-baseline gap-2">
-          {post.kostnad !== null && (
-            <span className="text-[18px] font-medium text-mork">{post.kostnad.toLocaleString("sv-SE")} kr</span>
-          )}
-          {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
-        </div>
+      {post.kostnad !== null && (
+        <div className="mb-2.5 text-[18px] font-medium text-mork">{post.kostnad.toLocaleString("sv-SE")} kr</div>
       )}
       {(post.garantidatum || post.kvitto || post.foton > 0 || (post.dokument?.length ?? 0) > 0) && (
         <div className="mb-2.5 flex flex-wrap gap-1.5">
@@ -92,7 +93,7 @@ function TidslinjepostRad({ post, rum }: { post: Tidslinjepost; rum?: Rum }) {
       )}
       {utforare && (
         <div className="flex items-center gap-2 border-t border-ram-ljus pt-2.5">
-          <Avatar initial={utforare.initial} farg={utforare.avatarfarg} />
+          <Avatar initial={utforare.initial} farg={utforare.farg} />
           <span className="text-xs text-text-svag">{utforare.namn} gjorde den</span>
         </div>
       )}
