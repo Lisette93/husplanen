@@ -17,6 +17,19 @@ import { getAktuellPerson } from "@/lib/data";
  * synas var för sig i stället för att blinka förbi samtidigt.
  */
 const PACING = 450;
+/** Efter så här lång väntan förklarar skärmen att långa listor tar tid (en dump på 2000 tecken tar ~20 s). */
+const LANG_VANTAN_S = 8;
+
+/**
+ * Hur många saker texten verkar innehålla innan modellen svarat: en per rad,
+ * eller — om allt står på en rad — en per komma/"och". Bara en uppskattning
+ * för väntrubriken; det exakta antalet tar över när svaret kommer.
+ */
+function uppskattaAntal(text: string): number {
+  const rader = text.split("\n").map((r) => r.trim()).filter(Boolean);
+  if (rader.length !== 1) return rader.length;
+  return rader[0].split(/,|;| och /).map((d) => d.trim()).filter(Boolean).length;
+}
 const PRIORITETSVIKT: Record<DumpForslag["prioritet"], number> = { "Gör snart": 0, "Kan vänta": 1 };
 
 export default function OnboardingSorteringPage() {
@@ -26,6 +39,7 @@ export default function OnboardingSorteringPage() {
   const [stegKlart, setStegKlart] = useState(0);
   const [forslag, setForslag] = useState<DumpForslag[] | null>(null);
   const [fel, setFel] = useState<string | null>(null);
+  const [sekunder, setSekunder] = useState(0);
   const avbrutenRef = useRef(false);
   const startadRef = useRef(false);
 
@@ -33,7 +47,8 @@ export default function OnboardingSorteringPage() {
     .split("\n")
     .map((rad) => rad.trim())
     .filter(Boolean).length;
-  const antalSaker = forslag ? forslag.length : antalRader;
+  const antalSaker = forslag ? forslag.length : uppskattaAntal(dumptext);
+  const vantarPaSvar = !forslag && !fel;
   const antalTraffar = forslag ? forslag.filter((f) => f.traffatRum).length : 0;
 
   function slutfor(sorteratForslag: DumpForslag[]) {
@@ -67,6 +82,7 @@ export default function OnboardingSorteringPage() {
     setFel(null);
     setForslag(null);
     setStegKlart(0);
+    setSekunder(0);
 
     sorteraDumptext(dumptext, rum)
       .then((resultat) => {
@@ -100,6 +116,13 @@ export default function OnboardingSorteringPage() {
     startSortering();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Räknar sekunder medan anropet pågår, så att väntan syns (QA-15: kan ta ~20 s).
+  useEffect(() => {
+    if (!vantarPaSvar) return;
+    const id = setInterval(() => setSekunder((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [vantarPaSvar]);
 
   const STEG = [
     { klar: stegKlart >= 1, text: `Läst ${antalRader} ${antalRader === 1 ? "rad" : "rader"}` },
@@ -137,15 +160,33 @@ export default function OnboardingSorteringPage() {
               style={{ borderTopColor: "#F5EFE4" }}
             />
             <h1 className="font-fraunces text-2xl leading-[1.25] text-bakgrund">
-              Vi sorterar dina
-              <br />
-              {antalSaker} {antalSaker === 1 ? "sak" : "saker"}.
+              Sorterar {antalSaker} {antalSaker === 1 ? "sak" : "saker"} …
             </h1>
             <p className="max-w-[15em] text-sm leading-relaxed text-gron-ljus">
               Vi läser texten, gissar rum och lägger dem i en rimlig ordning. Du får bekräfta varje
               sak sen.
             </p>
           </div>
+
+          {/* Indikator för väntan på svaret: rörlig stapel (statisk vid reducerad rörelse) och
+              sekundräknare, så att det syns att något händer även när steg 1 tar ~20 s. */}
+          {vantarPaSvar && (
+            <div className="flex flex-col gap-2">
+              <div
+                role="progressbar"
+                aria-label="Sorterar"
+                aria-valuetext={`Pågår, ${sekunder} sekunder`}
+                className="h-1.5 w-full overflow-hidden rounded-pill"
+                style={{ background: "rgba(245,239,228,.18)" }}
+              >
+                <div className="h-full w-2/5 rounded-pill bg-bakgrund motion-safe:animate-[sortera-glid_1.6s_ease-in-out_infinite]" />
+              </div>
+              <div className="flex justify-between text-xs text-gron-ljus">
+                <span aria-hidden="true">{sekunder} s</span>
+                {sekunder >= LANG_VANTAN_S && <span role="status">Långa listor tar upp till en halv minut.</span>}
+              </div>
+            </div>
+          )}
 
           <div aria-live="polite" className="flex flex-col gap-2">
             {STEG.map((steg) => (

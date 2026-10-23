@@ -15,8 +15,8 @@ export type DumpForslag = {
 
 export class DumpSorteringError extends Error {}
 
-/** Över serverns egen gräns (15 s × ett omförsök) men långt under SDK:ns standard på 10 min (QA-15). */
-const TIDSGRANS_MS = 35_000;
+/** Över serverns egen gräns (40 s, inget omförsök) men långt under SDK:ns standard på 10 min (QA-15). */
+const TIDSGRANS_MS = 45_000;
 
 export async function sorteraDumptext(text: string, rum: Rum[]): Promise<DumpForslag[]> {
   let response: Response;

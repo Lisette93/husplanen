@@ -72,3 +72,13 @@ body {
   outline: 3px solid var(--color-terra);
   outline-offset: 2px;
 }
+
+/* Sorteringsskärmens väntstapel (skärm 4). Används bara via motion-safe:, så den står still vid reducerad rörelse. */
+@keyframes sortera-glid {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}

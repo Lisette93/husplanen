@@ -95,9 +95,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Inga rum att välja mellan." }, { status: 400 });
   }
 
-  // Standard är 10 min + 2 omförsök — för länge för en väntskärm (QA-15). Håll serverns
-  // gräns under klientens (lib/parseDump.ts) så användaren får serverns meddelande.
-  const client = new Anthropic({ timeout: 15_000, maxRetries: 1 });
+  // Standard är 10 min + 2 omförsök — för länge för en väntskärm (QA-15). En dump nära
+  // MAX_TEXT_LENGTH tar runt 20 s med Haiku 5.5 (tests/ai/modelljamforelse), så 40 s ger
+  // marginal; inget omförsök, eftersom ett andra försök skulle dubbla väntan. Håll gränsen
+  // under klientens (lib/parseDump.ts) så användaren får serverns meddelande.
+  const client = new Anthropic({ timeout: 40_000, maxRetries: 0 });
   const rumlista = rum.map((r) => `${r.id}: ${r.namn}`).join("\n");
 
   try {

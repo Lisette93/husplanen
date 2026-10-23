@@ -89,7 +89,7 @@ const DUMPAR = [
     vantat: [{ uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Kan vänta" }],
   },
   {
-    // Nära MAX_TEXT_LENGTH (2000) i route.ts — mäter svarstiden mot serverns gräns på 15 s.
+    // Nära MAX_TEXT_LENGTH (2000) i route.ts — mäter svarstiden mot serverns gräns (SERVERNS_GRANS_MS).
     namn: "2000 tecken",
     text: fs.readFileSync(new URL("dump-2000.txt", import.meta.url), "utf8").trim(),
     vantat: [
@@ -130,7 +130,7 @@ const valdDump = arg("dump");
 const effort = arg("effort");
 const KORDA_DUMPAR = valdDump ? DUMPAR.filter((d) => d.namn === valdDump) : DUMPAR;
 if (KORDA_DUMPAR.length === 0) throw new Error(`Okänd dump: ${valdDump}`);
-const SERVERNS_GRANS_MS = 15_000; // timeout i route.ts (per försök)
+const SERVERNS_GRANS_MS = 40_000; // timeout i route.ts (inget omförsök)
 const client = new Anthropic({ timeout: 60_000, maxRetries: 1 });
 const resultat = [];
 
