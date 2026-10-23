@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useId, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTillbaka } from "@/components/nav/AppHistorik";
 import { Beslut } from "@/components/ui/Beslut";
@@ -39,7 +40,8 @@ function NyTidslinjepostFormular() {
   const [kvitto, setKvitto] = useState(false);
   const [foto, setFoto] = useState(false);
 
-  const giltigt = rubrik.trim().length > 0;
+  // QA-40: en post måste höra till ett rum — utan rum går den inte att spara.
+  const giltigt = rubrik.trim().length > 0 && rumId !== "";
 
   function sparaPosten() {
     if (!giltigt) return;
@@ -162,21 +164,36 @@ function NyTidslinjepostFormular() {
           />
         </div>
         <div className="flex-1">
-          <label htmlFor={`${faltId}-rum`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-            Rum
-          </label>
-          <select
-            id={`${faltId}-rum`}
-            value={rumId}
-            onChange={(event) => setRumId(event.target.value)}
-            className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
-          >
-            {rum.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.namn}
-              </option>
-            ))}
-          </select>
+          {rum.length === 0 ? (
+            <div aria-hidden="true" className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+              Rum
+            </div>
+          ) : (
+            <label htmlFor={`${faltId}-rum`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+              Rum
+            </label>
+          )}
+          {rum.length === 0 ? (
+            <Link
+              href="/plan/rum/ny"
+              className="flex min-h-[52px] w-full items-center rounded-beslut border-[1.5px] border-dashed border-streckad bg-papper px-[14px] text-sm text-terra"
+            >
+              Lägg till ett rum först
+            </Link>
+          ) : (
+            <select
+              id={`${faltId}-rum`}
+              value={rumId}
+              onChange={(event) => setRumId(event.target.value)}
+              className="min-h-[52px] w-full rounded-beslut border border-ram bg-papper px-[14px] text-sm text-mork"
+            >
+              {rum.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.namn}
+                </option>
+              ))}
+            </select>
+          )}
         </div>
       </div>
       <p className="mb-3.5 text-xs text-text-svag">Bara månad räcker. Ingen minns dagen.</p>

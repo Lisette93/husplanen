@@ -99,6 +99,7 @@ export function RumFlik() {
         Inne
       </div>
       <div className="mb-5 flex flex-col">
+        {inneAttVisa.length === 0 && <p className="text-sm text-text-svag">Inga rum inne än.</p>}
         {inneAttVisa.map((r) =>
           slaIhopSovrumHall && r.id === "sovrum" ? (
             <RumRad
@@ -118,10 +119,21 @@ export function RumFlik() {
         Huskroppen
       </div>
       <div className="flex flex-col">
+        {huskropp.length === 0 && <p className="text-sm text-text-svag">Inget av huskroppen än, som tak eller fasad.</p>}
         {huskropp.map((r) => (
           <RumRad key={r.id} rum={r} antalAtgarder={antalOppna(r.id)} sekundartext={sekundar(r.id)} />
         ))}
       </div>
+
+      {/* QA-40: utan rum står rubrikerna annars tomma — visa vägen till ett nytt rum. */}
+      {inneAttVisa.length === 0 && huskropp.length === 0 && (
+        <Link
+          href="/plan/rum/ny"
+          className="mt-5 flex min-h-[44px] items-center justify-center rounded-beslut border-[1.5px] border-streckad px-4 text-sm text-text"
+        >
+          + Lägg till ett rum
+        </Link>
+      )}
     </div>
   );
 }
