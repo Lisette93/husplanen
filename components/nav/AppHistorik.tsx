@@ -35,6 +35,11 @@ export function AppHistorik() {
   return null;
 }
 
+/** Sant om föregående steg i historiken ligger i appen (se numreringen ovan). */
+export function kanGaTillbaka(): boolean {
+  return stegFor(window.history.state) > 0;
+}
+
 /**
  * QA-16: "Tillbaka" går bakåt i historiken bara om föregående steg ligger i
  * appen; annars (direktinträde) till föräldrasidan i stället för ut ur appen.
@@ -42,7 +47,7 @@ export function AppHistorik() {
 export function useTillbaka(foraldersida: string) {
   const router = useRouter();
   return () => {
-    if (stegFor(window.history.state) > 0) router.back();
+    if (kanGaTillbaka()) router.back();
     else router.replace(foraldersida);
   };
 }

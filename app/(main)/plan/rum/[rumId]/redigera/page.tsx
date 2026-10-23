@@ -2,7 +2,7 @@
 
 import { use, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTillbaka } from "@/components/nav/AppHistorik";
+import { kanGaTillbaka, useTillbaka } from "@/components/nav/AppHistorik";
 import { RumFormular } from "@/components/rum/RumFormular";
 import { Fack } from "@/components/ui/Fack";
 import { Beslut } from "@/components/ui/Beslut";
@@ -51,9 +51,27 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
     tillbaka();
   }
 
+  /**
+   * Hamna på /plan utan att det borttagna rummets sida ligger kvar i historiken
+   * (webbläsarens bakåt skulle annars visa "Rummet hittades inte"). Redigera nås
+   * bara från rummets sida, så gå ett steg tillbaka dit och ersätt det steget med
+   * /plan; rummet tas bort först därefter, så sidan aldrig hinner visas utan rum.
+   */
   function taBortOchGaTillbaka() {
-    taBortRum(rumId);
-    router.replace("/plan");
+    if (!kanGaTillbaka()) {
+      taBortRum(rumId);
+      router.replace("/plan");
+      return;
+    }
+    window.addEventListener(
+      "popstate",
+      () => {
+        router.replace("/plan");
+        taBortRum(rumId);
+      },
+      { once: true },
+    );
+    router.back();
   }
 
   return (
