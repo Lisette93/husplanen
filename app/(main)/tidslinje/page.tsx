@@ -125,7 +125,10 @@ export default function TidslinjePage() {
     <main className="relative flex flex-1 flex-col px-5 pt-6 pb-4">
       <div className="mb-4 flex items-center justify-between">
         <span className="font-fraunces text-[15px] text-mork">Husplanen</span>
-        <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
+        {/* QA-09: avataren leder till Hushåll; 44px tryckyta runt 36px-cirkeln. */}
+        <Link href="/hushall" aria-label="Hushåll" className="-m-1 flex h-11 w-11 items-center justify-center rounded-pill">
+          <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
+        </Link>
       </div>
       <h1 className="mb-4 font-fraunces text-[25px] leading-tight text-mork">
         Vad ni har gjort

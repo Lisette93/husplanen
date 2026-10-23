@@ -70,7 +70,10 @@ export default function Home() {
 
       <div className="mb-1 flex items-center justify-between">
         <span className="font-fraunces text-[15px] text-mork">Husplanen</span>
-        <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
+        {/* QA-09: avataren leder till Hushåll; 44px tryckyta runt 36px-cirkeln. */}
+        <Link href="/hushall" aria-label="Hushåll" className="-m-1 flex h-11 w-11 items-center justify-center rounded-pill">
+          <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
+        </Link>
       </div>
       <div className="mb-5 text-xs font-medium text-terra">{formateraDagOchManad(new Date())}</div>
 
