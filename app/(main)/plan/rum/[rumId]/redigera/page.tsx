@@ -159,7 +159,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
           disabled={blockerad}
           onClick={() => setVisaBorttagningsdialog(true)}
           className={`mt-2 flex min-h-[44px] w-full items-center justify-center text-[13px] ${
-            blockerad ? "text-streckad" : "text-streckad hover:text-fara"
+            blockerad ? "text-streckad" : "text-text-svag hover:text-fara"
           }`}
         >
           Ta bort rum
