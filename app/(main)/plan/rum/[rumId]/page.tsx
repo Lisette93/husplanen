@@ -188,11 +188,13 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
                   <Papper key={post.id}>
                     <div className="mb-1 text-[11px] text-text-svag">{formateraTidslinjedatum(post.datum)}</div>
                     <div className="mb-1 font-fraunces text-[17px] text-mork">{post.rubrik}</div>
-                    {post.kostnad !== null && (
+                    {(post.kostnad !== null || post.leverantor) && (
                       <div className="flex items-baseline gap-2">
-                        <span className="text-base font-medium text-mork">
-                          {post.kostnad.toLocaleString("sv-SE")} kr
-                        </span>
+                        {post.kostnad !== null && (
+                          <span className="text-base font-medium text-mork">
+                            {post.kostnad.toLocaleString("sv-SE")} kr
+                          </span>
+                        )}
                         {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
                       </div>
                     )}

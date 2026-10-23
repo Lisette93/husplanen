@@ -60,9 +60,12 @@ function TidslinjepostRad({ post, rum }: { post: Tidslinjepost; rum?: Rum }) {
         {formateraTidslinjedatum(post.datum)} · {rum?.namn}
       </div>
       <div className="mb-2 font-fraunces text-[17px] text-mork">{post.rubrik}</div>
-      {post.kostnad !== null && (
+      {/* Leverantören visas även utan kostnad — den är sökbar och ska synas på träffen. */}
+      {(post.kostnad !== null || post.leverantor) && (
         <div className="mb-2.5 flex items-baseline gap-2">
-          <span className="text-[18px] font-medium text-mork">{post.kostnad.toLocaleString("sv-SE")} kr</span>
+          {post.kostnad !== null && (
+            <span className="text-[18px] font-medium text-mork">{post.kostnad.toLocaleString("sv-SE")} kr</span>
+          )}
           {post.leverantor && <span className="text-xs text-text-svag">{post.leverantor}</span>}
         </div>
       )}
