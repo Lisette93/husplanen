@@ -89,13 +89,18 @@ export default function OnboardingSorteringPage() {
     router.replace("/plan");
   }
 
+  /** "Försök igen": nollställ skärmen och sortera på nytt. */
   function startSortering() {
     avbrutenRef.current = false;
     setFel(null);
     setForslag(null);
     setStegKlart(0);
     setSekunder(0);
+    sortera();
+  }
 
+  /** Själva anropet. Vid första körningen har state redan sina startvärden, så effekten anropar bara den här. */
+  function sortera() {
     sorteraDumptext(dumptext, rumForModellen)
       .then((resultat) => {
         if (avbrutenRef.current) return;
@@ -122,10 +127,18 @@ export default function OnboardingSorteringPage() {
     router.replace("/onboarding/dump");
   }
 
+  const harText = dumptext.trim().length > 0;
+
   useEffect(() => {
     if (startadRef.current) return;
     startadRef.current = true;
-    startSortering();
+    // QA-35: dumptexten lever bara i OnboardingContext — vid omladdning eller direktinträde
+    // finns ingen text att sortera, så skicka tillbaka till dumpen i stället för att anropa AI:n.
+    if (!harText) {
+      router.replace("/onboarding/dump");
+      return;
+    }
+    sortera();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -141,6 +154,10 @@ export default function OnboardingSorteringPage() {
     { klar: stegKlart >= 2, text: `Hittat rum för ${antalTraffar} av ${antalSaker}` },
     { klar: stegKlart >= 3, text: "Sätter ordning efter prioritet" },
   ];
+
+  if (!harText) {
+    return <main className="flex flex-1 flex-col bg-gron" aria-busy="true" />;
+  }
 
   return (
     <main className="flex flex-1 flex-col justify-center gap-6 bg-gron px-5 py-8">
