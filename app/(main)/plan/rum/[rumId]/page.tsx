@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useRef, useState } from "react";
 import Link from "next/link";
 import { Fack } from "@/components/ui/Fack";
 import { Papper } from "@/components/ui/Papper";
@@ -46,7 +46,8 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
   const tillbaka = useTillbaka("/plan");
   const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
-  const [nyssTillagd, setNyssTillagd] = useState(false);
+  // Sätts vid klicket och nollställs när länken fått fokus — fokus flyttas en gång, inte varje gång Fakta visas.
+  const flyttaFokusTillLanken = useRef(false);
 
   const rummet = rum.find((r) => r.id === rumId);
 
@@ -82,7 +83,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
       tidsuppskattning: "1 timme",
       avsandare: { typ: "person", personId: getAktuellPerson().id },
     });
-    setNyssTillagd(true);
+    flyttaFokusTillLanken.current = true;
   }
 
   return (
@@ -234,7 +235,10 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
                 <Link
                   // Knappen ersätts av länken — flytta fokus hit så tangentbord och skärmläsare inte tappas.
                   ref={(el) => {
-                    if (nyssTillagd) el?.focus();
+                    if (el && flyttaFokusTillLanken.current) {
+                      flyttaFokusTillLanken.current = false;
+                      el.focus();
+                    }
                   }}
                   href={`/plan/${tillagdAtgard.id}`}
                   className="inline-flex min-h-[44px] items-center rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]"
