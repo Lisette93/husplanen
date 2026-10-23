@@ -19,6 +19,7 @@
   --color-gron: #3a5a40; /* yta/aktivt: Beslut */
   --color-gron-ljus: #b7d2bc; /* ljusgrön på mörk (Röst-)yta */
   --color-streckad: #c4a98a; /* streckad ram: föreslaget, inte bekräftat */
+  --color-kontroll: #8c7b66; /* kant på kontroller och knappar: ≥ 3:1 mot bakgrund, papper och mörk (WCAG 1.4.11) */
   --color-fara: #7a1f16; /* destruktivt */
   --color-varning: #8a6410; /* avvikelse, försening */
 
@@ -43,6 +44,7 @@
   --color-gron: var(--color-gron);
   --color-gron-ljus: var(--color-gron-ljus);
   --color-streckad: var(--color-streckad);
+  --color-kontroll: var(--color-kontroll);
   --color-fara: var(--color-fara);
   --color-varning: var(--color-varning);
 

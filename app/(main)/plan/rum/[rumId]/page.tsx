@@ -228,7 +228,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
 
           {gammalFakta && (
             <Rost className="mb-4">
-              <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
+              <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-streckad">
                 Husplanen noterar
               </div>
               <p className="mb-3 text-[13px] leading-normal text-gron-ljus">
@@ -245,7 +245,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
                     }
                   }}
                   href={`/plan/${tillagdAtgard.id}`}
-                  className="inline-flex min-h-[44px] items-center rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]"
+                  className="inline-flex min-h-[44px] items-center rounded-beslut border-[1.5px] border-kontroll px-4 text-[13.5px] text-[#E4D8C4]"
                 >
                   Tillagd i Plan →
                 </Link>
@@ -253,7 +253,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
                 <button
                   type="button"
                   onClick={laggTillFaktaSomAtgard}
-                  className="min-h-[44px] rounded-beslut border-[1.5px] border-[#7A6A57] px-4 text-[13.5px] text-[#E4D8C4]"
+                  className="min-h-[44px] rounded-beslut border-[1.5px] border-kontroll px-4 text-[13.5px] text-[#E4D8C4]"
                 >
                   Lägg till som åtgärd
                 </button>
