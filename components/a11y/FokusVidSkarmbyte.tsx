@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
@@ -9,16 +9,22 @@ import { usePathname } from "next/navigation";
  * själv — bara vid efterföljande klientnavigering (usePathname ändras).
  * Matchar både h1 (egna routes, t.ex. Uppgiftsdetalj) och h2 (flikarna
  * inuti Plan, där rubriken redan låg en nivå ner innan det här steget).
+ *
+ * Jämför mot föregående sökväg i stället för en "första rendering"-ref:
+ * StrictMode kör effekten två gånger vid montering i dev, så ref-spärren
+ * släppte igenom fokus redan vid första laddningen — och fokus som flyttas
+ * innan användaren gjort något räknas av webbläsaren som tangentbordsfokus,
+ * så fokusramen syntes på rubriken (t.ex. i onboardingen).
  */
+let foregaendeSokvag: string | null = null;
+
 export function FokusVidSkarmbyte() {
   const pathname = usePathname();
-  const forstaRendering = useRef(true);
 
   useEffect(() => {
-    if (forstaRendering.current) {
-      forstaRendering.current = false;
-      return;
-    }
+    const forstaLaddningen = foregaendeSokvag === null || foregaendeSokvag === pathname;
+    foregaendeSokvag = pathname;
+    if (forstaLaddningen) return;
     const rubrik = document.querySelector<HTMLElement>("main h1, main h2");
     if (!rubrik) return;
     if (!rubrik.hasAttribute("tabindex")) {
