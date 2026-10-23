@@ -85,7 +85,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           placeholder="0"
           value={kostnad}
           onChange={(event) => setKostnad(event.target.value)}
-          className="w-full bg-transparent text-[15px] text-mork placeholder:text-streckad focus:outline-none"
+          className="w-full bg-transparent text-[15px] text-mork placeholder:text-text-svag focus:outline-none"
         />
         <span className="text-[13px] text-text-svag">kr</span>
       </div>
@@ -99,7 +99,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         placeholder="Firma eller ni själva"
         value={leverantor}
         onChange={(event) => setLeverantor(event.target.value)}
-        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-ram px-[14px] text-sm text-mork placeholder:text-streckad focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-ram px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
 
       <div className="mb-4 flex gap-2">

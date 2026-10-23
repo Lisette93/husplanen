@@ -214,7 +214,7 @@ function NyTidslinjepostFormular() {
                   placeholder="0"
                   value={kostnad}
                   onChange={(event) => setKostnad(event.target.value)}
-                  className="w-full bg-transparent text-sm text-mork placeholder:text-streckad focus:outline-none"
+                  className="w-full bg-transparent text-sm text-mork placeholder:text-text-svag focus:outline-none"
                 />
                 <span className="text-xs text-text-svag">kr</span>
               </div>
