@@ -27,6 +27,8 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
         <span className="block text-xs text-text-svag">{fakta.nyckel}</span>
         <span className={`block text-sm font-medium ${gammal ? "text-varning" : "text-mork"}`}>
           {varde}
+          {/* QA-25: inte bara färg — texten säger varför raden sticker ut. */}
+          {gammal && <span className="font-normal"> · äldre än 5 år</span>}
         </span>
       </span>
       {fakta.garantidatum && (
