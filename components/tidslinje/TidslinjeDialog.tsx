@@ -85,7 +85,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           placeholder="0"
           value={kostnad}
           onChange={(event) => setKostnad(event.target.value)}
-          className="w-full bg-transparent text-[15px] text-mork placeholder:text-text-svag focus:outline-none"
+          className="w-full self-stretch bg-transparent text-[15px] text-mork placeholder:text-text-svag focus:outline-none"
         />
         <span className="text-[13px] text-text-svag">kr</span>
       </div>

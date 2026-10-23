@@ -93,7 +93,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
                     <span className="block text-xs text-text-svag">{a.prioritet}</span>
                   </span>
                   <button
-                    className="text-[12.5px] font-medium text-terra"
+                    className="min-h-[44px] min-w-[44px] px-2 text-[12.5px] font-medium text-terra"
                     onClick={() => setVisaFlyttaFor(visaFlyttaFor === a.id ? null : a.id)}
                   >
                     Flytta
