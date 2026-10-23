@@ -120,6 +120,21 @@ export function formateraDagOchManad(datum: Date): string {
   return `${datum.getDate()} ${MANADSNAMN[datum.getMonth()]}`;
 }
 
+/**
+ * "idag", "igår", "för 3 dagar sedan" eller "14 juni" — när något lades till
+ * (förslagskortets avsändarrad, skärm 1). datum är "YYYY-MM-DD".
+ */
+export function formateraNarTillagd(datum: string, idag = new Date()): string {
+  const [ar, manad, dag] = datum.split("-").map(Number);
+  const dagar = Math.round(
+    (Date.UTC(idag.getFullYear(), idag.getMonth(), idag.getDate()) - Date.UTC(ar, manad - 1, dag)) / 86_400_000,
+  );
+  if (dagar <= 0) return "idag";
+  if (dagar === 1) return "igår";
+  if (dagar < 7) return `för ${dagar} dagar sedan`;
+  return formateraDagOchManad(new Date(ar, manad - 1, dag));
+}
+
 /** "12 maj" respektive "18 mars" — Tidslinjens postdatum (skärm 15). */
 export function formateraTidslinjedatum(datum: string): string {
   const dag = Number.parseInt(datum.slice(8, 10), 10);

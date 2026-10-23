@@ -6,7 +6,7 @@ import { Papper } from "@/components/ui/Papper";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
-import { getPerson } from "@/lib/data";
+import { getPerson, formateraNarTillagd } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
 
@@ -15,7 +15,7 @@ const PRIORITETSORDNING: Prioritet[] = ["Gör snart", "Kan vänta"];
 function avsandarrad(atgard: Atgard): string {
   if (atgard.avsandare.typ === "app") return "Husplanen föreslår";
   const person = getPerson(atgard.avsandare.personId);
-  return `${person?.namn ?? "Någon"} la till · igår`;
+  return `${person?.namn ?? "Någon"} la till · ${formateraNarTillagd(atgard.skapadDatum)}`;
 }
 
 function avsandaravatar(atgard: Atgard) {
