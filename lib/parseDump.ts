@@ -3,6 +3,9 @@
 // (DumpForslag, sorteraDumptext) så väntan/sorterings-skärmen ändrades minimalt.
 import type { Insats, Prioritet, Rum } from "./types";
 
+/** Det modellen behöver veta om ett rum. Rum som inte skapats än (onboardingen) skickas med sitt tempId. */
+export type RumForSortering = Pick<Rum, "id" | "namn">;
+
 export type DumpForslag = {
   rubrik: string;
   motivering: string;
@@ -18,7 +21,7 @@ export class DumpSorteringError extends Error {}
 /** Över serverns egen gräns (40 s, inget omförsök) men långt under SDK:ns standard på 10 min (QA-15). */
 const TIDSGRANS_MS = 45_000;
 
-export async function sorteraDumptext(text: string, rum: Rum[]): Promise<DumpForslag[]> {
+export async function sorteraDumptext(text: string, rum: RumForSortering[]): Promise<DumpForslag[]> {
   let response: Response;
   try {
     response = await fetch("/api/parse-dump", {

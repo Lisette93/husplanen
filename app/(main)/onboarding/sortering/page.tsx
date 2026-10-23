@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
-import { sorteraDumptext, DumpSorteringError, type DumpForslag } from "@/lib/parseDump";
+import { sorteraDumptext, DumpSorteringError, type DumpForslag, type RumForSortering } from "@/lib/parseDump";
 import { getAktuellPerson } from "@/lib/data";
 
 /**
@@ -51,13 +51,25 @@ export default function OnboardingSorteringPage() {
   const vantarPaSvar = !forslag && !fel;
   const antalTraffar = forslag ? forslag.filter((f) => f.traffatRum).length : 0;
 
+  // QA-14: rummen som valdes i steg 2 skapas först i slutfor, men modellen ska kunna välja
+  // dem redan nu — de skickas med sitt tempId och översätts till riktiga id:n i slutfor.
+  const befintligaRumNamn = new Set(rum.map((r) => r.namn.toLowerCase()));
+  const rumForModellen: RumForSortering[] = [
+    ...rum.map((r) => ({ id: r.id, namn: r.namn })),
+    ...wizardRum
+      .filter((w) => !befintligaRumNamn.has(w.namn.toLowerCase()))
+      .map((w) => ({ id: w.tempId, namn: w.namn })),
+  ];
+
   function slutfor(sorteratForslag: DumpForslag[]) {
-    const befintligaNamn = new Set(rum.map((r) => r.namn.toLowerCase()));
+    const idForNamn = new Map(rum.map((r) => [r.namn.toLowerCase(), r.id]));
+    const riktigtId = new Map<string, string>();
     for (const wizRum of wizardRum) {
-      if (!befintligaNamn.has(wizRum.namn.toLowerCase())) {
-        befintligaNamn.add(wizRum.namn.toLowerCase());
-        skapaRum({ namn: wizRum.namn, typ: wizRum.typ, vaning: wizRum.vaning });
+      const namn = wizRum.namn.toLowerCase();
+      if (!idForNamn.has(namn)) {
+        idForNamn.set(namn, skapaRum({ namn: wizRum.namn, typ: wizRum.typ, vaning: wizRum.vaning }));
       }
+      riktigtId.set(wizRum.tempId, idForNamn.get(namn)!);
     }
 
     if (sorteratForslag.length > 0) {
@@ -66,7 +78,7 @@ export default function OnboardingSorteringPage() {
         sorteratForslag.map((f) => ({
           rubrik: f.rubrik,
           motivering: f.motivering,
-          rumId: f.rumId,
+          rumId: riktigtId.get(f.rumId) ?? f.rumId,
           prioritet: f.prioritet,
           insats: f.insats,
           tidsuppskattning: f.tidsuppskattning,
@@ -84,7 +96,7 @@ export default function OnboardingSorteringPage() {
     setStegKlart(0);
     setSekunder(0);
 
-    sorteraDumptext(dumptext, rum)
+    sorteraDumptext(dumptext, rumForModellen)
       .then((resultat) => {
         if (avbrutenRef.current) return;
         setForslag(resultat);
