@@ -8,7 +8,7 @@ import { Rost } from "@/components/ui/Rost";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
-import { getPerson, getAktuellPerson, getRumById, formateraDagOchManad } from "@/lib/data";
+import { getPerson, getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet } from "@/lib/types";
 
@@ -34,7 +34,9 @@ function avsandare(atgard: Atgard) {
  * och ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
 export default function Home() {
-  const { atgarder, markeraAtgardKlar, avtilldelaPerson } = useRumData();
+  const { atgarder, rum: allaRum, markeraAtgardKlar, avtilldelaPerson } = useRumData();
+  // QA-13: rummen slås upp i RumDataContext, så nya och omdöpta rum visas som de heter nu.
+  const rumFor = (rumId: string) => allaRum.find((r) => r.id === rumId);
   const viewer = getAktuellPerson();
   const [tidslinjeDialogFor, setTidslinjeDialogFor] = useState<Atgard | null>(null);
 
@@ -46,7 +48,7 @@ export default function Home() {
         (a.skapadDatum < b.skapadDatum ? -1 : 1),
     );
   const [forsta, ...resten] = mina;
-  const forstaRum = forsta ? getRumById(forsta.rumId) : undefined;
+  const forstaRum = forsta ? rumFor(forsta.rumId) : undefined;
   const forstaAvsandare = forsta ? avsandare(forsta) : undefined;
 
   return (
@@ -117,7 +119,7 @@ export default function Home() {
           </Papper>
 
           {resten.map((atgard) => {
-            const rum = getRumById(atgard.rumId);
+            const rum = rumFor(atgard.rumId);
             const gemensam = atgard.tilldeladePersonIds.length >= 2;
             return (
               <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
