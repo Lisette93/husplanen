@@ -59,7 +59,9 @@ export default function OnboardingDumpPage() {
         <span className="flex-1 text-xs text-text-svag">
           {rader.length} {rader.length === 1 ? "sak" : "saker"} · vi hittar rum och ordning åt dig
         </span>
+        {/* // DOLD till efter användartest — röstinmatning finns inte än (QA-36).
         <span className="min-h-[44px] py-3 text-[13px] font-medium text-terra">Prata in istället</span>
+        */}
       </div>
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">

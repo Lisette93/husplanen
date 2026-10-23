@@ -34,9 +34,11 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
           Garanti till {fakta.garantidatum}
         </span>
       )}
+      {/* // DOLD till efter användartest — ifyllning av fakta finns inte än (QA-36).
       {!fakta.kand && (
         <span className="text-xs font-medium text-terra">Fyll i</span>
       )}
+      */}
     </Fack>
   );
 }

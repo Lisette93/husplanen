@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Pill } from "@/components/ui/Pill";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
@@ -63,7 +64,11 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         >
           ← Tillbaka
         </button>
-        <span className="py-3 text-[13px] font-medium text-terra">{rum?.namn} →</span>
+        {rum && (
+          <Link href={`/plan/rum/${rum.id}`} className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
+            {rum.namn} →
+          </Link>
+        )}
       </div>
 
       <div className="mb-2.5 flex gap-2">
