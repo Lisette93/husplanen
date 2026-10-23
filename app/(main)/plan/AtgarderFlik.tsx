@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Beslut } from "@/components/ui/Beslut";
@@ -30,12 +30,16 @@ function ForslagskortExpanderat({
   atgard,
   rum,
   onBekrafta,
+  fokusera = false,
 }: {
   atgard: Atgard;
   rum?: Rum;
   onBekrafta: () => void;
+  /** Sant när kortet just fällts ut från en kompakt rad — då får rubriken fokus en gång. */
+  fokusera?: boolean;
 }) {
   const [visaAndra, setVisaAndra] = useState(false);
+  const harFokuserat = useRef(false);
 
   return (
     <Papper variant="streckad" className="mb-2 flex flex-col">
@@ -45,7 +49,18 @@ function ForslagskortExpanderat({
           {avsandarrad(atgard)}
         </span>
       </div>
-      <p className="mb-1.5 font-fraunces text-lg text-mork">{atgard.rubrik}</p>
+      <h3
+        tabIndex={-1}
+        ref={(el) => {
+          if (el && fokusera && !harFokuserat.current) {
+            harFokuserat.current = true;
+            el.focus();
+          }
+        }}
+        className="mb-1.5 font-fraunces text-lg text-mork"
+      >
+        {atgard.rubrik}
+      </h3>
       <p className="mb-3 text-[13px] leading-normal text-text">
         <strong className="text-mork">Därför:</strong> {atgard.motivering} Husplanen föreslår{" "}
         {rum?.namn} · {atgard.prioritet}.
@@ -68,22 +83,28 @@ function ForslagskortExpanderat({
   );
 }
 
+/**
+ * QA-19: ett tryck fäller ut raden till hela förslagskortet (med Därför-raden,
+ * Bekräfta och Ändra) — ett förslag bekräftas aldrig utan att det syns.
+ */
 function ForslagsradKompakt({
   atgard,
   rum,
-  onBekrafta,
+  onOppna,
 }: {
   atgard: Atgard;
   rum?: Rum;
-  onBekrafta: () => void;
+  onOppna: () => void;
 }) {
   return (
     <Papper
       as="button"
       variant="streckad"
       className="mb-2 flex w-full items-center gap-3 text-left"
-      onClick={onBekrafta}
+      aria-expanded={false}
+      onClick={onOppna}
     >
+      <span className="sr-only">Visa förslaget:</span>
       {avsandaravatar(atgard)}
       <span className="flex-1">
         <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
@@ -128,12 +149,16 @@ function BekraftadRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
 export function AtgarderFlik() {
   const { atgarder: allaAtgarder, rum, bekraftaAtgard } = useRumData();
   const [visaAlla, setVisaAlla] = useState(false);
+  // Det utfällda förslaget: det användaren tryckt fram, annars det första i kön.
+  const [valtForslagId, setValtForslagId] = useState<string | null>(null);
 
   const rumForId = (rumId: string) => rum.find((r) => r.id === rumId);
   const atgarder = allaAtgarder.filter((a) => a.tillstand !== "klar");
   const foreslagna = atgarder.filter((a) => a.tillstand === "foreslagen");
   const bekraftade = atgarder.filter((a) => a.tillstand === "bekraftad");
   const dolda = Math.max(foreslagna.length - 2, 0);
+  const oppetId = foreslagna.some((a) => a.id === valtForslagId) ? valtForslagId : foreslagna[0]?.id;
+  const synligaForslag = visaAlla ? foreslagna : foreslagna.slice(0, 2);
 
   if (atgarder.length === 0) {
     return (
@@ -184,17 +209,23 @@ export function AtgarderFlik() {
           <div className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             Väntar på bekräftelse
           </div>
-          <ForslagskortExpanderat
-            atgard={foreslagna[0]}
-            rum={rumForId(foreslagna[0].rumId)}
-            onBekrafta={() => bekraftaAtgard(foreslagna[0].id)}
-          />
-          {foreslagna[1] && (
-            <ForslagsradKompakt
-              atgard={foreslagna[1]}
-              rum={rumForId(foreslagna[1].rumId)}
-              onBekrafta={() => bekraftaAtgard(foreslagna[1].id)}
-            />
+          {synligaForslag.map((atgard) =>
+            atgard.id === oppetId ? (
+              <ForslagskortExpanderat
+                key={atgard.id}
+                atgard={atgard}
+                rum={rumForId(atgard.rumId)}
+                onBekrafta={() => bekraftaAtgard(atgard.id)}
+                fokusera={atgard.id === valtForslagId}
+              />
+            ) : (
+              <ForslagsradKompakt
+                key={atgard.id}
+                atgard={atgard}
+                rum={rumForId(atgard.rumId)}
+                onOppna={() => setValtForslagId(atgard.id)}
+              />
+            ),
           )}
           {!visaAlla && dolda > 0 && (
             <button
@@ -204,17 +235,6 @@ export function AtgarderFlik() {
               {dolda === 1 ? "Visa den tredje →" : `Visa ${dolda} till →`}
             </button>
           )}
-          {visaAlla &&
-            foreslagna
-              .slice(2)
-              .map((atgard) => (
-                <ForslagsradKompakt
-                  key={atgard.id}
-                  atgard={atgard}
-                  rum={rumForId(atgard.rumId)}
-                  onBekrafta={() => bekraftaAtgard(atgard.id)}
-                />
-              ))}
         </>
       )}
 
