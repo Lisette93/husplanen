@@ -37,8 +37,14 @@ type RumDataContextValue = {
   skapaRum: (indata: NyttRumIndata) => string;
   uppdateraRum: (rumId: string, indata: NyttRumIndata) => void;
   taBortRum: (rumId: string) => void;
-  /** Sant för ett rum som tagits bort i den här sessionen — rummets sidor visar då ingenting i stället för "Rummet hittades inte" medan appen går till /plan (QA-R3-03). */
-  arBorttagetRum: (rumId: string) => boolean;
+  /**
+   * "pagar" medan appen går till /plan efter Ta bort rum — rummets sidor visar då
+   * ingenting (QA-R3-03). "klar" när Plan har visats — rummets sidor, om man går
+   * framåt till dem, säger att rummet är borttaget (QA-R3b-01).
+   */
+  borttagning: (rumId: string) => "pagar" | "klar" | null;
+  /** Anropas av Plan när den visas: borttagningen är framme. */
+  avslutaBorttagning: () => void;
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
   andraRumOchPrioritet: (atgardId: string, andring: { rumId: string; prioritet: Prioritet }) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
@@ -70,6 +76,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
   const [atgarder, setAtgarder] = useState<Atgard[]>(() => getAtgarder());
   const [tidslinjeposter, setTidslinjeposter] = useState<Tidslinjepost[]>(() => getTidslinjeposter());
   const [borttagnaRumIds, setBorttagnaRumIds] = useState<string[]>([]);
+  const [rumPaVagBort, setRumPaVagBort] = useState<string | null>(null);
 
   const value = useMemo<RumDataContextValue>(() => {
     function bekraftaAtgard(atgardId: string) {
@@ -146,10 +153,16 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
     function taBortRum(rumId: string) {
       setRum((forra) => forra.filter((r) => r.id !== rumId));
       setBorttagnaRumIds((forra) => [...forra, rumId]);
+      setRumPaVagBort(rumId);
     }
 
-    function arBorttagetRum(rumId: string) {
-      return borttagnaRumIds.includes(rumId);
+    function borttagning(rumId: string) {
+      if (rumId === rumPaVagBort) return "pagar" as const;
+      return borttagnaRumIds.includes(rumId) ? ("klar" as const) : null;
+    }
+
+    function avslutaBorttagning() {
+      setRumPaVagBort(null);
     }
 
     function flyttaAtgard(atgardId: string, tillRumId: string) {
@@ -229,7 +242,8 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       skapaRum,
       uppdateraRum,
       taBortRum,
-      arBorttagetRum,
+      borttagning,
+      avslutaBorttagning,
       flyttaAtgard,
       andraRumOchPrioritet,
       flyttaAlltFranRum,
@@ -238,7 +252,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       laggTillForeslagnaAtgarder,
       laggTillBekraftadAtgard,
     };
-  }, [rum, atgarder, tidslinjeposter, borttagnaRumIds]);
+  }, [rum, atgarder, tidslinjeposter, borttagnaRumIds, rumPaVagBort]);
 
   return <RumDataContext.Provider value={value}>{children}</RumDataContext.Provider>;
 }

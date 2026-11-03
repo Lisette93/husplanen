@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AtgarderFlik } from "./AtgarderFlik";
@@ -28,7 +28,9 @@ function Plan() {
   const router = useRouter();
   const flik: Flik = useSearchParams().get("flik") === "rum" ? "rum" : "atgarder";
   const setFlik = (ny: Flik) => router.replace(ny === "rum" ? "/plan?flik=rum" : "/plan", { scroll: false });
-  const { atgarder } = useRumData();
+  const { atgarder, avslutaBorttagning } = useRumData();
+  // Ta bort rum är framme här; rummets sidor säger nu att rummet är borttaget (QA-R3b-01).
+  useEffect(() => avslutaBorttagning(), [avslutaBorttagning]);
   const antalForeslagna = atgarder.filter((a) => a.tillstand === "foreslagen").length;
 
   return (

@@ -12,6 +12,7 @@ import {
   getAktuellPerson,
   formateraTidslinjedatum,
 } from "@/lib/data";
+import { BorttagetRum } from "@/components/rum/BorttagetRum";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
 import { fliktangenter } from "@/lib/fliktangenter";
@@ -50,15 +51,14 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
   const tillbaka = useTillbaka("/plan?flik=rum");
-  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard, arBorttagetRum } = useRumData();
+  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard, borttagning } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
   // Sätts vid klicket och nollställs när länken fått fokus — fokus flyttas en gång, inte varje gång Fakta visas.
   const flyttaFokusTillLanken = useRef(false);
 
   const rummet = rum.find((r) => r.id === rumId);
 
-  // Nyss borttaget: appen är på väg till /plan, visa ingenting under tiden (QA-R3-03).
-  if (!rummet && arBorttagetRum(rumId)) return <main className="flex flex-1 flex-col" />;
+  if (!rummet && borttagning(rumId)) return <BorttagetRum pagar={borttagning(rumId) === "pagar"} />;
 
   if (!rummet) {
     return (

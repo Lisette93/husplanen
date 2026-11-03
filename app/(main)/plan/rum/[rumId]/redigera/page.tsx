@@ -7,6 +7,7 @@ import { RumFormular } from "@/components/rum/RumFormular";
 import { Fack } from "@/components/ui/Fack";
 import { Beslut } from "@/components/ui/Beslut";
 import { Dialog } from "@/components/ui/Dialog";
+import { BorttagetRum } from "@/components/rum/BorttagetRum";
 import { useRumData, type NyttRumIndata } from "@/lib/RumDataContext";
 
 export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]/redigera">) {
@@ -19,7 +20,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
     tidslinjeposter,
     uppdateraRum,
     taBortRum,
-    arBorttagetRum,
+    borttagning,
     flyttaAtgard,
     flyttaAlltFranRum,
   } = useRumData();
@@ -35,8 +36,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
   const [visaFlyttaAllt, setVisaFlyttaAllt] = useState(false);
   const [visaBorttagningsdialog, setVisaBorttagningsdialog] = useState(false);
 
-  // Nyss borttaget: appen är på väg till /plan, visa ingenting under tiden (QA-R3-03).
-  if (!rummet && arBorttagetRum(rumId)) return <main className="flex flex-1 flex-col" />;
+  if (!rummet && borttagning(rumId)) return <BorttagetRum pagar={borttagning(rumId) === "pagar"} />;
 
   if (!rummet) {
     return (
