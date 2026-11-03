@@ -3,19 +3,19 @@
 import { Papper } from "@/components/ui/Papper";
 import { Avatar } from "@/components/ui/Avatar";
 import { useTillbaka } from "@/components/nav/AppHistorik";
-import { getAktuellPerson, getHus, getPersoner } from "@/lib/data";
+import { getAktuellPerson, getPersoner } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 
 /**
  * Skärm 7 — Hushåll (QA-09). Medlemmarna och vad var och en gör just nu,
  * inte behörighetsnivåer: det finns inga roller, tilldelning visar bara vem
- * som gör vad. Inbjudan och notisinställningar är utanför det här steget.
+ * som gör vad. Delningskod, inbjudan och notisinställningar är utanför det
+ * här steget — delning fungerar inte utan backend.
  */
 export default function HushallPage() {
   const tillbaka = useTillbaka("/");
   const { atgarder } = useRumData();
   const viewer = getAktuellPerson();
-  const hus = getHus();
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -33,7 +33,7 @@ export default function HushallPage() {
         Alla kan lägga till, ändra och bocka av. Här ser ni vem som gör vad just nu.
       </p>
 
-      <ul className="mb-5 flex flex-col gap-2">
+      <ul className="flex flex-col gap-2">
         {getPersoner().map((person) => {
           const pagaende = atgarder.filter(
             (a) => a.tilldeladePersonIds.includes(person.id) && a.tillstand !== "klar",
@@ -67,16 +67,6 @@ export default function HushallPage() {
           );
         })}
       </ul>
-
-      <Papper>
-        <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
-          Husets delningskod
-        </div>
-        <div className="mb-1.5 font-fraunces text-2xl tracking-[2px] text-mork">{hus.delningskod}</div>
-        <p className="text-[12.5px] leading-normal text-text-svag">
-          Den som har koden kommer in i ert hus.
-        </p>
-      </Papper>
     </main>
   );
 }

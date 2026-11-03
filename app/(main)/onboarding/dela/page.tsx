@@ -2,10 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
-import { Papper } from "@/components/ui/Papper";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type Delning } from "@/components/onboarding/OnboardingContext";
-import { getHus } from "@/lib/data";
 import { cn } from "@/lib/cn";
 
 const ALTERNATIV: { value: Delning; titel: string; beskrivning: string }[] = [
@@ -19,7 +17,6 @@ const ALTERNATIV: { value: Delning; titel: string; beskrivning: string }[] = [
 
 export default function OnboardingDelaPage() {
   const router = useRouter();
-  const hus = getHus();
   const { delning, setDelning } = useOnboarding();
 
   function gaVidare() {
@@ -82,6 +79,8 @@ export default function OnboardingDelaPage() {
         </div>
       </fieldset>
 
+      {/* // DOLD till efter användartest — delning fungerar inte utan backend (QA-08, QA-09).
+          Lägg tillbaka importerna av Papper och getHus och "const hus = getHus()" när rutan visas igen.
       {delning === "flera" && (
         <Papper className="mt-3">
           <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
@@ -90,17 +89,15 @@ export default function OnboardingDelaPage() {
           <div className="mb-1.5 font-fraunces text-2xl tracking-[2px] text-mork">
             {hus.delningskod}
           </div>
-          <p className="text-[12.5px] leading-normal text-text-svag">
+          <p className="mb-3.5 text-[12.5px] leading-normal text-text-svag">
             Den som har koden kommer in i ert hus. Den går att byta senare.
           </p>
-          {/* // DOLD till efter användartest — delning finns inte än (QA-08). Lägg tillbaka "mb-3.5"
-              på stycket ovan när knappen visas igen.
           <button className="min-h-[44px] w-full rounded-beslut border-[1.5px] border-streckad text-sm text-text">
             Dela länk
           </button>
-          */}
         </Papper>
       )}
+      */}
       {delning === "flera" && (
         <button
           type="button"
