@@ -53,6 +53,7 @@ Regler:
 - Exempel: "kranen droppar" → Gör snart (läcka). "byta filter i ventilationen" → Kan vänta (rutin). "måla om staketet" → Kan vänta (estetik). "det luktar fukt i källaren" → Gör snart (fukt).
 - Insats: "Liten insats" (under en timme, klarar man själv), "Medel insats" (några timmar, visst kunnande), "Stor insats" (en dag eller mer, oftast hantverkare).
 - Motivering: konkret och sakligt, aldrig alarmistiskt — samma ton som resten av appen. Förklara varför just den här uppgiften är värd att göra.
+- Skriv motiveringen på vardagssvenska, som man säger det till någon i hushållet. Använd inte ord från reglerna ovan, som "lösöre", "säsongskritiskt", "fasta installationer", "rutinunderhåll", "estetik" eller "följdskador". Säg i stället vad det betyder för just det här, t.ex. "Cyklarna klarar sig ute en tid till, det skadar inte huset" i stället för "Cyklarna är lösöre".
 - Rubriken ska vara kort och gå att förstå utan resten av texten.
 - Hitta inte på uppgifter som inte finns i texten, och hoppa inte över någon rad som beskriver något konkret att göra.`;
 }
