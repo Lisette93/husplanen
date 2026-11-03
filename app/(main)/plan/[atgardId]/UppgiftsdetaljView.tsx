@@ -65,7 +65,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           ← Tillbaka
         </button>
         {rum && (
-          <Link href={`/plan/rum/${rum.id}`} className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
+          <Link href={`/plan/rum/${rum.id}`} className="min-h-[44px] min-w-[44px] py-3 text-right text-[13px] font-medium text-terra">
             {rum.namn} →
           </Link>
         )}
