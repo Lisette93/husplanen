@@ -189,7 +189,7 @@ export default function OnboardingSorteringPage() {
           <div className="flex flex-col items-center gap-5 text-center">
             <span
               aria-hidden="true"
-              className="h-16 w-16 animate-spin rounded-pill border-2 border-gron-ljus"
+              className="h-16 w-16 motion-safe:animate-spin rounded-pill border-2 border-gron-ljus"
               style={{ borderTopColor: "#F5EFE4" }}
             />
             <h1 className="font-fraunces text-2xl leading-[1.25] text-bakgrund">
