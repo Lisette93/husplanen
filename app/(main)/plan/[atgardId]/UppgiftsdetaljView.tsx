@@ -66,7 +66,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         </button>
         {rum && (
           <Link href={`/plan/rum/${rum.id}`} className="min-h-[44px] min-w-[44px] py-3 text-right text-[13px] font-medium text-terra">
-            {rum.namn} →
+            {rum.namn} <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
