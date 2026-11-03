@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -18,6 +18,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Husplanen",
   description: "Husplanen — håller koll på huset, tillsammans.",
+};
+
+/** Webbläsarens färg utanför installerat läge — samma som theme_color i manifest.ts. */
+export const viewport: Viewport = {
+  themeColor: "#3a5a40",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
