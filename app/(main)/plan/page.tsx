@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { use, useEffect } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { AtgarderFlik } from "./AtgarderFlik";
 import { RumFlik } from "./RumFlik";
 import { useRumData } from "@/lib/RumDataContext";
@@ -10,24 +10,23 @@ import { fliktangenter } from "@/lib/fliktangenter";
 
 type Flik = "atgarder" | "rum";
 
-/** useSearchParams kräver en Suspense-gräns vid statisk prerendering (se tidslinje/ny). */
-export default function PlanPage() {
-  return (
-    <Suspense fallback={<main className="flex flex-1 flex-col px-5 pt-6 pb-4" />}>
-      <Plan />
-    </Suspense>
-  );
-}
-
 /**
  * Fliken står i adressen (/plan?flik=rum), så att bakåt från ett rum landar på
  * Rum-fliken och att Ta bort rum kan skicka hit med fliken vald (QA-R3-04).
- * Flikbyte ersätter steget i stället för att lägga till ett nytt.
+ *
+ * Sidan läser searchParams och renderas därför per anrop, med rätt flik redan i
+ * serverns HTML vid direktinträde och omladdning (QA-R3b-02; som statisk sida
+ * blev den en tom Suspense-fallback tills JS laddats). Under körning styr
+ * useSearchParams: den följer routerns aktuella adress även vid bakåt, där
+ * Next.js återanvänder sidan med searchParams från första hämtningen.
+ * Flikbyte skriver adressen med history.replaceState — samma steg i
+ * historiken, och ingen ny sidhämtning som router.replace skulle ge.
  */
-function Plan() {
-  const router = useRouter();
+export default function PlanPage({ searchParams }: PageProps<"/plan">) {
+  use(searchParams);
   const flik: Flik = useSearchParams().get("flik") === "rum" ? "rum" : "atgarder";
-  const setFlik = (ny: Flik) => router.replace(ny === "rum" ? "/plan?flik=rum" : "/plan", { scroll: false });
+  const setFlik = (ny: Flik) =>
+    window.history.replaceState(null, "", ny === "rum" ? "/plan?flik=rum" : "/plan");
   const { atgarder, avslutaBorttagning } = useRumData();
   // Ta bort rum är framme här; rummets sidor säger nu att rummet är borttaget (QA-R3b-01).
   useEffect(() => avslutaBorttagning(), [avslutaBorttagning]);
