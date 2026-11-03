@@ -98,6 +98,7 @@ export default function OnboardingDelaPage() {
         </Papper>
       )}
       */}
+      {/* // DOLD till efter användartest — utan delningskoden finns inget att hoppa över (QA-09).
       {delning === "flera" && (
         <button
           type="button"
@@ -107,6 +108,7 @@ export default function OnboardingDelaPage() {
           Hoppa över, bjud in senare
         </button>
       )}
+      */}
 
       <div className="mt-auto flex flex-col items-center gap-1.5 pt-4">
         <Beslut
