@@ -2,7 +2,7 @@
 
 import { use, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { kanGaTillbaka, useTillbaka } from "@/components/nav/AppHistorik";
+import { foregaendeSokvag, kanGaTillbaka, useTillbaka } from "@/components/nav/AppHistorik";
 import { RumFormular } from "@/components/rum/RumFormular";
 import { Fack } from "@/components/ui/Fack";
 import { Beslut } from "@/components/ui/Beslut";
@@ -13,8 +13,16 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
   const { rumId } = use(params);
   const router = useRouter();
   const tillbaka = useTillbaka(`/plan/rum/${rumId}`);
-  const { rum, atgarder, tidslinjeposter, uppdateraRum, taBortRum, flyttaAtgard, flyttaAlltFranRum } =
-    useRumData();
+  const {
+    rum,
+    atgarder,
+    tidslinjeposter,
+    uppdateraRum,
+    taBortRum,
+    arBorttagetRum,
+    flyttaAtgard,
+    flyttaAlltFranRum,
+  } = useRumData();
   const behallKnappRef = useRef<HTMLButtonElement>(null);
 
   const rummet = rum.find((r) => r.id === rumId);
@@ -27,11 +35,14 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
   const [visaFlyttaAllt, setVisaFlyttaAllt] = useState(false);
   const [visaBorttagningsdialog, setVisaBorttagningsdialog] = useState(false);
 
+  // Nyss borttaget: appen är på väg till /plan, visa ingenting under tiden (QA-R3-03).
+  if (!rummet && arBorttagetRum(rumId)) return <main className="flex flex-1 flex-col" />;
+
   if (!rummet) {
     return (
       <main className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center">
         <h1 className="text-sm text-text-svag">Rummet hittades inte.</h1>
-        <button onClick={() => router.replace("/plan")} className="min-h-[44px] text-sm font-medium text-terra">
+        <button onClick={() => router.replace("/plan?flik=rum")} className="min-h-[44px] text-sm font-medium text-terra">
           ← Tillbaka
         </button>
       </main>
@@ -52,25 +63,28 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
   }
 
   /**
-   * Hamna på /plan utan att det borttagna rummets sida ligger kvar i historiken
-   * (webbläsarens bakåt skulle annars visa "Rummet hittades inte"). Redigera nås
-   * bara från rummets sida, så gå ett steg tillbaka dit och ersätt det steget med
-   * /plan; rummet tas bort först därefter, så sidan aldrig hinner visas utan rum.
+   * Hamna på /plan, fliken Rum, utan att det borttagna rummets sidor ligger kvar
+   * i historiken (bakåt skulle annars visa "Rummet hittades inte") och utan att
+   * /plan hamnar där två gånger (QA-R3-04). Redigera nås bara från rummets sida:
+   * gå ett steg tillbaka dit, och ligger /plan bakom rummets sida, ett steg till.
+   * Det steg man landar på ersätts med /plan?flik=rum. Rummet tas bort direkt;
+   * sidorna visar ingenting för ett nyss borttaget rum (QA-R3-03).
    */
   function taBortOchGaTillbaka() {
+    const tillPlan = () => router.replace("/plan?flik=rum", { scroll: false });
+    taBortRum(rumId);
     if (!kanGaTillbaka()) {
-      taBortRum(rumId);
-      router.replace("/plan");
+      tillPlan();
       return;
     }
-    window.addEventListener(
-      "popstate",
-      () => {
-        router.replace("/plan");
-        taBortRum(rumId);
-      },
-      { once: true },
-    );
+    gaTillbakaSedan(() => {
+      if (foregaendeSokvag() === "/plan") gaTillbakaSedan(tillPlan);
+      else tillPlan();
+    });
+  }
+
+  function gaTillbakaSedan(sedan: () => void) {
+    window.addEventListener("popstate", sedan, { once: true });
     router.back();
   }
 

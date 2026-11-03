@@ -49,13 +49,16 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
-  const tillbaka = useTillbaka("/plan");
-  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard } = useRumData();
+  const tillbaka = useTillbaka("/plan?flik=rum");
+  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard, arBorttagetRum } = useRumData();
   const [flik, setFlik] = useState<Flik>("fakta");
   // Sätts vid klicket och nollställs när länken fått fokus — fokus flyttas en gång, inte varje gång Fakta visas.
   const flyttaFokusTillLanken = useRef(false);
 
   const rummet = rum.find((r) => r.id === rumId);
+
+  // Nyss borttaget: appen är på väg till /plan, visa ingenting under tiden (QA-R3-03).
+  if (!rummet && arBorttagetRum(rumId)) return <main className="flex flex-1 flex-col" />;
 
   if (!rummet) {
     return (

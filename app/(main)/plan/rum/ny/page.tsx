@@ -7,7 +7,7 @@ import { RumFormular } from "@/components/rum/RumFormular";
 import { useRumData, type NyttRumIndata } from "@/lib/RumDataContext";
 
 export default function NyttRumPage() {
-  const tillbaka = useTillbaka("/plan");
+  const tillbaka = useTillbaka("/plan?flik=rum");
   const { skapaRum } = useRumData();
   const [varde, setVarde] = useState<NyttRumIndata>({
     namn: "",

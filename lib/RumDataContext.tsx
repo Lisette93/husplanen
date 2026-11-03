@@ -37,6 +37,8 @@ type RumDataContextValue = {
   skapaRum: (indata: NyttRumIndata) => string;
   uppdateraRum: (rumId: string, indata: NyttRumIndata) => void;
   taBortRum: (rumId: string) => void;
+  /** Sant för ett rum som tagits bort i den här sessionen — rummets sidor visar då ingenting i stället för "Rummet hittades inte" medan appen går till /plan (QA-R3-03). */
+  arBorttagetRum: (rumId: string) => boolean;
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
   andraRumOchPrioritet: (atgardId: string, andring: { rumId: string; prioritet: Prioritet }) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
@@ -67,6 +69,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
   const [rum, setRum] = useState<Rum[]>(() => getRum());
   const [atgarder, setAtgarder] = useState<Atgard[]>(() => getAtgarder());
   const [tidslinjeposter, setTidslinjeposter] = useState<Tidslinjepost[]>(() => getTidslinjeposter());
+  const [borttagnaRumIds, setBorttagnaRumIds] = useState<string[]>([]);
 
   const value = useMemo<RumDataContextValue>(() => {
     function bekraftaAtgard(atgardId: string) {
@@ -142,6 +145,11 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
 
     function taBortRum(rumId: string) {
       setRum((forra) => forra.filter((r) => r.id !== rumId));
+      setBorttagnaRumIds((forra) => [...forra, rumId]);
+    }
+
+    function arBorttagetRum(rumId: string) {
+      return borttagnaRumIds.includes(rumId);
     }
 
     function flyttaAtgard(atgardId: string, tillRumId: string) {
@@ -221,6 +229,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       skapaRum,
       uppdateraRum,
       taBortRum,
+      arBorttagetRum,
       flyttaAtgard,
       andraRumOchPrioritet,
       flyttaAlltFranRum,
@@ -229,7 +238,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       laggTillForeslagnaAtgarder,
       laggTillBekraftadAtgard,
     };
-  }, [rum, atgarder, tidslinjeposter]);
+  }, [rum, atgarder, tidslinjeposter, borttagnaRumIds]);
 
   return <RumDataContext.Provider value={value}>{children}</RumDataContext.Provider>;
 }

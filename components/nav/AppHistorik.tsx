@@ -13,21 +13,46 @@ import { useRouter } from "next/navigation";
  * navigering och lägger sitt eget wrap ovanpå (app-router.js), så alla
  * navigeringar passerar här. Installeras när modulen laddas, före routerns
  * effekter.
+ *
+ * Varje steg minns också sökvägen till steget före (FORRA), så att man kan
+ * se vad som ligger bakom ett steg utan att gå dit.
  */
 const STEG = "__husplanenSteg";
+const FORRA = "__husplanenForra";
 
 function stegFor(state: unknown): number {
   const steg = (state as Record<string, unknown> | null)?.[STEG];
   return typeof steg === "number" ? steg : 0;
 }
 
+function forraFor(state: unknown): string | null {
+  const forra = (state as Record<string, unknown> | null)?.[FORRA];
+  return typeof forra === "string" ? forra : null;
+}
+
 if (typeof window !== "undefined") {
   const push = window.history.pushState.bind(window.history);
   const replace = window.history.replaceState.bind(window.history);
   window.history.pushState = (data, unused, url) =>
-    push({ ...(data ?? {}), [STEG]: stegFor(window.history.state) + 1 }, unused, url);
+    push(
+      {
+        ...(data ?? {}),
+        [STEG]: stegFor(window.history.state) + 1,
+        [FORRA]: window.location.pathname,
+      },
+      unused,
+      url,
+    );
   window.history.replaceState = (data, unused, url) =>
-    replace({ ...(data ?? {}), [STEG]: stegFor(window.history.state) }, unused, url);
+    replace(
+      {
+        ...(data ?? {}),
+        [STEG]: stegFor(window.history.state),
+        [FORRA]: forraFor(window.history.state),
+      },
+      unused,
+      url,
+    );
 }
 
 /** Renderas i huvudlayouten så att numreringen ovan gäller från första sidan, inte först när en sida med Tillbaka laddas. */
@@ -38,6 +63,11 @@ export function AppHistorik() {
 /** Sant om föregående steg i historiken ligger i appen (se numreringen ovan). */
 export function kanGaTillbaka(): boolean {
   return stegFor(window.history.state) > 0;
+}
+
+/** Sökvägen (utan query) till föregående steg i appen, eller null om det inte finns något. */
+export function foregaendeSokvag(): string | null {
+  return kanGaTillbaka() ? forraFor(window.history.state) : null;
 }
 
 /**

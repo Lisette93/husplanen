@@ -1,14 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AtgarderFlik } from "./AtgarderFlik";
 import { RumFlik } from "./RumFlik";
 import { useRumData } from "@/lib/RumDataContext";
 import { fliktangenter } from "@/lib/fliktangenter";
 
+type Flik = "atgarder" | "rum";
+
+/** useSearchParams kräver en Suspense-gräns vid statisk prerendering (se tidslinje/ny). */
 export default function PlanPage() {
-  const [flik, setFlik] = useState<"atgarder" | "rum">("atgarder");
+  return (
+    <Suspense fallback={<main className="flex flex-1 flex-col px-5 pt-6 pb-4" />}>
+      <Plan />
+    </Suspense>
+  );
+}
+
+/**
+ * Fliken står i adressen (/plan?flik=rum), så att bakåt från ett rum landar på
+ * Rum-fliken och att Ta bort rum kan skicka hit med fliken vald (QA-R3-04).
+ * Flikbyte ersätter steget i stället för att lägga till ett nytt.
+ */
+function Plan() {
+  const router = useRouter();
+  const flik: Flik = useSearchParams().get("flik") === "rum" ? "rum" : "atgarder";
+  const setFlik = (ny: Flik) => router.replace(ny === "rum" ? "/plan?flik=rum" : "/plan", { scroll: false });
   const { atgarder } = useRumData();
   const antalForeslagna = atgarder.filter((a) => a.tillstand === "foreslagen").length;
 
@@ -32,7 +51,7 @@ export default function PlanPage() {
       <div
         role="tablist"
         aria-label="Plan"
-        onKeyDown={fliktangenter(["atgarder", "rum"] as const, flik, setFlik, (f) => `flik-${f}`)}
+        onKeyDown={fliktangenter<Flik>(["atgarder", "rum"], flik, setFlik, (f) => `flik-${f}`)}
         className="mb-5 flex gap-6 border-b border-ram-stark"
       >
         <button
