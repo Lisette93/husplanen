@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Avatar } from "@/components/ui/Avatar";
 import { useTillbaka } from "@/components/nav/AppHistorik";
@@ -54,9 +55,19 @@ export default function HushallPage() {
                       <div className="text-[13px] text-text-svag">
                         Gör {pagaende.length} {pagaende.length === 1 ? "sak" : "saker"}
                       </div>
-                      <ul className="mt-1.5 flex flex-col gap-0.5 text-[13px] text-text">
+                      <ul className="mt-0.5 flex flex-col text-[13px] text-text">
                         {pagaende.map((a) => (
-                          <li key={a.id}>{a.rubrik}</li>
+                          <li key={a.id}>
+                            <Link
+                              href={`/plan/${a.id}`}
+                              className="flex min-h-[44px] items-center justify-between gap-2"
+                            >
+                              {a.rubrik}
+                              <span aria-hidden="true" className="text-terra">
+                                →
+                              </span>
+                            </Link>
+                          </li>
                         ))}
                       </ul>
                     </>
