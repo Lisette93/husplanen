@@ -6,6 +6,7 @@ import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
 import { sorteraDumptext, DumpSorteringError, type DumpForslag, type RumForSortering } from "@/lib/parseDump";
 import { getAktuellPerson } from "@/lib/data";
+import { markeraOnboardingKlar } from "@/lib/onboarding";
 
 /**
  * Skärm 4 — stegen speglar riktiga skeenden i det faktiska anropet
@@ -85,6 +86,7 @@ export default function OnboardingSorteringPage() {
         })),
       );
     }
+    markeraOnboardingKlar();
     router.replace("/plan");
   }
 

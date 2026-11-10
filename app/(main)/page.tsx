@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Fack } from "@/components/ui/Fack";
@@ -10,6 +11,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { getPerson, getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
+import { arOnboardingKlar } from "@/lib/onboarding";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
@@ -27,13 +29,30 @@ function avsandare(atgard: Atgard) {
   };
 }
 
+/** Värdet ändras bara av onboardingen och /aterstall, aldrig medan Hem visas. */
+const prenumereraInte = () => () => {};
+
+export default function Home() {
+  const router = useRouter();
+  // Första besöket går till onboardingen (localStorage). På servern är svaret okänt
+  // (null), och tills det är känt och sant visas ingenting, så att Hem inte blinkar
+  // till före omdirigeringen.
+  const klar = useSyncExternalStore(prenumereraInte, arOnboardingKlar, () => null);
+  useEffect(() => {
+    if (klar === false) router.replace("/onboarding");
+  }, [klar, router]);
+
+  if (!klar) return <main className="flex flex-1 flex-col" />;
+  return <Hem />;
+}
+
 /**
  * Skärm 16 — det som är tilldelat dig. Appen har ingen inloggning än
  * (lib/data.ts, getAktuellPerson), så Hem visar tills vidare Karls
  * perspektiv. Det finns ingen planerarroll: alla i hushållet kan bekräfta
  * och ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
-export default function Home() {
+function Hem() {
   const { atgarder, rum: allaRum, markeraAtgardKlar, avtilldelaPerson } = useRumData();
   // QA-13: rummen slås upp i RumDataContext, så nya och omdöpta rum visas som de heter nu.
   const rumFor = (rumId: string) => allaRum.find((r) => r.id === rumId);

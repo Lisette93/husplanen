@@ -5,6 +5,7 @@ import { Beslut } from "@/components/ui/Beslut";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { getHus, artionde } from "@/lib/data";
+import { markeraOnboardingKlar } from "@/lib/onboarding";
 
 const CHIPS = ["Kolla dränering", "Serva värmepump", "Byta filter"];
 
@@ -91,7 +92,10 @@ export default function OnboardingDumpPage() {
         </Beslut>
         <button
           type="button"
-          onClick={() => router.push("/plan")}
+          onClick={() => {
+            markeraOnboardingKlar();
+            router.push("/plan");
+          }}
           className="min-h-[44px] text-[13px] text-text-svag"
         >
           Jag börjar tomt
