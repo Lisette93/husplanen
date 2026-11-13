@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { hamta, hamtaPaServern, prenumerera, uppdatera, type HemData, type HusProfil } from "./hemStore";
-import type { Atgard, Avsandare, Insats, Person, Prioritet, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
+import type { Atgard, Avsandare, Insats, Person, Prioritet, Rum, RumsTyp, Syssla, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
   namn: string;
@@ -38,6 +38,8 @@ type RumDataContextValue = {
   rum: Rum[];
   atgarder: Atgard[];
   tidslinjeposter: Tidslinjepost[];
+  sysslor: Syssla[];
+  skapaSyssla: (syssla: Omit<Syssla, "id" | "avbockade">) => void;
   bekraftaAtgard: (atgardId: string) => void;
   markeraAtgardKlar: (atgardId: string) => void;
   vaxlaForarbete: (atgardId: string, punkt: string) => void;
@@ -81,13 +83,14 @@ function grupperaEfterVaning(vaning: Vaning) {
 }
 
 /** Ändrar en lista i den sparade datan, med samma form som en useState-setter. */
-function setterFor<K extends "rum" | "atgarder" | "tidslinjeposter">(nyckel: K) {
+function setterFor<K extends "rum" | "atgarder" | "tidslinjeposter" | "sysslor">(nyckel: K) {
   return (andring: (forra: HemData[K]) => HemData[K]) =>
     uppdatera((d) => ({ ...d, [nyckel]: andring(d[nyckel]) }));
 }
 const setRum = setterFor("rum");
 const setAtgarder = setterFor("atgarder");
 const setTidslinjeposter = setterFor("tidslinjeposter");
+const setSysslor = setterFor("sysslor");
 
 const prenumereraInte = () => () => {};
 
@@ -95,7 +98,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
   // Hus och personer läses via lib/data.ts (getHus, getPersoner, getAktuellPerson). Bara
   // startaHushall ändrar dem, och den byter samtidigt ut listorna nedan — så alla som
   // använder kontexten renderas om.
-  const { rum, atgarder, tidslinjeposter } = useSyncExternalStore(
+  const { rum, atgarder, tidslinjeposter, sysslor } = useSyncExternalStore(
     prenumerera,
     hamta,
     hamtaPaServern,
@@ -115,7 +118,12 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
         rum: [],
         atgarder: [],
         tidslinjeposter: [],
+        sysslor: [],
       }));
+    }
+
+    function skapaSyssla(ny: Omit<Syssla, "id" | "avbockade">) {
+      setSysslor((forra) => [...forra, { ...ny, id: `syssla-${Math.random().toString(36).slice(2, 9)}`, avbockade: [] }]);
     }
 
     function bekraftaAtgard(atgardId: string) {
@@ -288,6 +296,8 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       rum,
       atgarder,
       tidslinjeposter,
+      sysslor,
+      skapaSyssla,
       bekraftaAtgard,
       markeraAtgardKlar,
       vaxlaForarbete,
@@ -306,7 +316,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       laggTillForeslagnaAtgarder,
       laggTillBekraftadAtgard,
     };
-  }, [rum, atgarder, tidslinjeposter, borttagnaRumIds, rumPaVagBort]);
+  }, [rum, atgarder, tidslinjeposter, sysslor, borttagnaRumIds, rumPaVagBort]);
 
   return (
     <RumDataContext.Provider value={value}>

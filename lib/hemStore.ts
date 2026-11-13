@@ -5,7 +5,7 @@
 // Läses med useSyncExternalStore (RumDataContext): servern och hydreringen ser
 // TOM, därefter läser klienten det sparade. Appen startar tom — fixturen i
 // lib/fixtures.ts används inte längre som startdata.
-import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Rum, Tidslinjepost } from "./types";
+import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Rum, Syssla, Tidslinjepost } from "./types";
 
 /** Det onboardingen vet om huset (skärm 17). Adress, ort och boyta frågas inte efter. */
 export type HusProfil = {
@@ -23,6 +23,7 @@ export type HemData = {
   rum: Rum[];
   atgarder: Atgard[];
   tidslinjeposter: Tidslinjepost[];
+  sysslor: Syssla[];
 };
 
 /** Avatarfärgerna i den ordning personerna läggs till. */
@@ -50,6 +51,7 @@ export const TOM: HemData = {
   rum: [],
   atgarder: [],
   tidslinjeposter: [],
+  sysslor: [],
 };
 
 const NYCKEL = "husplanen.data";
