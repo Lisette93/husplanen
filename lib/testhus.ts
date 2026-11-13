@@ -1,0 +1,213 @@
+// Ett färdigt hushåll för användartesterna (/testhus): onboardingen klar, rum,
+// tio åtgärder med blandad insats och prioritet, en återkommande syssla och
+// takbytet 2019 med kvitto i Tidslinjen. Datumen räknas från idag, så att
+// "När?"-datumen alltid ligger inom Kalenders fyra veckor.
+//
+// Soptunnan finns medvetet inte med — testpersonen skapar den själv.
+import { nyPerson, type HemData } from "./hemStore";
+import { idag, plusDagar } from "./kalender";
+import type { Atgard, Rum, RumsTyp, Vaning } from "./types";
+
+const RUM: [string, string, RumsTyp, Vaning][] = [
+  ["hall", "Hall", "hall", "entreplan"],
+  ["vardagsrum", "Vardagsrum", "vardagsrum", "entreplan"],
+  ["kok", "Kök", "kok", "entreplan"],
+  ["badrum", "Badrum", "badrum", "entreplan"],
+  ["sovrum", "Sovrum", "sovrum", "overvaning"],
+  ["tvattstuga", "Tvättstuga", "annat", "kallare"],
+  ["tak", "Tak", "utomhus", "utomhus"],
+  ["fasad", "Fasad", "utomhus", "utomhus"],
+  ["tradgard", "Trädgård", "utomhus", "utomhus"],
+];
+
+type AtgardsIndata = Omit<Atgard, "forarbetslista" | "avsandare"> &
+  Partial<Pick<Atgard, "forarbetslista" | "avsandare">>;
+
+export function skapaTesthus(namn: string, med: string): HemData {
+  const du = nyPerson(namn, 0);
+  const partner = nyPerson(med, 1);
+  const nu = idag();
+  const dagarSedan = (n: number) => plusDagar(nu, -n);
+  const atgard = (a: AtgardsIndata): Atgard => ({
+    forarbetslista: [],
+    avsandare: { typ: "person", personId: du.id },
+    ...a,
+  });
+
+  const rum: Rum[] = RUM.map(([id, rumNamn, typ, vaning]) => ({
+    id,
+    husId: "hus",
+    namn: rumNamn,
+    typ,
+    vaning,
+    grupp: vaning === "utomhus" ? "huskropp" : "inne",
+  }));
+
+  const atgarder: Atgard[] = [
+    atgard({
+      id: "testhus-brandvarnare",
+      rubrik: "Byta batteri i brandvarnaren",
+      motivering: "Den piper kort ibland — batteriet håller på att ta slut, och utan det skyddar den inte.",
+      rumId: "hall",
+      prioritet: "Gör snart",
+      insats: "Liten insats",
+      tidsuppskattning: "10 min",
+      tilldeladePersonIds: [du.id],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(3),
+      narDatum: plusDagar(nu, 2),
+    }),
+    atgard({
+      id: "testhus-kran",
+      rubrik: "Kranen i badrummet droppar",
+      motivering: "En droppande kran är en läcka — vattnet kan ge fuktskador i skåpet under.",
+      rumId: "badrum",
+      prioritet: "Gör snart",
+      insats: "Liten insats",
+      tidsuppskattning: "20 min",
+      forarbetslista: ["Stäng av vattnet under handfatet", "Köp en ny packning"],
+      tilldeladePersonIds: [partner.id],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(6),
+      narDatum: plusDagar(nu, 5),
+    }),
+    atgard({
+      id: "testhus-hangrannor",
+      rubrik: "Rensa hängrännorna",
+      motivering: "Löv i rännorna gör att vattnet rinner över och längs fasaden innan vintern.",
+      rumId: "tak",
+      prioritet: "Gör snart",
+      insats: "Medel insats",
+      tidsuppskattning: "2 timmar",
+      tilldeladePersonIds: [du.id, partner.id],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(10),
+      narDatum: plusDagar(nu, 9),
+    }),
+    atgard({
+      id: "testhus-utekran",
+      rubrik: "Tömma utekranen före frosten",
+      motivering: "Vatten som fryser i ledningen kan spräcka den inne i väggen.",
+      rumId: "fasad",
+      prioritet: "Gör snart",
+      insats: "Liten insats",
+      tidsuppskattning: "15 min",
+      tilldeladePersonIds: [],
+      avsandare: { typ: "app" },
+      tillstand: "foreslagen",
+      skapadDatum: dagarSedan(1),
+    }),
+    atgard({
+      id: "testhus-tvattmaskin",
+      rubrik: "Byta tilloppsslang till tvättmaskinen",
+      motivering: "Slangen är över tio år gammal. Gamla slangar kan spricka och ge vattenskador.",
+      rumId: "tvattstuga",
+      prioritet: "Kan vänta",
+      insats: "Liten insats",
+      tidsuppskattning: "30 min",
+      tilldeladePersonIds: [],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(14),
+    }),
+    atgard({
+      id: "testhus-koksflakt",
+      rubrik: "Serva köksfläkten",
+      motivering: "Fläkten drar sämre än den ska. Fettfiltren behöver rengöras och kolfiltret bytas.",
+      rumId: "kok",
+      prioritet: "Kan vänta",
+      insats: "Medel insats",
+      tidsuppskattning: "2–3 timmar",
+      forarbetslista: ["Stäng av strömmen till fläkten", "Ta ner och blötlägg fettfiltren", "Beställ nytt kolfilter"],
+      tilldeladePersonIds: [partner.id],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(20),
+      narDatum: plusDagar(nu, 16),
+    }),
+    atgard({
+      id: "testhus-ventilation",
+      rubrik: "Byta filter i ventilationen",
+      motivering: "Filtret byts ungefär en gång om året, och det var länge sedan sist.",
+      rumId: "tvattstuga",
+      prioritet: "Kan vänta",
+      insats: "Liten insats",
+      tidsuppskattning: "45 min",
+      tilldeladePersonIds: [],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(30),
+    }),
+    atgard({
+      id: "testhus-dorr",
+      rubrik: "Dörren till sovrummet gnisslar",
+      motivering: "Inget som blir värre av att vänta, men gångjärnen behöver lite olja.",
+      rumId: "sovrum",
+      prioritet: "Kan vänta",
+      insats: "Liten insats",
+      tidsuppskattning: "10 min",
+      tilldeladePersonIds: [],
+      avsandare: { typ: "person", personId: partner.id },
+      tillstand: "foreslagen",
+      skapadDatum: dagarSedan(2),
+    }),
+    atgard({
+      id: "testhus-staket",
+      rubrik: "Måla om staketet",
+      motivering: "Färgen flagnar på solsidan. Inte bråttom, men träet håller längre om det målas inom ett par år.",
+      rumId: "tradgard",
+      prioritet: "Kan vänta",
+      insats: "Stor insats",
+      tidsuppskattning: "2 dagar",
+      tilldeladePersonIds: [],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(40),
+    }),
+    atgard({
+      id: "testhus-vardagsrum",
+      rubrik: "Tapetsera om vardagsrummet",
+      motivering: "Ett önskemål, inget som skadar huset.",
+      rumId: "vardagsrum",
+      prioritet: "Kan vänta",
+      insats: "Stor insats",
+      tidsuppskattning: "1 helg",
+      tilldeladePersonIds: [du.id],
+      tillstand: "bekraftad",
+      skapadDatum: dagarSedan(45),
+    }),
+  ];
+
+  return {
+    hus: { bostadstyp: "villa", byggarsspann: "1950–1975", byggar: 1974, klimatzon: 3 },
+    personer: [du, partner],
+    aktuellPersonId: du.id,
+    rum,
+    atgarder,
+    tidslinjeposter: [
+      {
+        id: "testhus-takbyte",
+        typ: "atgard",
+        datum: "2019-08-20",
+        rumId: "tak",
+        rubrik: "Takbyte, nya betongpannor",
+        kostnad: 186000,
+        leverantor: "Uppsala Takservice",
+        garantidatum: null,
+        kvitto: true,
+        dokument: ["Kvitto Uppsala Takservice takbyte 2019.pdf"],
+        foton: 4,
+        utforarePersonId: null,
+        kalla: "manuell",
+      },
+    ],
+    sysslor: [
+      {
+        id: "testhus-golvbrunn",
+        titel: "Rensa golvbrunnen i badrummet",
+        upprepning: "varje-manad",
+        // Fyra dagar fram, så att den syns i Kalender men inte är avklarad.
+        dagIManaden: Number(plusDagar(nu, 4).slice(8, 10)),
+        startDatum: nu,
+        personId: partner.id,
+        avbockade: [],
+      },
+    ],
+  };
+}

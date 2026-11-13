@@ -79,6 +79,12 @@ export function prenumerera(lyssnare_: () => void) {
 export const hamta = las;
 export const hamtaPaServern = () => TOM;
 
+/** Ersätter all sparad data (/testhus). Följs av en omladdning, så ingen behöver meddelas. */
+export function skrivHemData(ny: HemData) {
+  data = ny;
+  window.localStorage.setItem(NYCKEL, JSON.stringify(ny));
+}
+
 /** Uppdaterar datan, sparar den och meddelar React. Synkron, så att ett nytt id kan användas direkt. */
 export function uppdatera(andring: (forra: HemData) => HemData) {
   data = andring(las());
