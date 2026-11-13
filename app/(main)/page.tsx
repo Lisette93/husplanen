@@ -47,9 +47,8 @@ export default function Home() {
 }
 
 /**
- * Skärm 16 — det som är tilldelat dig. Appen har ingen inloggning än
- * (lib/data.ts, getAktuellPerson), så Hem visar tills vidare Karls
- * perspektiv. Det finns ingen planerarroll: alla i hushållet kan bekräfta
+ * Skärm 16 — det som är tilldelat dig. Appen har ingen inloggning än; "du"
+ * är den som gick igenom onboardingen (lib/data.ts, getAktuellPerson). Det finns ingen planerarroll: alla i hushållet kan bekräfta
  * och ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
 function Hem() {

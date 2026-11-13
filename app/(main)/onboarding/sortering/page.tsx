@@ -4,9 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
-import { sorteraDumptext, DumpSorteringError, type DumpForslag, type RumForSortering } from "@/lib/parseDump";
+import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
+import {
+  sorteraDumptext,
+  uppskattaAntal,
+  DumpSorteringError,
+  type DumpForslag,
+  type RumForSortering,
+} from "@/lib/parseDump";
 import { getAktuellPerson } from "@/lib/data";
-import { markeraOnboardingKlar } from "@/lib/onboarding";
+import { arOnboardingKlar } from "@/lib/onboarding";
 
 /**
  * Skärm 4 — stegen speglar riktiga skeenden i det faktiska anropet
@@ -20,22 +27,17 @@ const PACING = 450;
 /** Efter så här lång väntan förklarar skärmen att långa listor tar tid (en dump på 2000 tecken tar ~20 s). */
 const LANG_VANTAN_S = 8;
 
-/**
- * Hur många saker texten verkar innehålla innan modellen svarat: en per rad,
- * eller — om allt står på en rad — en per komma/"och". Bara en uppskattning
- * för väntrubriken; det exakta antalet tar över när svaret kommer.
- */
-function uppskattaAntal(text: string): number {
-  const rader = text.split("\n").map((r) => r.trim()).filter(Boolean);
-  if (rader.length !== 1) return rader.length;
-  return rader[0].split(/,|;| och /).map((d) => d.trim()).filter(Boolean).length;
-}
 const PRIORITETSVIKT: Record<DumpForslag["prioritet"], number> = { "Gör snart": 0, "Kan vänta": 1 };
 
 export default function OnboardingSorteringPage() {
   const router = useRouter();
   const { dumptext, rum: wizardRum } = useOnboarding();
-  const { rum, skapaRum, laggTillForeslagnaAtgarder } = useRumData();
+  const { rum, laggTillForeslagnaAtgarder } = useRumData();
+  const sparaHushall = useSparaHushall();
+  // Samma skärm används från Plan ("+ Lägg till") när onboardingen redan är klar —
+  // då läggs förslagen till i det befintliga hushållet. Läses en gång: under
+  // onboardingen blir den klar mitt i slutfor.
+  const [iOnboarding] = useState(() => !arOnboardingKlar());
   const [stegKlart, setStegKlart] = useState(0);
   const [forslag, setForslag] = useState<DumpForslag[] | null>(null);
   const [fel, setFel] = useState<string | null>(null);
@@ -53,27 +55,22 @@ export default function OnboardingSorteringPage() {
 
   // QA-14: rummen som valdes i steg 2 skapas först i slutfor, men modellen ska kunna välja
   // dem redan nu — de skickas med sitt tempId och översätts till riktiga id:n i slutfor.
-  const befintligaRumNamn = new Set(rum.map((r) => r.namn.toLowerCase()));
+  // Under onboardingen ersätts hushållet i slutfor, så bara rummen från steg 2 gäller.
+  const befintligaRum = iOnboarding ? [] : rum;
+  const befintligaRumNamn = new Set(befintligaRum.map((r) => r.namn.toLowerCase()));
   const rumForModellen: RumForSortering[] = [
-    ...rum.map((r) => ({ id: r.id, namn: r.namn })),
+    ...befintligaRum.map((r) => ({ id: r.id, namn: r.namn })),
     ...wizardRum
       .filter((w) => !befintligaRumNamn.has(w.namn.toLowerCase()))
       .map((w) => ({ id: w.tempId, namn: w.namn })),
   ];
 
   function slutfor(sorteratForslag: DumpForslag[]) {
-    const idForNamn = new Map(rum.map((r) => [r.namn.toLowerCase(), r.id]));
-    const riktigtId = new Map<string, string>();
-    for (const wizRum of wizardRum) {
-      const namn = wizRum.namn.toLowerCase();
-      if (!idForNamn.has(namn)) {
-        idForNamn.set(namn, skapaRum({ namn: wizRum.namn, typ: wizRum.typ, vaning: wizRum.vaning }));
-      }
-      riktigtId.set(wizRum.tempId, idForNamn.get(namn)!);
-    }
+    const { idForTempId: riktigtId, personId } = iOnboarding
+      ? sparaHushall()
+      : { idForTempId: new Map<string, string>(), personId: getAktuellPerson().id };
 
     if (sorteratForslag.length > 0) {
-      const person = getAktuellPerson();
       laggTillForeslagnaAtgarder(
         sorteratForslag.map((f) => ({
           rubrik: f.rubrik,
@@ -82,11 +79,10 @@ export default function OnboardingSorteringPage() {
           prioritet: f.prioritet,
           insats: f.insats,
           tidsuppskattning: f.tidsuppskattning,
-          avsandare: { typ: "person" as const, personId: person.id },
+          avsandare: { typ: "person" as const, personId },
         })),
       );
     }
-    markeraOnboardingKlar();
     router.replace("/plan");
   }
 

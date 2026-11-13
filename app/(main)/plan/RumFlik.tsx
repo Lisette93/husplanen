@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Fack } from "@/components/ui/Fack";
 import { Avatar } from "@/components/ui/Avatar";
-import { getHus, getPersoner, beraknaRumSekundartext, type RumSekundartext } from "@/lib/data";
+import { getHus, getPersoner, uppraknaNamn, beraknaRumSekundartext, type RumSekundartext } from "@/lib/data";
+import { husetsAlder } from "@/lib/hemStore";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Rum } from "@/lib/types";
 
@@ -49,6 +50,8 @@ function RumRad({
   );
 }
 
+const BOSTADSTYP_RUBRIK = { villa: "Villa", radhus: "Radhus", lagenhet: "Lägenhet" } as const;
+
 export function RumFlik() {
   const { rum, atgarder, tidslinjeposter } = useRumData();
   const hus = getHus();
@@ -75,9 +78,10 @@ export function RumFlik() {
         <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
           Ert hus
         </div>
-        <div className="mb-1 font-fraunces text-xl text-mork">{hus.adress}</div>
+        {/* Onboardingen frågar inte efter adress, ort eller boyta — bara det steg 1 vet. */}
+        <div className="mb-1 font-fraunces text-xl text-mork">{BOSTADSTYP_RUBRIK[hus.bostadstyp]}</div>
         <div className="mb-3 text-[12.5px] text-text-svag">
-          Villa från {hus.byggar} · {hus.boyta} m² · {hus.ort}
+          Från {husetsAlder(hus)} · klimatzon {hus.klimatzon}
         </div>
         <div className="flex items-center gap-2.5 border-t border-ram-ljus pt-3">
           <div className="flex">
@@ -91,7 +95,7 @@ export function RumFlik() {
               />
             ))}
           </div>
-          <span className="text-[12.5px] text-text">{personer.map((p) => p.namn).join(" och ")}</span>
+          <span className="text-[12.5px] text-text">{uppraknaNamn(personer.map((p) => p.namn))}</span>
         </div>
       </Papper>
 

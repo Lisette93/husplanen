@@ -6,7 +6,7 @@ import { Papper } from "@/components/ui/Papper";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
-import { getPerson, formateraNarTillagd } from "@/lib/data";
+import { getPerson, formateraNarTillagd, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
 
@@ -120,7 +120,9 @@ function ForslagsradKompakt({
 }
 
 function BekraftadRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
-  const tilldelad = atgard.tilldeladePersonIds.map((id) => getPerson(id)?.namn).filter(Boolean);
+  const tilldelad = atgard.tilldeladePersonIds
+    .map((id) => getPerson(id)?.namn)
+    .filter((namn): namn is string => Boolean(namn));
 
   return (
     <Link href={`/plan/${atgard.id}`} className="mb-2 block">
@@ -140,7 +142,7 @@ function BekraftadRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
           )}
         </span>
       </span>
-      <span className="sr-only">{tilldelad.join(" och ")}</span>
+      <span className="sr-only">{uppraknaNamn(tilldelad)}</span>
     </Papper>
     </Link>
   );

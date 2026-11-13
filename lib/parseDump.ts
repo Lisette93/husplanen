@@ -48,3 +48,15 @@ export async function sorteraDumptext(text: string, rum: RumForSortering[]): Pro
 
   return data.forslag as DumpForslag[];
 }
+
+/**
+ * Hur många saker texten verkar innehålla innan modellen svarat: en per rad,
+ * eller — om allt står på en rad — en per komma/"och". Bara en uppskattning
+ * för dumpens räknare och väntrubriken; det exakta antalet tar över när svaret
+ * kommer.
+ */
+export function uppskattaAntal(text: string): number {
+  const rader = text.split("\n").map((r) => r.trim()).filter(Boolean);
+  if (rader.length !== 1) return rader.length;
+  return rader[0].split(/,|;| och /).map((d) => d.trim()).filter(Boolean).length;
+}

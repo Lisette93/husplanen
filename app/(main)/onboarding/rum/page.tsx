@@ -8,14 +8,14 @@ import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type OnboardingRum } from "@/components/onboarding/OnboardingContext";
 import { RumFormular } from "@/components/rum/RumFormular";
 import { foreslagnaRum, type RumForslag } from "@/lib/onboardingRum";
-import { getHus, artionde } from "@/lib/data";
+import { husetsAlder } from "@/lib/hemStore";
 import { cn } from "@/lib/cn";
 import type { NyttRumIndata } from "@/lib/RumDataContext";
 
 const BOSTADSTYP_LABEL: Record<string, string> = {
-  villa: "villa",
-  radhus: "radhus",
-  lagenhet: "lägenhet",
+  villa: "en villa",
+  radhus: "ett radhus",
+  lagenhet: "en lägenhet",
 };
 
 function nyttTempId(): string {
@@ -24,8 +24,7 @@ function nyttTempId(): string {
 
 export default function OnboardingRumPage() {
   const router = useRouter();
-  const hus = getHus();
-  const { bostadstyp, rum, setRum } = useOnboarding();
+  const { bostadstyp, rum, setRum, husProfil } = useOnboarding();
   const [visaEgetRum, setVisaEgetRum] = useState(false);
   const [egetRum, setEgetRum] = useState<NyttRumIndata>({ namn: "", typ: "annat", vaning: "entreplan" });
 
@@ -75,8 +74,8 @@ export default function OnboardingRumPage() {
         har du?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Vi har kryssat av det som är vanligt i en {BOSTADSTYP_LABEL[bostadstyp]} från{" "}
-        {artionde(hus.byggar)}. Rätta oss.
+        Vi har kryssat av det som är vanligt i {BOSTADSTYP_LABEL[bostadstyp]} från{" "}
+        {husetsAlder(husProfil)}. Rätta oss.
       </p>
 
       <fieldset className="mb-3">

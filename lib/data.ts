@@ -1,28 +1,36 @@
-// Enda platsen som läser fixturen. Byts mot riktiga databasanrop den dagen
-// Neon-uppsättningen (en separat uppgift) finns på plats.
-import { hus, personer, rum, atgarder, tidslinjeposter, rumsfakta } from "./fixtures";
-import type { Atgard, Rum, Rumsfakta, Tidslinjepost } from "./types";
+// Hus och personer kommer från hushållets sparade data (lib/hemStore.ts). Rum,
+// åtgärder och tidslinjeposter läses via RumDataContext. Fixturen används bara
+// för rumsfakta och av demo-sidan.
+import { rum, atgarder, tidslinjeposter, rumsfakta } from "./fixtures";
+import { hamta, type HusProfil } from "./hemStore";
+import type { Atgard, Person, Rum, Rumsfakta, Tidslinjepost } from "./types";
 
-export function getHus() {
-  return hus;
+export function getHus(): HusProfil {
+  return hamta().hus;
 }
 
-export function getPersoner() {
-  return personer;
+export function getPersoner(): Person[] {
+  return hamta().personer;
 }
 
 export function getPerson(personId: string) {
-  return personer.find((person) => person.id === personId);
+  return getPersoner().find((person) => person.id === personId);
 }
 
 /**
- * TILLFÄLLIG STUBB: appen har ingen inloggning än (README, "Utanför det här
- * handoffet" — Profil och konto ritas när autentisering är vald). Skärmar
- * som beror på vem som tittar (2, 16) utgår tills vidare från Karl.
- * Byt ut den dagen inloggning finns.
+ * Den som använder appen. Det finns ingen inloggning (Profil och konto ritas när
+ * autentisering är vald) — det är den som gick igenom onboardingen och skrev sitt
+ * namn i steg 3. Utan onboarding: "Du".
  */
-export function getAktuellPerson() {
-  return getPerson("karl")!;
+export function getAktuellPerson(): Person {
+  const { personer, aktuellPersonId } = hamta();
+  return personer.find((p) => p.id === aktuellPersonId) ?? personer[0];
+}
+
+/** "Lisa", "Lisa och Anton", "Lisa, Anton och Maja". */
+export function uppraknaNamn(namn: string[]): string {
+  if (namn.length <= 1) return namn.join("");
+  return `${namn.slice(0, -1).join(", ")} och ${namn[namn.length - 1]}`;
 }
 
 export function getRum(): Rum[] {

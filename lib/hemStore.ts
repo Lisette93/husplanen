@@ -1,0 +1,95 @@
+// Hushållets data, sparad i localStorage så att den finns kvar vid omladdning.
+// Appen har ingen databas än (BUILD_PLAN, "Databasen" — en separat uppgift), så
+// datan finns bara i den här webbläsaren. /aterstall rensar den.
+//
+// Läses med useSyncExternalStore (RumDataContext): servern och hydreringen ser
+// TOM, därefter läser klienten det sparade. Appen startar tom — fixturen i
+// lib/fixtures.ts används inte längre som startdata.
+import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Rum, Tidslinjepost } from "./types";
+
+/** Det onboardingen vet om huset (skärm 17). Adress, ort och boyta frågas inte efter. */
+export type HusProfil = {
+  bostadstyp: Bostadstyp;
+  byggarsspann: Byggarsspann;
+  /** Exakt byggår, om det angavs i stället för ett spann. */
+  byggar?: number;
+  klimatzon: Klimatzon;
+};
+
+export type HemData = {
+  hus: HusProfil;
+  personer: Person[];
+  aktuellPersonId: string;
+  rum: Rum[];
+  atgarder: Atgard[];
+  tidslinjeposter: Tidslinjepost[];
+};
+
+/** Avatarfärgerna i den ordning personerna läggs till. */
+const AVATARFARGER = ["#3A5A40", "#A34E26", "#7A5E4C", "#2C2416"];
+
+export function nyPerson(namn: string, index: number): Person {
+  const rent = namn.trim();
+  return {
+    id: `person-${index}-${Math.random().toString(36).slice(2, 7)}`,
+    namn: rent,
+    initial: rent.charAt(0).toUpperCase() || "?",
+    avatarfarg: AVATARFARGER[index % AVATARFARGER.length],
+    notiser: true,
+  };
+}
+
+export const STANDARDHUS: HusProfil = { bostadstyp: "villa", byggarsspann: "1950–1975", klimatzon: 3 };
+
+const DU: Person = { id: "du", namn: "Du", initial: "D", avatarfarg: AVATARFARGER[0], notiser: true };
+
+export const TOM: HemData = {
+  hus: STANDARDHUS,
+  personer: [DU],
+  aktuellPersonId: DU.id,
+  rum: [],
+  atgarder: [],
+  tidslinjeposter: [],
+};
+
+const NYCKEL = "husplanen.data";
+const lyssnare = new Set<() => void>();
+let data: HemData | null = null;
+
+function las(): HemData {
+  if (data) return data;
+  try {
+    const sparat = window.localStorage.getItem(NYCKEL);
+    data = sparat ? { ...TOM, ...(JSON.parse(sparat) as Partial<HemData>) } : TOM;
+  } catch {
+    data = TOM;
+  }
+  return data;
+}
+
+export function prenumerera(lyssnare_: () => void) {
+  lyssnare.add(lyssnare_);
+  return () => {
+    lyssnare.delete(lyssnare_);
+  };
+}
+
+export const hamta = las;
+export const hamtaPaServern = () => TOM;
+
+/** Uppdaterar datan, sparar den och meddelar React. Synkron, så att ett nytt id kan användas direkt. */
+export function uppdatera(andring: (forra: HemData) => HemData) {
+  data = andring(las());
+  try {
+    window.localStorage.setItem(NYCKEL, JSON.stringify(data));
+  } catch {
+    // Utan lagring finns datan kvar i minnet tills sidan laddas om.
+  }
+  lyssnare.forEach((l) => l());
+}
+
+/** "1970-talet", "1950–1975", "före 1950" — till "Vanligt i en villa från …". */
+export function husetsAlder(hus: HusProfil): string {
+  if (hus.byggar) return `${Math.floor(hus.byggar / 10) * 10}-talet`;
+  return hus.byggarsspann.charAt(0).toLowerCase() + hus.byggarsspann.slice(1);
+}

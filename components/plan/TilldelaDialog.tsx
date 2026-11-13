@@ -5,7 +5,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
-import { getAktuellPerson, getPersoner } from "@/lib/data";
+import { getAktuellPerson, getPersoner, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard } from "@/lib/types";
 
@@ -31,13 +31,13 @@ function forklaringstext(namn: string[]): string {
   if (namn.length === 1) {
     return `${namn[0]} gör den.`;
   }
-  return `${namn.join(" och ")} gör den tillsammans.`;
+  return `${uppraknaNamn(namn)} gör den tillsammans.`;
 }
 
 /**
- * Skärm 12 — "Vem hjälps åt?". BYGGREGLER §6 låser hushållet till Sara och
- * Karl; ingen inbjuden-men-osvarad medlem finns i exempeldatan, så den
- * raden (granskningens anmärkning) är utelämnad snarare än fejkad.
+ * Skärm 12 — "Vem hjälps åt?". Hushållet är de som namngavs i onboardingens
+ * steg 3. Ingen kan bjudas in än (kräver backend), så raden för en
+ * inbjuden-men-osvarad medlem (granskningens anmärkning) är utelämnad.
  */
 export function TilldelaDialog({ atgard, rumNamn, open, onClose }: TilldelaDialogProps) {
   const { atgarder, tilldelaAtgard } = useRumData();

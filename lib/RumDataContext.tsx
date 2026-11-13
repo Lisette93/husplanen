@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { getRum, getAtgarder, getTidslinjeposter } from "./data";
-import type { Atgard, Avsandare, Insats, Prioritet, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
+import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { hamta, hamtaPaServern, prenumerera, uppdatera, type HemData, type HusProfil } from "./hemStore";
+import type { Atgard, Avsandare, Insats, Person, Prioritet, Rum, RumsTyp, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
   namn: string;
@@ -26,6 +26,12 @@ export type NyForeslagenAtgard = {
 };
 
 type RumDataContextValue = {
+  /**
+   * Onboardingens avslut: ersätter allt med det nya hushållet (hus och personer)
+   * och tomma listor. Rummen och förslagen läggs till efteråt med skapaRum och
+   * laggTillForeslagnaAtgarder.
+   */
+  startaHushall: (hus: HusProfil, personer: Person[]) => void;
   rum: Rum[];
   atgarder: Atgard[];
   tidslinjeposter: Tidslinjepost[];
@@ -71,14 +77,44 @@ function grupperaEfterVaning(vaning: Vaning) {
   return vaning === "utomhus" ? ("huskropp" as const) : ("inne" as const);
 }
 
+/** Ändrar en lista i den sparade datan, med samma form som en useState-setter. */
+function setterFor<K extends "rum" | "atgarder" | "tidslinjeposter">(nyckel: K) {
+  return (andring: (forra: HemData[K]) => HemData[K]) =>
+    uppdatera((d) => ({ ...d, [nyckel]: andring(d[nyckel]) }));
+}
+const setRum = setterFor("rum");
+const setAtgarder = setterFor("atgarder");
+const setTidslinjeposter = setterFor("tidslinjeposter");
+
+const prenumereraInte = () => () => {};
+
 export function RumDataProvider({ children }: { children: ReactNode }) {
-  const [rum, setRum] = useState<Rum[]>(() => getRum());
-  const [atgarder, setAtgarder] = useState<Atgard[]>(() => getAtgarder());
-  const [tidslinjeposter, setTidslinjeposter] = useState<Tidslinjepost[]>(() => getTidslinjeposter());
+  // Hus och personer läses via lib/data.ts (getHus, getPersoner, getAktuellPerson). Bara
+  // startaHushall ändrar dem, och den byter samtidigt ut listorna nedan — så alla som
+  // använder kontexten renderas om.
+  const { rum, atgarder, tidslinjeposter } = useSyncExternalStore(
+    prenumerera,
+    hamta,
+    hamtaPaServern,
+  );
+  // Datan finns bara i webbläsaren. Servern och hydreringen ser en tom app, så tills
+  // det sparade är läst visas ingenting — hellre en tom yta än tomma lägen som blinkar.
+  const laddad = useSyncExternalStore(prenumereraInte, () => true, () => false);
   const [borttagnaRumIds, setBorttagnaRumIds] = useState<string[]>([]);
   const [rumPaVagBort, setRumPaVagBort] = useState<string | null>(null);
 
   const value = useMemo<RumDataContextValue>(() => {
+    function startaHushall(nyttHus: HusProfil, nyaPersoner: Person[]) {
+      uppdatera(() => ({
+        hus: nyttHus,
+        personer: nyaPersoner,
+        aktuellPersonId: nyaPersoner[0].id,
+        rum: [],
+        atgarder: [],
+        tidslinjeposter: [],
+      }));
+    }
+
     function bekraftaAtgard(atgardId: string) {
       setAtgarder((forra) =>
         forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "bekraftad" } : a)),
@@ -130,7 +166,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
         ...forra,
         {
           id,
-          husId: forra[0]?.husId ?? "hus-bjorkstigen-14",
+          husId: "hus",
           namn: indata.namn,
           typ: indata.typ,
           vaning: indata.vaning,
@@ -231,6 +267,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
     }
 
     return {
+      startaHushall,
       rum,
       atgarder,
       tidslinjeposter,
@@ -254,7 +291,11 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
     };
   }, [rum, atgarder, tidslinjeposter, borttagnaRumIds, rumPaVagBort]);
 
-  return <RumDataContext.Provider value={value}>{children}</RumDataContext.Provider>;
+  return (
+    <RumDataContext.Provider value={value}>
+      {laddad ? children : <main className="flex flex-1 flex-col" />}
+    </RumDataContext.Provider>
+  );
 }
 
 export function useRumData() {

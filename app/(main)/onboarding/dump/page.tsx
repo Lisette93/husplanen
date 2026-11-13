@@ -1,29 +1,41 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
-import { getHus, artionde } from "@/lib/data";
-import { markeraOnboardingKlar } from "@/lib/onboarding";
+import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
+import { useTillbaka } from "@/components/nav/AppHistorik";
+import { getHus } from "@/lib/data";
+import { husetsAlder } from "@/lib/hemStore";
+import { arOnboardingKlar } from "@/lib/onboarding";
+import { uppskattaAntal } from "@/lib/parseDump";
 
 const CHIPS = ["Kolla dränering", "Serva värmepump", "Byta filter"];
 
 const BOSTADSTYP_LABEL: Record<string, string> = {
-  villa: "villa",
-  radhus: "radhus",
-  lagenhet: "lägenhet",
+  villa: "en villa",
+  radhus: "ett radhus",
+  lagenhet: "en lägenhet",
 };
 
+/**
+ * Skärm 3 — onboardingens steg 4. Samma skärm är "+ Lägg till" i Plan när
+ * onboardingen redan är klar: då utan steg, med Avbryt i stället för "Jag börjar
+ * tomt", och förslagen läggs till i det befintliga hushållet.
+ */
 export default function OnboardingDumpPage() {
   const router = useRouter();
-  const hus = getHus();
-  const { dumptext, setDumptext, bostadstyp } = useOnboarding();
+  const tillbaka = useTillbaka("/plan");
+  const sparaHushall = useSparaHushall();
+  const { dumptext, setDumptext, husProfil: onboardingensHus } = useOnboarding();
+  const [iOnboarding] = useState(() => !arOnboardingKlar());
+  const husProfil = iOnboarding ? onboardingensHus : getHus();
 
-  const rader = dumptext
-    .split("\n")
-    .map((rad) => rad.trim())
-    .filter(Boolean);
+  // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"
+  // om allt står på en rad (en lång rad som radbryts är fortfarande en rad).
+  const antal = uppskattaAntal(dumptext);
 
   function laggTillChip(chip: string) {
     setDumptext(dumptext.trim().length > 0 ? `${dumptext.replace(/\n+$/, "")}\n${chip}` : chip);
@@ -31,15 +43,25 @@ export default function OnboardingDumpPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      <Stegindikator aktivtSteg={4} className="mb-6" />
-      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
-        Steg 4 av 4
-      </div>
-      <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-        Är det något du
-        <br />
-        redan vet?
-      </h1>
+      {iOnboarding ? (
+        <>
+          <Stegindikator aktivtSteg={4} className="mb-6" />
+          <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
+            Steg 4 av 4
+          </div>
+          <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
+            Är det något du
+            <br />
+            redan vet?
+          </h1>
+        </>
+      ) : (
+        <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
+          Vad behöver
+          <br />
+          göras?
+        </h1>
+      )}
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
         Skriv av dig. En sak per rad, slarvigt går bra — vi sorterar och frågar om resten sen.
       </p>
@@ -58,7 +80,7 @@ export default function OnboardingDumpPage() {
 
       <div className="mb-5 flex items-center gap-2">
         <span className="flex-1 text-xs text-text-svag">
-          {rader.length} {rader.length === 1 ? "sak" : "saker"} · vi hittar rum och ordning åt dig
+          {antal} {antal === 1 ? "sak" : "saker"} · vi hittar rum och ordning åt dig
         </span>
         {/* // DOLD till efter användartest — röstinmatning finns inte än (QA-36).
         <span className="min-h-[44px] py-3 text-[13px] font-medium text-terra">Prata in istället</span>
@@ -66,7 +88,7 @@ export default function OnboardingDumpPage() {
       </div>
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-        Vanligt i en {BOSTADSTYP_LABEL[bostadstyp]} från {artionde(hus.byggar)}
+        Vanligt i {BOSTADSTYP_LABEL[husProfil.bostadstyp]} från {husetsAlder(husProfil)}
       </div>
       <div className="mb-6 flex flex-wrap gap-2">
         {CHIPS.map((chip) => (
@@ -85,21 +107,27 @@ export default function OnboardingDumpPage() {
         <Beslut
           variant="primar"
           className="w-full min-h-[52px] text-[15px]"
-          disabled={rader.length === 0}
+          disabled={antal === 0}
           onClick={() => router.push("/onboarding/sortering")}
         >
-          Sortera mina {rader.length} {rader.length === 1 ? "sak" : "saker"} →
+          Sortera mina {antal} {antal === 1 ? "sak" : "saker"} →
         </Beslut>
-        <button
-          type="button"
-          onClick={() => {
-            markeraOnboardingKlar();
-            router.push("/plan");
-          }}
-          className="min-h-[44px] text-[13px] text-text-svag"
-        >
-          Jag börjar tomt
-        </button>
+        {iOnboarding ? (
+          <button
+            type="button"
+            onClick={() => {
+              sparaHushall();
+              router.push("/plan");
+            }}
+            className="min-h-[44px] text-[13px] text-text-svag"
+          >
+            Jag börjar tomt
+          </button>
+        ) : (
+          <button type="button" onClick={tillbaka} className="min-h-[44px] text-[13px] text-text-svag">
+            Avbryt
+          </button>
+        )}
       </div>
     </main>
   );

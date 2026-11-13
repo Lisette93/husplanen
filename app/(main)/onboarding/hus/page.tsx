@@ -6,7 +6,6 @@ import { Beslut } from "@/components/ui/Beslut";
 import { Papper } from "@/components/ui/Papper";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
-import { getHus } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import type { Bostadstyp, Byggarsspann, Klimatzon } from "@/lib/types";
 
@@ -34,7 +33,6 @@ const KLIMATZONER: { zon: Klimatzon; label: string; band: string }[] = [
 
 export default function OnboardingHusPage() {
   const router = useRouter();
-  const hus = getHus();
   const {
     bostadstyp,
     setBostadstyp,
@@ -155,8 +153,7 @@ export default function OnboardingHusPage() {
       </div>
       <Papper>
         <p className="mb-3 text-[12.5px] leading-normal text-text">
-          Vi gissar <strong className="text-mork">zon {hus.klimatzon}</strong> utifrån {hus.ort}.
-          Zonerna är breddgradsband — norr är kallast.
+          Vilken zon ligger huset i? Zonerna är breddgradsband — norr är kallast.
         </p>
         <fieldset>
           <legend className="sr-only">Klimatzon</legend>

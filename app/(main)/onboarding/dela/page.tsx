@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
+import { TextField } from "@/components/ui/TextField";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type Delning } from "@/components/onboarding/OnboardingContext";
 import { cn } from "@/lib/cn";
@@ -17,7 +18,12 @@ const ALTERNATIV: { value: Delning; titel: string; beskrivning: string }[] = [
 
 export default function OnboardingDelaPage() {
   const router = useRouter();
-  const { delning, setDelning } = useOnboarding();
+  const { delning, setDelning, namn, setNamn, andraNamn, setAndraNamn } = useOnboarding();
+  const kanGaVidare = delning !== null && namn.trim().length > 0;
+
+  function andraNamnPa(index: number, varde: string) {
+    setAndraNamn(andraNamn.map((n, i) => (i === index ? varde : n)));
+  }
 
   function gaVidare() {
     router.push("/onboarding/dump");
@@ -79,6 +85,47 @@ export default function OnboardingDelaPage() {
         </div>
       </fieldset>
 
+      {/* Namnen: testpersonen blir den som använder appen (i stället för fixturens Karl), och
+          vid "Vi är flera" blir de andra medlemmar i Hushåll och går att tilldela. Riktig
+          inbjudan kräver en backend — de andra får inget konto, bara ett namn i planen. */}
+      {delning !== null && (
+        <div className="mt-5 flex flex-col gap-4">
+          <TextField
+            label="Vad heter du?"
+            value={namn}
+            onChange={(event) => setNamn(event.target.value)}
+            autoComplete="given-name"
+          />
+          {delning === "flera" && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+                Vem mer bor här?
+              </legend>
+              {andraNamn.map((n, index) => (
+                <input
+                  key={index}
+                  value={n}
+                  onChange={(event) => andraNamnPa(index, event.target.value)}
+                  aria-label={`Namn ${index + 1}`}
+                  placeholder="Namn"
+                  className="min-h-[52px] rounded-beslut border border-kontroll bg-papper px-[14px] text-[15px] text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+                />
+              ))}
+              <button
+                type="button"
+                onClick={() => setAndraNamn([...andraNamn, ""])}
+                className="min-h-[44px] self-start text-[13px] font-medium text-terra"
+              >
+                + Lägg till en till
+              </button>
+              <p className="text-xs text-text-svag">
+                De syns i Hushåll och går att tilldela. Att bjuda in dem till appen kommer senare.
+              </p>
+            </fieldset>
+          )}
+        </div>
+      )}
+
       {/* // DOLD till efter användartest — delning fungerar inte utan backend (QA-08, QA-09).
           Lägg tillbaka importerna av Papper och getHus och "const hus = getHus()" när rutan visas igen.
       {delning === "flera" && (
@@ -114,12 +161,13 @@ export default function OnboardingDelaPage() {
         <Beslut
           variant="primar"
           className="w-full min-h-[52px] text-[15px]"
-          disabled={delning === null}
+          disabled={!kanGaVidare}
           onClick={gaVidare}
         >
           Nästa
         </Beslut>
         {delning === null && <p className="text-xs text-text-svag">Välj ett av alternativen</p>}
+        {delning !== null && !namn.trim() && <p className="text-xs text-text-svag">Skriv ditt namn</p>}
       </div>
     </main>
   );

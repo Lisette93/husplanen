@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/Checkbox";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
-import { getPerson, getAktuellPerson } from "@/lib/data";
+import { getPerson, getAktuellPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
 
@@ -43,7 +43,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   let tilldelningsnamn: string;
   if (tilldelade.length >= 2) {
     tilldelningsetikett = "Ni gör den tillsammans";
-    tilldelningsnamn = tilldelade.map((person) => person.namn).join(" och ");
+    tilldelningsnamn = uppraknaNamn(tilldelade.map((person) => person.namn));
   } else if (tilldelade.length === 1 && tilldelade[0].id === viewer.id) {
     tilldelningsetikett = "Du gör den här";
     tilldelningsnamn = tilldelade[0].namn;
