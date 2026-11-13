@@ -58,13 +58,17 @@ function Hem() {
   const viewer = getAktuellPerson();
   const [tidslinjeDialogFor, setTidslinjeDialogFor] = useState<Atgard | null>(null);
 
+  const viktigastForst = (a: Atgard, b: Atgard) =>
+    PRIORITETSVIKT[a.prioritet] - PRIORITETSVIKT[b.prioritet] ||
+    (a.skapadDatum < b.skapadDatum ? -1 : 1);
   const mina = atgarder
     .filter((a) => a.tilldeladePersonIds.includes(viewer.id) && a.tillstand !== "klar")
-    .sort(
-      (a, b) =>
-        PRIORITETSVIKT[a.prioritet] - PRIORITETSVIKT[b.prioritet] ||
-        (a.skapadDatum < b.skapadDatum ? -1 : 1),
-    );
+    .sort(viktigastForst);
+  // När inget är tilldelat dig: hushållets tre viktigaste öppna, föreslagna eller bekräftade.
+  const hushalletsViktigaste = atgarder
+    .filter((a) => a.tillstand !== "klar")
+    .sort(viktigastForst)
+    .slice(0, 3);
   const [forsta, ...resten] = mina;
   const forstaRum = forsta ? rumFor(forsta.rumId) : undefined;
   const forstaAvsandare = forsta ? avsandare(forsta) : undefined;
@@ -163,6 +167,30 @@ function Hem() {
               och välja vem som gör vad.
             </p>
           </div>
+        </>
+      ) : hushalletsViktigaste.length > 0 ? (
+        <>
+          {/* Inget är tilldelat dig: hushållets tre viktigaste, utan förklarande text. */}
+          <h1 className="sr-only">Hem</h1>
+          {hushalletsViktigaste.map((atgard) => (
+            <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
+              <Fack>
+                <span className="flex-1">
+                  <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
+                  <span className="block text-xs text-text-svag">
+                    {rumFor(atgard.rumId)?.namn} · {atgard.prioritet}
+                  </span>
+                </span>
+                <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
+              </Fack>
+            </Link>
+          ))}
+          <Link
+            href="/plan"
+            className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
+          >
+            Hela planen →
+          </Link>
         </>
       ) : (
         <>
