@@ -5,13 +5,15 @@ import { cn } from "@/lib/cn";
 
 type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
   label: string;
+  /** Valfri andra rad under etiketten, t.ex. vem och hur ofta (Kalenders sysslor). */
+  description?: string;
 };
 
 /**
  * Verklig <input type="checkbox">. Måste stå i ett <fieldset> med <legend>
  * när den används i grupp (BYGGREGLER §5) — det sköter skärmen som använder den.
  */
-export function Checkbox({ label, id, className, ...props }: CheckboxProps) {
+export function Checkbox({ label, description, id, className, ...props }: CheckboxProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
 
@@ -39,7 +41,14 @@ export function Checkbox({ label, id, className, ...props }: CheckboxProps) {
           ✓
         </span>
       </span>
-      <span className="text-sm text-text">{label}</span>
+      {description ? (
+        <span className="flex-1">
+          <span className="block text-sm font-medium text-mork">{label}</span>
+          <span className="block text-xs text-text-svag">{description}</span>
+        </span>
+      ) : (
+        <span className="text-sm text-text">{label}</span>
+      )}
     </label>
   );
 }

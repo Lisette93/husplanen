@@ -40,6 +40,8 @@ type RumDataContextValue = {
   tidslinjeposter: Tidslinjepost[];
   sysslor: Syssla[];
   skapaSyssla: (syssla: Omit<Syssla, "id" | "avbockade">) => void;
+  /** Bockar av, eller ångrar, ett enskilt tillfälle av en syssla. */
+  vaxlaTillfalle: (sysslaId: string, datum: string) => void;
   bekraftaAtgard: (atgardId: string) => void;
   markeraAtgardKlar: (atgardId: string) => void;
   vaxlaForarbete: (atgardId: string, punkt: string) => void;
@@ -124,6 +126,21 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
 
     function skapaSyssla(ny: Omit<Syssla, "id" | "avbockade">) {
       setSysslor((forra) => [...forra, { ...ny, id: `syssla-${Math.random().toString(36).slice(2, 9)}`, avbockade: [] }]);
+    }
+
+    function vaxlaTillfalle(sysslaId: string, datum: string) {
+      setSysslor((forra) =>
+        forra.map((s) =>
+          s.id !== sysslaId
+            ? s
+            : {
+                ...s,
+                avbockade: s.avbockade.includes(datum)
+                  ? s.avbockade.filter((d) => d !== datum)
+                  : [...s.avbockade, datum],
+              },
+        ),
+      );
     }
 
     function bekraftaAtgard(atgardId: string) {
@@ -298,6 +315,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       tidslinjeposter,
       sysslor,
       skapaSyssla,
+      vaxlaTillfalle,
       bekraftaAtgard,
       markeraAtgardKlar,
       vaxlaForarbete,
