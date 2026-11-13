@@ -121,6 +121,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    /** Ett förslag som markeras klar räknas som bekräftat — det går förbi kön (klar följer på bekräftad). */
     function markeraAtgardKlar(atgardId: string) {
       setAtgarder((forra) =>
         forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
@@ -143,9 +144,18 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    /** Ett förslag som tilldelas räknas som bekräftat, oavsett var det tilldelas ifrån. */
     function tilldelaAtgard(atgardId: string, personIds: string[]) {
       setAtgarder((forra) =>
-        forra.map((a) => (a.id === atgardId ? { ...a, tilldeladePersonIds: personIds } : a)),
+        forra.map((a) =>
+          a.id === atgardId
+            ? {
+                ...a,
+                tilldeladePersonIds: personIds,
+                tillstand: a.tillstand === "foreslagen" ? "bekraftad" : a.tillstand,
+              }
+            : a,
+        ),
       );
     }
 

@@ -171,10 +171,12 @@ function Hem() {
       ) : hushalletsViktigaste.length > 0 ? (
         <>
           {/* Inget är tilldelat dig: hushållets tre viktigaste, utan förklarande text. */}
-          <h1 className="sr-only">Hem</h1>
-          {hushalletsViktigaste.map((atgard) => (
-            <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
-              <Fack>
+          <h1 className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            Viktigast just nu
+          </h1>
+          {hushalletsViktigaste.map((atgard) => {
+            const innehall = (
+              <>
                 <span className="flex-1">
                   <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
                   <span className="block text-xs text-text-svag">
@@ -182,9 +184,29 @@ function Hem() {
                   </span>
                 </span>
                 <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
-              </Fack>
-            </Link>
-          ))}
+              </>
+            );
+            if (atgard.tillstand !== "foreslagen") {
+              return (
+                <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
+                  <Fack>{innehall}</Fack>
+                </Link>
+              );
+            }
+            // Samma förslagsmarkering som Plans kompakta förslagsrad: streckad ram och avsändaren.
+            const fran = avsandare(atgard);
+            return (
+              <Link
+                key={atgard.id}
+                href={`/plan/${atgard.id}`}
+                className="mb-2 flex items-center gap-3 rounded-papper border-[1.5px] border-dashed border-streckad bg-[rgba(253,250,246,.4)] px-4 py-[14px]"
+              >
+                <span className="sr-only">Förslag:</span>
+                <Avatar initial={fran.initial} farg={fran.farg} />
+                {innehall}
+              </Link>
+            );
+          })}
           <Link
             href="/plan"
             className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
