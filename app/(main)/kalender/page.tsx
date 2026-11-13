@@ -2,18 +2,13 @@
 
 import Link from "next/link";
 import { Fack } from "@/components/ui/Fack";
-import { formateraTidslinjedatum, getPerson } from "@/lib/data";
+import { SysslaRad } from "@/components/kalender/SysslaRad";
+import { formateraTidslinjedatum } from "@/lib/data";
 import { idag, plusDagar, tillfallen, veckodagFor, VECKODAGAR } from "@/lib/kalender";
 import { useRumData } from "@/lib/RumDataContext";
-import type { Atgard, Syssla, Upprepning } from "@/lib/types";
+import type { Atgard, Syssla } from "@/lib/types";
 
 const DAGAR_FRAMAT = 28;
-
-const UPPREPNING_TEXT: Record<Upprepning, string> = {
-  "varje-vecka": "varje vecka",
-  "varannan-vecka": "varannan vecka",
-  "varje-manad": "varje månad",
-};
 
 type Dag = { datum: string; atgarder: Atgard[]; sysslor: Syssla[] };
 
@@ -63,19 +58,9 @@ export default function KalenderPage() {
           <h2 className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             {dagrubrik(dag.datum, forsta)}
           </h2>
-          {dag.sysslor.map((s) => {
-            const vem = s.personId ? getPerson(s.personId)?.namn : undefined;
-            return (
-              <Fack key={s.id} className="mb-2">
-                <span className="flex-1">
-                  <span className="block text-sm font-medium text-mork">{s.titel}</span>
-                  <span className="block text-xs text-text-svag">
-                    {vem ?? "Ingen särskild"} · {UPPREPNING_TEXT[s.upprepning]}
-                  </span>
-                </span>
-              </Fack>
-            );
-          })}
+          {dag.sysslor.map((s) => (
+            <SysslaRad key={s.id} syssla={s} datum={dag.datum} />
+          ))}
           {dag.atgarder.map((a) => (
             <Link key={a.id} href={`/plan/${a.id}`} className="mb-2 block">
               <Fack>

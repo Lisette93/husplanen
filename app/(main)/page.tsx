@@ -9,6 +9,8 @@ import { Rost } from "@/components/ui/Rost";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
+import { SysslaRad } from "@/components/kalender/SysslaRad";
+import { idag, tillfallen } from "@/lib/kalender";
 import { getPerson, getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { arOnboardingKlar } from "@/lib/onboarding";
@@ -52,7 +54,7 @@ export default function Home() {
  * och ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
 function Hem() {
-  const { atgarder, rum: allaRum, markeraAtgardKlar, avtilldelaPerson } = useRumData();
+  const { atgarder, rum: allaRum, sysslor, markeraAtgardKlar, avtilldelaPerson } = useRumData();
   // QA-13: rummen slås upp i RumDataContext, så nya och omdöpta rum visas som de heter nu.
   const rumFor = (rumId: string) => allaRum.find((r) => r.id === rumId);
   const viewer = getAktuellPerson();
@@ -70,6 +72,9 @@ function Hem() {
     .sort(viktigastForst)
     .slice(0, 3);
   const [forsta, ...resten] = mina;
+  // Dagens tillfällen av de återkommande sysslorna, samma som Kalenders "Idag".
+  const idagDatum = idag();
+  const sysslorIdag = sysslor.filter((s) => tillfallen(s, idagDatum, idagDatum).length > 0);
   const forstaRum = forsta ? rumFor(forsta.rumId) : undefined;
   const forstaAvsandare = forsta ? avsandare(forsta) : undefined;
 
@@ -223,6 +228,17 @@ function Hem() {
             Inget här än. Lägg till något så hamnar det i Plan.
           </p>
         </>
+      )}
+
+      {sysslorIdag.length > 0 && (
+        <section className="mt-6">
+          <h2 className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            Sysslor idag
+          </h2>
+          {sysslorIdag.map((s) => (
+            <SysslaRad key={s.id} syssla={s} datum={idagDatum} />
+          ))}
+        </section>
       )}
 
       {tidslinjeDialogFor && (
