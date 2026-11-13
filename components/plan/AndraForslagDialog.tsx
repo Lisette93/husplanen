@@ -21,7 +21,8 @@ const PRIORITETER: { value: Prioritet; beskrivning: string }[] = [
 ];
 
 /**
- * Rätta rum och prioritet — från förslagskortets "Ändra" (skärm 1) innan
+ * Rätta rum och prioritet och välj ett valfritt "När?"-datum (syns i
+ * Kalender) — från förslagskortets "Ändra" (skärm 1) innan
  * förslaget bekräftas, och från uppgiftsdetaljen (skärm 2). Alla i
  * hushållet får ändra; det finns ingen planerarrätt.
  */
@@ -30,9 +31,11 @@ export function AndraForslagDialog({ atgard, titel = "Ändra förslaget", open, 
   const rumfaltId = useId();
   const [rumId, setRumId] = useState(atgard.rumId);
   const [prioritet, setPrioritet] = useState<Prioritet>(atgard.prioritet);
+  const datumfaltId = useId();
+  const [narDatum, setNarDatum] = useState(atgard.narDatum ?? "");
 
   function spara() {
-    andraRumOchPrioritet(atgard.id, { rumId, prioritet });
+    andraRumOchPrioritet(atgard.id, { rumId, prioritet, narDatum: narDatum || null });
     onClose();
   }
 
@@ -74,6 +77,31 @@ export function AndraForslagDialog({ atgard, titel = "Ändra förslaget", open, 
           />
         ))}
       </fieldset>
+
+      <label
+        htmlFor={datumfaltId}
+        className="mt-4 mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag"
+      >
+        När? <span className="normal-case tracking-normal">(valfritt)</span>
+      </label>
+      <div className="flex items-center gap-2">
+        <input
+          id={datumfaltId}
+          type="date"
+          value={narDatum}
+          onChange={(event) => setNarDatum(event.target.value)}
+          className="min-h-[52px] flex-1 rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+        />
+        {narDatum && (
+          <button
+            type="button"
+            onClick={() => setNarDatum("")}
+            className="min-h-[44px] min-w-[44px] px-1 text-[13px] text-text-svag"
+          >
+            Inget datum
+          </button>
+        )}
+      </div>
 
       <Beslut variant="primar" className="mt-4 min-h-[52px] w-full text-[15px]" onClick={spara}>
         Spara ändringar

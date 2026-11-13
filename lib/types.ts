@@ -76,6 +76,8 @@ export type Atgard = {
   avsandare: Avsandare;
   tillstand: AtgardTillstand;
   skapadDatum: string;
+  /** "När?" — valfritt datum då åtgärden ska göras ("YYYY-MM-DD"). Sätts i Ändra-dialogen och syns i Kalender. */
+  narDatum?: string;
 };
 
 type TidslinjepostBas = {

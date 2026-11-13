@@ -25,6 +25,9 @@ export type NyForeslagenAtgard = {
   avsandare: Avsandare;
 };
 
+/** Ändra-dialogen: rum, prioritet och det valfria "När?"-datumet (null tar bort det). */
+export type AtgardsAndring = { rumId: string; prioritet: Prioritet; narDatum: string | null };
+
 type RumDataContextValue = {
   /**
    * Onboardingens avslut: ersätter allt med det nya hushållet (hus och personer)
@@ -52,7 +55,7 @@ type RumDataContextValue = {
   /** Anropas av Plan när den visas: borttagningen är framme. */
   avslutaBorttagning: () => void;
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
-  andraRumOchPrioritet: (atgardId: string, andring: { rumId: string; prioritet: Prioritet }) => void;
+  andraRumOchPrioritet: (atgardId: string, andring: AtgardsAndring) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
@@ -218,11 +221,15 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
-    /** Förslagskortets "Ändra" (skärm 1) — rum och prioritet rättas innan bekräftelse. */
-    function andraRumOchPrioritet(atgardId: string, andring: { rumId: string; prioritet: Prioritet }) {
+    /** Ändra-dialogen (förslagskortet och uppgiftsdetaljen): rum, prioritet och "När?". */
+    function andraRumOchPrioritet(atgardId: string, andring: AtgardsAndring) {
       flyttaAtgard(atgardId, andring.rumId);
       setAtgarder((forra) =>
-        forra.map((a) => (a.id === atgardId ? { ...a, prioritet: andring.prioritet } : a)),
+        forra.map((a) =>
+          a.id === atgardId
+            ? { ...a, prioritet: andring.prioritet, narDatum: andring.narDatum ?? undefined }
+            : a,
+        ),
       );
     }
 

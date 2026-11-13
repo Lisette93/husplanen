@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/Checkbox";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
-import { getPerson, getAktuellPerson, uppraknaNamn } from "@/lib/data";
+import { getPerson, getAktuellPerson, uppraknaNamn, formateraTidslinjedatum } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
 
@@ -80,12 +80,13 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="text-[13px] text-text-svag">
           {atgard.tidsuppskattning} · {atgard.prioritet} · {rum?.namn}
+          {atgard.narDatum && ` · ${formateraTidslinjedatum(atgard.narDatum)}`}
         </p>
         {!klar && (
           <button
             type="button"
             onClick={() => setVisaAndraDialog(true)}
-            aria-label="Ändra rum och prioritet"
+            aria-label="Ändra rum, prioritet och datum"
             className="min-h-[44px] shrink-0 px-1 text-[13px] font-medium text-terra"
           >
             Ändra
