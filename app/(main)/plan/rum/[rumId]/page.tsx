@@ -52,7 +52,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
   const { rumId } = use(params);
   const tillbaka = useTillbaka("/plan?flik=rum");
   const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard, borttagning } = useRumData();
-  const [flik, setFlik] = useState<Flik>("fakta");
+  const [flik, setFlik] = useState<Flik>("atgarder");
   // Sätts vid klicket och nollställs när länken fått fokus — fokus flyttas en gång, inte varje gång Fakta visas.
   const flyttaFokusTillLanken = useRef(false);
 
