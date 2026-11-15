@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import {
   hamtaKvitto,
   hamtaKvittoPaServern,
@@ -11,16 +12,22 @@ import {
 
 const VISAS_MS = 6000;
 
+/** Sidor med en "+"-knapp (FAB på bottom-24, 56 px hög) — där ligger bekräftelsen ovanför den (QA-R8-01). */
+const SIDOR_MED_FAB = new Set(["/tidslinje", "/kalender"]);
+
 /**
  * Bekräftelsen längst ner, ovanför bottennavigeringen. role="status" finns
  * alltid i DOM:en, så att skärmläsare läser upp texten när den byts.
  */
 export function Kvitto() {
   const kvitto = useSyncExternalStore(prenumereraPaKvitto, hamtaKvitto, hamtaKvittoPaServern);
+  const ovanforFab = SIDOR_MED_FAB.has(usePathname());
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-24 z-20 mx-auto flex w-full max-w-[390px] justify-center px-5"
+      className={`pointer-events-none fixed inset-x-0 z-20 mx-auto flex w-full max-w-[390px] justify-center px-5 ${
+        ovanforFab ? "bottom-40" : "bottom-24"
+      }`}
     >
       {kvitto && <KvittoRuta key={kvitto.id} kvitto={kvitto} />}
     </div>
