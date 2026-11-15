@@ -148,8 +148,8 @@ export default function OnboardingSorteringPage() {
 
   const STEG = [
     { klar: stegKlart >= 1, text: `Läst ${antalRader} ${antalRader === 1 ? "rad" : "rader"}` },
-    { klar: stegKlart >= 2, text: `Hittat rum för ${antalTraffar} av ${antalSaker}` },
-    { klar: stegKlart >= 3, text: "Sätter ordning efter prioritet" },
+    { klar: stegKlart >= 2, text: `Rum för ${antalTraffar} av ${antalSaker}` },
+    { klar: stegKlart >= 3, text: "Sorterat efter hur bråttom det är" },
   ];
 
   if (!harText) {
@@ -193,10 +193,6 @@ export default function OnboardingSorteringPage() {
             <h1 className="font-fraunces text-2xl leading-[1.25] text-bakgrund">
               Sorterar {antalSaker} {antalSaker === 1 ? "sak" : "saker"} …
             </h1>
-            <p className="max-w-[15em] text-sm leading-relaxed text-gron-ljus">
-              Vi läser texten, gissar rum och lägger dem i en rimlig ordning. Du får bekräfta varje
-              sak sen.
-            </p>
           </div>
 
           {/* Indikator för väntan på svaret: rörlig stapel (statisk vid reducerad rörelse) och

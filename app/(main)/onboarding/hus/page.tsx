@@ -51,15 +51,11 @@ export default function OnboardingHusPage() {
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
         Steg 1 av 4
       </div>
-      <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
+      <h1 className="mb-6 font-fraunces text-[26px] leading-[1.2] text-mork">
         Vad är det
         <br />
         för hus?
       </h1>
-      <p className="mb-6 text-sm leading-relaxed text-text-svag">
-        Tre frågor. De avgör vad vi kan gissa om resten.
-      </p>
-
       <fieldset className="mb-6">
         <legend className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
           Bostadstyp
@@ -152,9 +148,6 @@ export default function OnboardingHusPage() {
         Klimatzon
       </div>
       <Papper>
-        <p className="mb-3 text-[12.5px] leading-normal text-text">
-          Vilken zon ligger huset i? Zonerna är breddgradsband — norr är kallast.
-        </p>
         <fieldset>
           <legend className="sr-only">Klimatzon</legend>
           <div className="flex flex-col gap-1">

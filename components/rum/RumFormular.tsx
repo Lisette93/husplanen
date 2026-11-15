@@ -37,7 +37,6 @@ export function RumFormular({ varde, onAndra }: RumFormularProps) {
     <div className="flex flex-col gap-[22px]">
       <TextField
         label="Namn"
-        hint="Kalla det vad ni kallar det hemma."
         value={varde.namn}
         onChange={(event) => onAndra({ namn: event.target.value })}
       />

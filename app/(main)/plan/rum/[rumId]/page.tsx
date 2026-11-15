@@ -244,11 +244,10 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
           {gammalFakta && (
             <Rost className="mb-4">
               <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-streckad">
-                Husplanen noterar
+                Värt att se över
               </div>
               <p className="mb-3 text-[13px] leading-normal text-gron-ljus">
-                {gammalFakta.nyckel} är den enda uppgiften som är äldre än fem år. Värd en titt innan
-                nästa säsong.
+                {gammalFakta.nyckel} är äldre än fem år.
               </p>
               {tillagdAtgard ? (
                 <Link

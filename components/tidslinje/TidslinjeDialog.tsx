@@ -69,10 +69,6 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           Klart · {formateraDagOchManad(new Date())}
         </span>
       </div>
-      <p className="mb-4 text-[13.5px] leading-normal text-text">
-        Om du fyller i det nu har ni det kvar när garantin ska användas — eller när huset ska säljas.
-      </p>
-
       <label htmlFor={`${faltId}-kostnad`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vad kostade det?
       </label>
@@ -137,7 +133,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           Spara i Tidslinjen
         </Beslut>
         <button onClick={hoppaOver} className="min-h-[44px] text-[13.5px] text-text-svag">
-          Hoppa över — bara markera klart
+          Hoppa över
         </button>
       </div>
     </Dialog>

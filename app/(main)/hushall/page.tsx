@@ -20,7 +20,7 @@ export default function HushallPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-5 flex items-center gap-3">
         <button
           onClick={tillbaka}
           aria-label="Tillbaka"
@@ -30,9 +30,6 @@ export default function HushallPage() {
         </button>
         <h1 className="font-fraunces text-[22px] text-mork">Hushållet</h1>
       </div>
-      <p className="mb-5 text-[13.5px] leading-normal text-text-svag">
-        Alla kan lägga till, ändra och bocka av. Här ser ni vem som gör vad just nu.
-      </p>
 
       <ul className="flex flex-col gap-2">
         {getPersoner().map((person) => {

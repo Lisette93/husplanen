@@ -90,9 +90,6 @@ function NyTidslinjepostFormular() {
           Spara
         </button>
       </div>
-      <p className="mb-5 text-[13.5px] leading-normal text-text-svag">
-        För något som redan hänt huset — vare sig ni gjorde det eller inte.
-      </p>
 
       <fieldset className="mb-5">
         <legend className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
@@ -101,8 +98,8 @@ function NyTidslinjepostFormular() {
         <div className="flex flex-col gap-2">
           {(
             [
-              { value: "atgard", titel: "Något ni gjorde", beskrivning: "Kostnad, leverantör och garanti går att fylla i." },
-              { value: "handelse", titel: "Något som hände huset", beskrivning: "Storm, kommunen, en granne. Bara datum och vad." },
+              { value: "atgard", titel: "Något ni gjorde", beskrivning: "" },
+              { value: "handelse", titel: "Något som hände huset", beskrivning: "T.ex. en storm eller en vattenläcka." },
             ] as const
           ).map((alt) => {
             const vald = typ === alt.value;
@@ -129,9 +126,11 @@ function NyTidslinjepostFormular() {
                 </span>
                 <span>
                   <span className="block text-[14.5px] font-medium text-mork">{alt.titel}</span>
-                  <span className="mt-0.5 block text-xs leading-normal text-text-svag">
-                    {alt.beskrivning}
-                  </span>
+                  {alt.beskrivning && (
+                    <span className="mt-0.5 block text-xs leading-normal text-text-svag">
+                      {alt.beskrivning}
+                    </span>
+                  )}
                 </span>
               </label>
             );
@@ -196,7 +195,7 @@ function NyTidslinjepostFormular() {
           )}
         </div>
       </div>
-      <p className="mb-3.5 text-xs text-text-svag">Bara månad räcker. Ingen minns dagen.</p>
+      <p className="mb-3.5 text-xs text-text-svag">Månad räcker.</p>
 
       {typ === "atgard" && (
         <>

@@ -114,7 +114,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
                 {blockerandeAtgarder.length} {blockerandeAtgarder.length === 1 ? "åtgärd" : "åtgärder"}
               </strong>{" "}
               och <strong className="text-mork">{antalTidslinjeposter} poster i Tidslinjen</strong>. Flytta
-              åtgärden till ett annat rum först — historiken följer med dit.
+              till ett annat rum först. Historiken följer med.
             </p>
 
             {blockerandeAtgarder.map((a) => (
@@ -204,12 +204,7 @@ export default function RedigeraRumPage({ params }: PageProps<"/plan/rum/[rumId]
         title={`Ta bort ${rummet.namn}?`}
         initialFocusRef={behallKnappRef}
       >
-        <p className="mb-1.5 text-[13.5px] leading-normal text-text">
-          Rummet försvinner ur listan och ur Rum-fliken. Det går inte att ångra.
-        </p>
-        <p className="mb-4.5 text-[13px] leading-normal text-text-svag">
-          Inga åtgärder och inga poster i Tidslinjen är kopplade till det, så inget annat påverkas.
-        </p>
+        <p className="mb-4.5 text-[13.5px] leading-normal text-text">Det går inte att ångra.</p>
         <div className="flex flex-col gap-2">
           <button
             onClick={taBortOchGaTillbaka}

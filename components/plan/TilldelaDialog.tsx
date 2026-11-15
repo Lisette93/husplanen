@@ -26,7 +26,7 @@ function knapptext(antal: number): string {
 /** Skärm 12 — de invalda personernas namn, inte "han/hon", så förklaringen inte gissar kön. */
 function forklaringstext(namn: string[]): string {
   if (namn.length === 0) {
-    return "Ingen är tilldelad. Åtgärden ligger kvar bekräftad, redo att tilldelas senare.";
+    return "Ingen är tilldelad.";
   }
   if (namn.length === 1) {
     return `${namn[0]} gör den.`;

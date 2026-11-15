@@ -50,9 +50,9 @@ export default function OnboardingDumpPage() {
             Steg 4 av 4
           </div>
           <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-            Är det något du
+            Vad behöver göras
             <br />
-            redan vet?
+            i huset?
           </h1>
         </>
       ) : (
@@ -63,7 +63,7 @@ export default function OnboardingDumpPage() {
         </h1>
       )}
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Skriv av dig. En sak per rad, slarvigt går bra — vi sorterar och frågar om resten sen.
+        Skriv allt du kommer på, en sak per rad. Du går igenom det efteråt.
       </p>
 
       <label htmlFor="dumptext" className="sr-only">
@@ -80,7 +80,7 @@ export default function OnboardingDumpPage() {
 
       <div className="mb-5 flex items-center gap-2">
         <span className="flex-1 text-xs text-text-svag">
-          {antal} {antal === 1 ? "sak" : "saker"} · vi hittar rum och ordning åt dig
+          {antal} {antal === 1 ? "sak" : "saker"}
         </span>
         {/* // DOLD till efter användartest — röstinmatning finns inte än (QA-36).
         <span className="min-h-[44px] py-3 text-[13px] font-medium text-terra">Prata in istället</span>
@@ -121,7 +121,7 @@ export default function OnboardingDumpPage() {
             }}
             className="min-h-[44px] text-[13px] text-text-svag"
           >
-            Jag börjar tomt
+            Hoppa över
           </button>
         ) : (
           <button type="button" onClick={tillbaka} className="min-h-[44px] text-[13px] text-text-svag">

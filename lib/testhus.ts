@@ -48,7 +48,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     atgard({
       id: "testhus-brandvarnare",
       rubrik: "Byta batteri i brandvarnaren",
-      motivering: "Den piper kort ibland — batteriet håller på att ta slut, och utan det skyddar den inte.",
+      motivering: "Batteriet håller på att ta slut.",
       rumId: "testhus-hall",
       prioritet: "Gör snart",
       insats: "Liten insats",
@@ -101,7 +101,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     atgard({
       id: "testhus-tvattmaskin",
       rubrik: "Byta tilloppsslang till tvättmaskinen",
-      motivering: "Slangen är över tio år gammal. Gamla slangar kan spricka och ge vattenskador.",
+      motivering: "Gamla slangar kan spricka och ge vattenskador.",
       rumId: "testhus-tvattstuga",
       prioritet: "Kan vänta",
       insats: "Liten insats",
@@ -113,7 +113,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     atgard({
       id: "testhus-koksflakt",
       rubrik: "Serva köksfläkten",
-      motivering: "Fläkten drar sämre än den ska. Fettfiltren behöver rengöras och kolfiltret bytas.",
+      motivering: "Filtren är igensatta och fläkten drar sämre.",
       rumId: "testhus-kok",
       prioritet: "Kan vänta",
       insats: "Medel insats",
@@ -152,7 +152,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     atgard({
       id: "testhus-staket",
       rubrik: "Måla om staketet",
-      motivering: "Färgen flagnar på solsidan. Inte bråttom, men träet håller längre om det målas inom ett par år.",
+      motivering: "Färgen flagnar, och träet håller längre om det målas.",
       rumId: "testhus-tradgard",
       prioritet: "Kan vänta",
       insats: "Stor insats",

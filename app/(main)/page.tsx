@@ -106,18 +106,13 @@ function Hem() {
 
       {forsta ? (
         <>
-          <div className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
-            Ditt just nu
-          </div>
           <h1 className="mb-2 font-fraunces text-[25px] leading-tight text-mork">
-            {mina.length === 1 ? "En sak ligger" : `${mina.length} saker ligger`}
-            <br />
-            på dig, {viewer.namn}.
+            {mina.length === 1 ? "En sak är din" : `${mina.length} saker är dina`}, {viewer.namn}.
           </h1>
           <p className="mb-5 text-sm leading-relaxed text-text-svag">
             {mina.some((a) => a.prioritet === "Gör snart")
-              ? "Inget är akut, men ta det som brådskar först."
-              : "Ingen av dem är akut. Ta dem när du har en förmiddag."}
+              ? "Börja med det som brådskar."
+              : "Inget av det är bråttom."}
           </p>
 
           <Papper className="mb-2">
@@ -166,12 +161,6 @@ function Hem() {
             );
           })}
 
-          <div className="mt-2 flex items-start gap-2.5 rounded-beslut border-[1.5px] border-dashed border-streckad p-[14px]">
-            <p className="text-[12.5px] leading-normal text-text">
-              Allt du lägger till hamnar i <strong className="text-mork">Plan</strong>. Där kan ni båda ändra
-              och välja vem som gör vad.
-            </p>
-          </div>
         </>
       ) : hushalletsViktigaste.length > 0 ? (
         <>
@@ -221,12 +210,13 @@ function Hem() {
         </>
       ) : (
         <>
-          <h1 className="mb-2 font-fraunces text-[25px] leading-tight text-mork">
-            Inget ligger på dig just nu, {viewer.namn}.
-          </h1>
-          <p className="text-sm leading-relaxed text-text-svag">
-            Inget här än. Lägg till något så hamnar det i Plan.
-          </p>
+          <h1 className="mb-1 font-fraunces text-[25px] leading-tight text-mork">Planen är tom.</h1>
+          <Link
+            href="/onboarding/dump"
+            className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
+          >
+            Lägg till →
+          </Link>
         </>
       )}
 

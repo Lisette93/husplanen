@@ -74,8 +74,8 @@ export default function OnboardingRumPage() {
         har du?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Vi har kryssat av det som är vanligt i {BOSTADSTYP_LABEL[bostadstyp]} från{" "}
-        {husetsAlder(husProfil)}. Rätta oss.
+        Vanligt i {BOSTADSTYP_LABEL[bostadstyp]} från {husetsAlder(husProfil)}. Ändra det som inte
+        stämmer.
       </p>
 
       <fieldset className="mb-3">
@@ -123,10 +123,6 @@ export default function OnboardingRumPage() {
         <span className="text-lg text-terra">+</span>
         <span className="text-[13.5px] font-medium text-terra">Lägg till eget rum</span>
       </button>
-      <p className="mb-2 text-xs leading-normal text-text-svag">
-        Har du en snickarbod, en altan eller ett växthus — lägg till det. Det blir ett rum som alla
-        andra.
-      </p>
 
       <div className="mt-auto pt-4">
         <Beslut

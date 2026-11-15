@@ -160,7 +160,7 @@ export default function TidslinjePage() {
         <div className="mb-5 rounded-beslut border-[1.5px] border-dashed border-streckad p-[14px]">
           <p className="mb-1 text-sm font-medium text-mork">Inget i historiken än.</p>
           <p className="text-[13px] leading-normal text-text-svag">
-            Lägg till något ni har gjort med huset med plusknappen, eller markera en åtgärd klar i Plan.
+            Det ni markerar klart hamnar här.
           </p>
         </div>
       ) : (

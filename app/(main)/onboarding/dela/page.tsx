@@ -7,12 +7,12 @@ import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type Delning } from "@/components/onboarding/OnboardingContext";
 import { cn } from "@/lib/cn";
 
-const ALTERNATIV: { value: Delning; titel: string; beskrivning: string }[] = [
-  { value: "ensam", titel: "Bara jag", beskrivning: "Ingen tilldelning, inga notiser till någon annan." },
+const ALTERNATIV: { value: Delning; titel: string; beskrivning?: string }[] = [
+  { value: "ensam", titel: "Bara jag" },
   {
     value: "flera",
     titel: "Vi är flera",
-    beskrivning: "Ni delar planen. Alla kan lägga till, ändra och bocka av, och ni ser vem som gör vad.",
+    beskrivning: "Ni delar planen och ser vem som gör vad.",
   },
 ];
 
@@ -35,15 +35,11 @@ export default function OnboardingDelaPage() {
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
         Steg 3 av 4
       </div>
-      <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
+      <h1 className="mb-5 font-fraunces text-[26px] leading-[1.2] text-mork">
         Bor ni
         <br />
         flera här?
       </h1>
-      <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Det avgör om planen är din egen eller något ni håller ihop.
-      </p>
-
       <fieldset className="mb-1">
         <legend className="sr-only">Bor ni flera här?</legend>
         <div className="flex flex-col gap-2">
@@ -75,9 +71,11 @@ export default function OnboardingDelaPage() {
                 </span>
                 <span>
                   <span className="mb-0.5 block text-[15px] font-medium text-mork">{alt.titel}</span>
-                  <span className="block text-[12.5px] leading-normal text-text-svag">
-                    {alt.beskrivning}
-                  </span>
+                  {alt.beskrivning && (
+                    <span className="block text-[12.5px] leading-normal text-text-svag">
+                      {alt.beskrivning}
+                    </span>
+                  )}
                 </span>
               </label>
             );
@@ -119,7 +117,7 @@ export default function OnboardingDelaPage() {
                 + Lägg till en till
               </button>
               <p className="text-xs text-text-svag">
-                De syns i Hushåll och går att tilldela. Att bjuda in dem till appen kommer senare.
+                De kan få uppgifter.
               </p>
             </fieldset>
           )}

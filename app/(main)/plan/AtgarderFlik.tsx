@@ -172,19 +172,13 @@ export function AtgarderFlik() {
         </div>
         <h2 className="font-fraunces text-2xl leading-[1.25] text-mork">
           Planen är tom.
-          <br />
-          Det är helt okej.
         </h2>
-        <p className="text-sm leading-relaxed text-text-svag">
-          Släng in det första du kommer på — en droppande kran, en tanke om taket. Vi föreslår rum
-          och ordning, du bekräftar.
-        </p>
         <div className="flex flex-col gap-2">
           <Link
             href="/onboarding/dump"
             className="flex min-h-[52px] items-center justify-center rounded-beslut bg-gron text-[15px] font-medium text-bakgrund"
           >
-            Dumpa något →
+            Lägg till →
           </Link>
           {/* // DOLD till efter användartest — förslag utifrån hustyp finns inte än (QA-12).
           <button className="min-h-[48px] rounded-beslut border-[1.5px] border-streckad text-sm text-text">
@@ -198,12 +192,9 @@ export function AtgarderFlik() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
-        Alla rum
-      </div>
       <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder.</h2>
       <p className="mb-5 text-[13px] text-text-svag">
-        {bekraftade.length} planerade · {foreslagna.length} väntar på dig
+        {bekraftade.length} planerade · {foreslagna.length} förslag
       </p>
 
       {foreslagna.length > 0 && (
