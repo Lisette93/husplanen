@@ -84,8 +84,11 @@ export default function OnboardingSorteringPage() {
         })),
       );
     }
+    // QA-R8-02: utan förslag är inget "redo" — säg att det inte fanns något att sortera.
     const antal = `${sorteratForslag.length} förslag att gå igenom`;
-    visaKvitto(iOnboarding ? `Ditt hus är redo · ${antal}` : antal);
+    visaKvitto(
+      sorteratForslag.length === 0 ? "Inget att sortera" : iOnboarding ? `Ditt hus är redo · ${antal}` : antal,
+    );
     router.replace("/plan");
   }
 
