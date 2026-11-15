@@ -112,7 +112,9 @@ function Hem() {
           <p className="mb-5 text-sm leading-relaxed text-text-svag">
             {mina.some((a) => a.prioritet === "Gör snart")
               ? "Börja med det som brådskar."
-              : "Inget av det är bråttom."}
+              : mina.length === 1
+                ? "Det är inte bråttom."
+                : "Inget av det är bråttom."}
           </p>
 
           <Papper className="mb-2">
