@@ -3,6 +3,7 @@ import { ConditionalBottomNav } from "@/components/nav/ConditionalBottomNav";
 import { FokusVidSkarmbyte } from "@/components/a11y/FokusVidSkarmbyte";
 import { AppHistorik } from "@/components/nav/AppHistorik";
 import { AterstallVidReset } from "@/components/nav/AterstallVidReset";
+import { Kvitto } from "@/components/ui/Kvitto";
 import { RumDataProvider } from "@/lib/RumDataContext";
 
 export default function HuvudLayout({ children }: { children: ReactNode }) {
@@ -18,6 +19,7 @@ export default function HuvudLayout({ children }: { children: ReactNode }) {
           <AppHistorik />
           {children}
           <ConditionalBottomNav />
+          <Kvitto />
         </RumDataProvider>
       </div>
     </div>

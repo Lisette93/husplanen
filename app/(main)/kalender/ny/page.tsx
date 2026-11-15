@@ -4,8 +4,9 @@ import { useId, useState } from "react";
 import { useTillbaka } from "@/components/nav/AppHistorik";
 import { TextField } from "@/components/ui/TextField";
 import { RadioRow } from "@/components/ui/RadioRow";
-import { getPersoner } from "@/lib/data";
-import { idag, veckodagFor, VECKODAGAR } from "@/lib/kalender";
+import { formateraTidslinjedatum, getPersoner } from "@/lib/data";
+import { idag, plusDagar, tillfallen, veckodagFor, VECKODAGAR } from "@/lib/kalender";
+import { visaKvitto } from "@/lib/kvitto";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Upprepning } from "@/lib/types";
 
@@ -43,13 +44,21 @@ export default function NySysslaPage() {
 
   function spara() {
     if (!giltig) return;
-    skapaSyssla({
+    const ny = {
       titel: titel.trim(),
       upprepning,
       ...(manatlig ? { dagIManaden } : { veckodag }),
       startDatum,
       personId: personId || null,
-    });
+    };
+    skapaSyssla(ny);
+    // Första tillfället inom två månader (en månadssyssla kan ligga nästan en månad bort).
+    const forsta = tillfallen({ ...ny, id: "", avbockade: [] }, startDatum, plusDagar(startDatum, 62))[0];
+    const nar =
+      forsta === startDatum
+        ? "idag"
+        : forsta && `${VECKODAGAR[veckodagFor(forsta) - 1]} ${formateraTidslinjedatum(forsta)}`;
+    visaKvitto(nar ? `Sysslan är skapad · första gången ${nar}` : "Sysslan är skapad");
     // Tillbaka dit man kom ifrån (QA-16), inte push, så formuläret inte ligger kvar i historiken.
     tillbaka();
   }

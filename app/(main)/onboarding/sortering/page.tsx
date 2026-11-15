@@ -14,6 +14,7 @@ import {
 } from "@/lib/parseDump";
 import { getAktuellPerson } from "@/lib/data";
 import { arOnboardingKlar } from "@/lib/onboarding";
+import { visaKvitto } from "@/lib/kvitto";
 
 /**
  * Skärm 4 — stegen speglar riktiga skeenden i det faktiska anropet
@@ -83,6 +84,8 @@ export default function OnboardingSorteringPage() {
         })),
       );
     }
+    const antal = `${sorteratForslag.length} förslag att gå igenom`;
+    visaKvitto(iOnboarding ? `Ditt hus är redo · ${antal}` : antal);
     router.replace("/plan");
   }
 

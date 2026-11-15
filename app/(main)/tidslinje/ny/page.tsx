@@ -7,6 +7,7 @@ import { useTillbaka } from "@/components/nav/AppHistorik";
 import { Beslut } from "@/components/ui/Beslut";
 import { getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
+import { visaKvitto } from "@/lib/kvitto";
 
 type Posttyp = "atgard" | "handelse";
 
@@ -70,6 +71,7 @@ function NyTidslinjepostFormular() {
         kalla: "manuell",
       });
     }
+    visaKvitto("Sparat i Tidslinjen");
     // Spara/Avbryt går tillbaka dit man kom ifrån (QA-16) — inte push/replace, som lämnar
     // formuläret eller en dubblett av föregående sida kvar i historiken.
     tillbaka();

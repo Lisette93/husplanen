@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
 import { formateraDagOchManad, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
+import { visaKvitto } from "@/lib/kvitto";
 import type { Atgard } from "@/lib/types";
 
 type TidslinjeDialogProps = {
@@ -50,11 +51,13 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
       kalla: "uppgift",
       atgardId: atgard.id,
     });
+    visaKvitto("Klart · sparat i Tidslinjen");
     nollstall();
     onClose();
   }
 
   function hoppaOver() {
+    visaKvitto("Markerad som klar");
     nollstall();
     onClose();
   }
