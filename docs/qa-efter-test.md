@@ -38,6 +38,8 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R6-10 | Uppgiftsdetalj, Ändra | Q | När?-datumet visas utan år och utan markering när det har passerat. Fältet saknar `min`, och ett passerat datum försvinner utan förklaring ur Kalender. | 1 | Visa året när det inte är i år och markera "passerat", eller sätt `min` till idag. |
 | QA-R6-11 | Hem | T | Skärmläsaren läser upp avatarens initial i förslagslänken: "Förslag: L Laga läckan …". Det är inte kontrollerat om Plans kompakta rad gör likadant. | 0 | `aria-hidden` på Avatar, eller "Förslag från Lisa:". |
 | QA-R6-12 | /kalender/ny | T | Enter i titelfältet sparar inte, eftersom det inte finns något `<form>`. Samma sak som QA-R5-08. | 0 | Använd `<form onSubmit>`. |
+| QA-R7-02 | Plan / Rum | Q | Ett rum som bara har ett förslag från appen visar "Inget planerat" bredvid "1 åtgärd", eftersom `beraknaRumSekundartext` bara hanterar förslag från personer (`lib/data.ts`). Syns på Fasad i /testhus. | 1 | Visa förslag från appen också, t.ex. "Tömma utekranen före frosten · förslag". |
+| QA-R7-03 | /testhus | Q | `?namn=` sparas exakt som det skrivs ("örjan"), och två personer kan få samma namn. | 0 | Ingen åtgärd så länge bara testledaren skriver adressen. |
 | QA-R4-05 | /aterstall i installerad PWA | Q | En installerad app har inget adressfält, så /aterstall går inte att skriva in. På iOS har en app på hemskärmen dessutom egen lagring, skild från Safari. | 0 | Kör användartesterna i en webbläsarflik, eller avinstallera och installera om mellan testpersonerna. |
 
 ## Inte testat
