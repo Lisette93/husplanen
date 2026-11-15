@@ -1,0 +1,76 @@
+[
+  {
+    "dump": "kort",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "korning": 1,
+    "ms": 6275,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2569,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 726,
+      "output_tokens_details": {
+        "thinking_tokens": 419
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 3,
+    "kontroll": [
+      {
+        "uppgift": "Kranen droppar",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "kok",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Byta ventilationsfilter",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tvattstuga",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Byt packning i kranen",
+        "rumId": "kok",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "En droppande kran slösar vatten och kan ge fukt under diskbänken."
+      },
+      {
+        "rubrik": "Måla om staketet",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Staketet fungerar redan, så målningen kan vänta tills du hinner med den."
+      },
+      {
+        "rubrik": "Byt filter i ventilationen",
+        "rumId": "tvattstuga",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "15 min",
+        "motivering": "Ett rent filter ger bättre luft och gör att ventilationen går bättre."
+      }
+    ]
+  }
+]

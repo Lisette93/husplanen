@@ -1,0 +1,106 @@
+[
+  {
+    "dump": "lång",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "korning": 1,
+    "ms": 5722,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 2697,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1131,
+      "output_tokens_details": {
+        "thinking_tokens": 594
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 5,
+    "kontroll": [
+      {
+        "uppgift": "Takläcka",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Dränering/fukt",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Stuprör",
+        "vantat": "Gör snart",
+        "fick": "Gör snart",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Kan vänta",
+        "fick": "Kan vänta",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Laga läckan vid skorstenen",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten som tränger in vid skorstenen kan snabbt ge skador i övervåningen och isoleringen."
+      },
+      {
+        "rubrik": "Åtgärda dräneringen på baksidan",
+        "rumId": "dranering",
+        "prioritet": "Gör snart",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Fukt i källaren efter regn visar att vattnet inte leds bort från huset."
+      },
+      {
+        "rubrik": "Fäst lossnat stuprör vid garaget",
+        "rumId": "tak",
+        "prioritet": "Gör snart",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Vattnet som rinner mot grunden kan ge fukt in i källaren."
+      },
+      {
+        "rubrik": "Måla om staketet mot grannen",
+        "rumId": "tradgard",
+        "prioritet": "Kan vänta",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En helg",
+        "motivering": "Staketet fungerar som det ska, så målningen kan vänta tills det passar."
+      },
+      {
+        "rubrik": "Undersök diskmaskinens höga ljud",
+        "rumId": "kok",
+        "prioritet": "Kan vänta",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Maskinen diskar fortfarande, så bullret är irriterande men inget akut."
+      }
+    ]
+  }
+]
