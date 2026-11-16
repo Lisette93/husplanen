@@ -48,6 +48,8 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R8-06 | Hem | Q | "En sak är din, Eva." följs av "Inget av det är bråttom." när saken kan vänta. `app/(main)/page.tsx` | 1 | Skilj på en och flera, t.ex. "Den är inte bråttom." |
 | QA-R8-07 | /demo | Q | Fyra strukna texter finns kvar i komponentkatalogen, som inte länkas från appen. `app/demo/page.tsx` | 0 | Uppdatera katalogen om den ska spegla de aktuella texterna. |
 | QA-R8-08 | Ändra rum, borttagning blockerad | Q | "Flytta till ett annat rum först." saknar objekt, så det framgår inte vad som ska flyttas. `plan/rum/[rumId]/redigera/page.tsx` | 1 | "Flytta dem till ett annat rum först." |
+| QA-R9-01 | Kalender | Q | I 320×568, scrollat längst ner, täcker bekräftelsen (som nu ligger på `bottom-40` ovanför FAB:en) upp till cirka 50 px av sista raden i agendan i 6 s. Raden går att klicka i mitten, och rutan går att stänga. `components/ui/Kvitto.tsx`, `app/(main)/kalender/page.tsx` (`pb-28`) | 1 | Mer utfyllnad längst ner på `main` på sidor med FAB, t.ex. `pb-44`. |
+| QA-R9-02 | Hem | Q | En enda tilldelad sak som brådskar ger "En sak är din, Sara." följt av "Börja med det som brådskar.", fast det inte finns något annat att börja med. `app/(main)/page.tsx` | 1 | Skilj på en och flera även här, t.ex. "Den är bra att ta snart." |
 | QA-R4-05 | /aterstall i installerad PWA | Q | En installerad app har inget adressfält, så /aterstall går inte att skriva in. På iOS har en app på hemskärmen dessutom egen lagring, skild från Safari. | 0 | Kör användartesterna i en webbläsarflik, eller avinstallera och installera om mellan testpersonerna. |
 
 ## Inte testat
