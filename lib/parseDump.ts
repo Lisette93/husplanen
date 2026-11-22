@@ -49,6 +49,13 @@ export async function sorteraDumptext(text: string, rum: RumForSortering[]): Pro
   return data.forslag as DumpForslag[];
 }
 
+const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
+
+/** Sorteringsordning: det som brådskar först. */
+export function efterPrioritet(a: DumpForslag, b: DumpForslag): number {
+  return PRIORITETSVIKT[a.prioritet] - PRIORITETSVIKT[b.prioritet];
+}
+
 /** "1 sak" / "3 saker". */
 export function antalSaker(antal: number): string {
   return `${antal} ${antal === 1 ? "sak" : "saker"}`;

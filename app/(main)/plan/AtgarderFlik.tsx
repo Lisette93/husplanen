@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
+import { LaggTill } from "@/components/plan/LaggTill";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
@@ -78,12 +79,9 @@ export function AtgarderFlik() {
           Planen är tom.
         </h2>
         <div className="flex flex-col gap-2">
-          <Link
-            href="/onboarding/dump"
-            className="flex min-h-[52px] items-center justify-center rounded-beslut bg-gron text-[15px] font-medium text-bakgrund"
-          >
+          <LaggTill className="flex min-h-[52px] items-center justify-center rounded-beslut bg-gron text-[15px] font-medium text-bakgrund">
             Lägg till →
-          </Link>
+          </LaggTill>
           {/* // DOLD till efter användartest — förslag utifrån hustyp finns inte än (QA-12).
           <button className="min-h-[48px] rounded-beslut border-[1.5px] border-streckad text-sm text-text">
             Se vad som är vanligt i din villa

@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
-import { useTillbaka } from "@/components/nav/AppHistorik";
-import { getHus } from "@/lib/data";
 import { husetsAlder } from "@/lib/hemStore";
 import { arOnboardingKlar } from "@/lib/onboarding";
 import { uppskattaAntal } from "@/lib/parseDump";
@@ -21,17 +19,19 @@ const BOSTADSTYP_LABEL: Record<string, string> = {
 };
 
 /**
- * Skärm 3 — onboardingens steg 4. Samma skärm är "+ Lägg till" i Plan när
- * onboardingen redan är klar: då utan steg, med Avbryt i stället för "Jag börjar
- * tomt", och förslagen läggs till i det befintliga hushållet.
+ * Skärm 3 — onboardingens steg 4. Finns bara i onboardingen: "Lägg till" i Plan
+ * och på Hem är snabbpanelen (components/plan/LaggTill.tsx). Är onboardingen
+ * redan klar, t.ex. vid bakåt från Plan, går sidan vidare till Plan.
  */
 export default function OnboardingDumpPage() {
   const router = useRouter();
-  const tillbaka = useTillbaka("/plan");
   const sparaHushall = useSparaHushall();
-  const { dumptext, setDumptext, husProfil: onboardingensHus } = useOnboarding();
+  const { dumptext, setDumptext, husProfil } = useOnboarding();
+  // Läses en gång: "Hoppa över" gör onboardingen klar innan sidan lämnas.
   const [iOnboarding] = useState(() => !arOnboardingKlar());
-  const husProfil = iOnboarding ? onboardingensHus : getHus();
+  useEffect(() => {
+    if (!iOnboarding) router.replace("/plan");
+  }, [iOnboarding, router]);
 
   // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"
   // om allt står på en rad (en lång rad som radbryts är fortfarande en rad).
@@ -41,27 +41,19 @@ export default function OnboardingDumpPage() {
     setDumptext(dumptext.trim().length > 0 ? `${dumptext.replace(/\n+$/, "")}\n${chip}` : chip);
   }
 
+  if (!iOnboarding) return <main className="flex flex-1 flex-col" />;
+
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      {iOnboarding ? (
-        <>
-          <Stegindikator aktivtSteg={4} className="mb-6" />
-          <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
-            Steg 4 av 4
-          </div>
-          <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-            Vad behöver göras
-            <br />
-            i huset?
-          </h1>
-        </>
-      ) : (
-        <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-          Vad behöver
-          <br />
-          göras?
-        </h1>
-      )}
+      <Stegindikator aktivtSteg={4} className="mb-6" />
+      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
+        Steg 4 av 4
+      </div>
+      <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
+        Vad behöver göras
+        <br />
+        i huset?
+      </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
         Skriv allt du kommer på, en sak per rad. Du går igenom det efteråt.
       </p>
@@ -112,22 +104,16 @@ export default function OnboardingDumpPage() {
         >
           Sortera mina {antal} {antal === 1 ? "sak" : "saker"} →
         </Beslut>
-        {iOnboarding ? (
-          <button
-            type="button"
-            onClick={() => {
-              sparaHushall();
-              router.push("/plan");
-            }}
-            className="min-h-[44px] text-[13px] text-text-svag"
-          >
-            Hoppa över
-          </button>
-        ) : (
-          <button type="button" onClick={tillbaka} className="min-h-[44px] text-[13px] text-text-svag">
-            Avbryt
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            sparaHushall();
+            router.push("/plan");
+          }}
+          className="min-h-[44px] text-[13px] text-text-svag"
+        >
+          Hoppa över
+        </button>
       </div>
     </main>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AtgarderFlik } from "./AtgarderFlik";
 import { RumFlik } from "./RumFlik";
+import { LaggTill } from "@/components/plan/LaggTill";
 import { useRumData } from "@/lib/RumDataContext";
 import { fliktangenter } from "@/lib/fliktangenter";
 
@@ -38,9 +39,7 @@ export default function PlanPage({ searchParams }: PageProps<"/plan">) {
       <header className="mb-4 flex items-center justify-between">
         <span className="font-fraunces text-sm text-text">Husplanen</span>
         {flik === "atgarder" ? (
-          <Link href="/onboarding/dump" className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
-            + Lägg till
-          </Link>
+          <LaggTill className="min-h-[44px] py-3 text-[13px] font-medium text-terra">+ Lägg till</LaggTill>
         ) : (
           <Link href="/plan/rum/ny" className="min-h-[44px] py-3 text-[13px] font-medium text-terra">
             + Lägg till rum

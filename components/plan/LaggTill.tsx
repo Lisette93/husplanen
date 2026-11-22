@@ -1,0 +1,106 @@
+"use client";
+
+import { useId, useRef, useState, type ReactNode } from "react";
+import { Dialog } from "@/components/ui/Dialog";
+import { Beslut } from "@/components/ui/Beslut";
+import { getAktuellPerson } from "@/lib/data";
+import { visaKvitto } from "@/lib/kvitto";
+import { DumpSorteringError, efterPrioritet, sorteraDumptext, tillagdaText } from "@/lib/parseDump";
+import { useRumData } from "@/lib/RumDataContext";
+
+/**
+ * "Lägg till" i Plan och på Hem: en knapp som öppnar en snabb panel nerifrån.
+ * Det som skrivs sorteras av samma modell som onboardingens dump och hamnar
+ * direkt i Plan; panelen stängs när sakerna är tillagda. Dumpsidan finns bara
+ * i onboardingen.
+ */
+export function LaggTill({ className, children }: { className?: string; children: ReactNode }) {
+  const [oppen, setOppen] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOppen(true)} className={className}>
+        {children}
+      </button>
+      {oppen && <Snabbpanel onClose={() => setOppen(false)} />}
+    </>
+  );
+}
+
+function Snabbpanel({ onClose }: { onClose: () => void }) {
+  const { rum, laggTillAtgarder } = useRumData();
+  const faltId = useId();
+  const [text, setText] = useState("");
+  const [sorterar, setSorterar] = useState(false);
+  const [fel, setFel] = useState<string | null>(null);
+  // Stängs panelen medan modellen arbetar läggs inget till.
+  const stangdRef = useRef(false);
+
+  function stang() {
+    stangdRef.current = true;
+    onClose();
+  }
+
+  async function laggTill() {
+    if (!text.trim() || sorterar) return;
+    setSorterar(true);
+    setFel(null);
+    try {
+      const forslag = await sorteraDumptext(text, rum.map((r) => ({ id: r.id, namn: r.namn })));
+      if (stangdRef.current) return;
+      const personId = getAktuellPerson().id;
+      laggTillAtgarder(
+        [...forslag].sort(efterPrioritet).map((f) => ({
+          rubrik: f.rubrik,
+          motivering: f.motivering,
+          rumId: f.rumId,
+          prioritet: f.prioritet,
+          insats: f.insats,
+          tidsuppskattning: f.tidsuppskattning,
+          avsandare: { typ: "person" as const, personId },
+        })),
+      );
+      visaKvitto(forslag.length === 0 ? "Inget att sortera" : tillagdaText(forslag.length));
+      onClose();
+    } catch (error) {
+      if (stangdRef.current) return;
+      setFel(error instanceof DumpSorteringError ? error.message : "Något gick fel. Försök igen.");
+      setSorterar(false);
+    }
+  }
+
+  const tom = text.trim().length === 0;
+
+  return (
+    <Dialog open onClose={stang} title="Vad behöver göras?">
+      <label htmlFor={faltId} className="sr-only">
+        Vad behöver göras?
+      </label>
+      <textarea
+        id={faltId}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        readOnly={sorterar}
+        placeholder="T.ex. byta packning i kranen"
+        rows={3}
+        className="mt-1 min-h-[96px] w-full resize-none rounded-beslut border-[1.5px] border-kontroll bg-papper p-3.5 text-sm leading-relaxed text-mork placeholder:text-text-svag focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+      />
+      {fel && (
+        <p role="alert" className="mt-3 text-[13px] leading-normal text-fara">
+          {fel}
+        </p>
+      )}
+      <Beslut
+        variant="primar"
+        className="mt-4 min-h-[52px] w-full text-[15px]"
+        disabled={tom || sorterar}
+        aria-busy={sorterar}
+        onClick={laggTill}
+      >
+        {sorterar ? "Sorterar …" : "Lägg till"}
+      </Beslut>
+      <button type="button" className="min-h-[44px] w-full text-[13px] text-text-svag" onClick={stang}>
+        Avbryt
+      </button>
+    </Dialog>
+  );
+}

@@ -11,6 +11,7 @@ import {
   tillagdaText,
   uppskattaAntal,
   DumpSorteringError,
+  efterPrioritet,
   type DumpForslag,
   type RumForSortering,
 } from "@/lib/parseDump";
@@ -30,16 +31,14 @@ const PACING = 450;
 /** Efter så här lång väntan förklarar skärmen att långa listor tar tid (en dump på 2000 tecken tar ~20 s). */
 const LANG_VANTAN_S = 8;
 
-const PRIORITETSVIKT: Record<DumpForslag["prioritet"], number> = { "Gör snart": 0, "Kan vänta": 1 };
-
 export default function OnboardingSorteringPage() {
   const router = useRouter();
   const { dumptext, rum: wizardRum } = useOnboarding();
   const { rum, laggTillAtgarder } = useRumData();
   const sparaHushall = useSparaHushall();
-  // Samma skärm används från Plan ("+ Lägg till") när onboardingen redan är klar —
-  // då läggs förslagen till i det befintliga hushållet. Läses en gång: under
-  // onboardingen blir den klar mitt i slutfor.
+  // Dumpen finns bara i onboardingen ("Lägg till" i Plan och på Hem är snabbpanelen,
+  // components/plan/LaggTill.tsx), men grenen för ett befintligt hushåll finns kvar
+  // ifall skärmen nås efteråt. Läses en gång: under onboardingen blir den klar mitt i slutfor.
   const [iOnboarding] = useState(() => !arOnboardingKlar());
   const [stegKlart, setStegKlart] = useState(0);
   const [forslag, setForslag] = useState<DumpForslag[] | null>(null);
@@ -118,10 +117,7 @@ export default function OnboardingSorteringPage() {
         setTimeout(() => !avbrutenRef.current && setStegKlart(3), PACING * 2);
         setTimeout(() => {
           if (avbrutenRef.current) return;
-          const sorterat = [...resultat].sort(
-            (a, b) => PRIORITETSVIKT[a.prioritet] - PRIORITETSVIKT[b.prioritet],
-          );
-          slutfor(sorterat);
+          slutfor([...resultat].sort(efterPrioritet));
         }, PACING * 3);
       })
       .catch((error: unknown) => {

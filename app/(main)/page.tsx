@@ -10,6 +10,7 @@ import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { SysslaRad } from "@/components/kalender/SysslaRad";
+import { LaggTill } from "@/components/plan/LaggTill";
 import { idag, tillfallen } from "@/lib/kalender";
 import { getPerson, getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
@@ -198,12 +199,9 @@ function Hem() {
       ) : (
         <>
           <h1 className="mb-1 font-fraunces text-[25px] leading-tight text-mork">Planen är tom.</h1>
-          <Link
-            href="/onboarding/dump"
-            className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
-          >
+          <LaggTill className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra">
             Lägg till →
-          </Link>
+          </LaggTill>
         </>
       )}
 
