@@ -55,7 +55,7 @@ export default function OnboardingDumpPage() {
         i huset?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Skriv allt du kommer på, en sak per rad. Du går igenom det efteråt.
+        Skriv allt du kommer på, en sak per rad. Du kan ändra efteråt.
       </p>
 
       <label htmlFor="dumptext" className="sr-only">
@@ -98,7 +98,7 @@ export default function OnboardingDumpPage() {
       <div className="mt-auto flex flex-col gap-2">
         <Beslut
           variant="primar"
-          className="w-full min-h-[52px] text-[15px]"
+          className="w-full min-h-[52px] text-[15px] disabled:opacity-40"
           disabled={antal === 0}
           onClick={() => router.push("/onboarding/sortering")}
         >

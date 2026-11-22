@@ -91,7 +91,8 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
       )}
       <Beslut
         variant="primar"
-        className="mt-4 min-h-[52px] w-full text-[15px]"
+        // Inaktiv och blek utan text; under sorteringen inaktiv men fullt läsbar.
+        className={`mt-4 min-h-[52px] w-full text-[15px] ${tom ? "opacity-40" : ""}`}
         disabled={tom || sorterar}
         aria-busy={sorterar}
         onClick={laggTill}
