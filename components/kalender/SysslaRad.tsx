@@ -17,18 +17,19 @@ const UPPREPNING_TEXT: Record<Upprepning, string> = {
  * sysslor på Hem. Varje tillfälle bockas av för sig; "klart" står i text, inte
  * bara som bock (BYGGREGLER: aldrig färg eller form som enda bärare).
  */
-export function SysslaRad({ syssla, datum }: { syssla: Syssla; datum: string }) {
+export function SysslaRad({ syssla, datum, utanRam = false }: { syssla: Syssla; datum: string; utanRam?: boolean }) {
   const { vaxlaTillfalle } = useRumData();
   const vem = syssla.personId ? getPerson(syssla.personId)?.namn : undefined;
   const klar = syssla.avbockade.includes(datum);
-  return (
-    <Fack className="mb-2 py-1">
-      <Checkbox
-        label={syssla.titel}
-        description={`${vem ?? "Ingen särskild"} · ${UPPREPNING_TEXT[syssla.upprepning]}${klar ? " · klart" : ""}`}
-        checked={klar}
-        onChange={() => vaxlaTillfalle(syssla.id, datum)}
-      />
-    </Fack>
+  const ruta = (
+    <Checkbox
+      label={syssla.titel}
+      description={`${vem ?? "Ingen särskild"} · ${UPPREPNING_TEXT[syssla.upprepning]}${klar ? " · klart" : ""}`}
+      checked={klar}
+      onChange={() => vaxlaTillfalle(syssla.id, datum)}
+    />
   );
+  // Hem visar dagens sysslor som en enkel lista, utan kortram.
+  if (utanRam) return <div className="py-1">{ruta}</div>;
+  return <Fack className="mb-2 py-1">{ruta}</Fack>;
 }

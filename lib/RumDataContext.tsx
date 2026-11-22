@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { hamta, hamtaPaServern, prenumerera, uppdatera, type HemData, type HusProfil } from "./hemStore";
+import { idag } from "./kalender";
 import type { Atgard, Avsandare, Insats, Person, Prioritet, Rum, RumsTyp, Syssla, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
@@ -144,7 +145,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
 
     function markeraAtgardKlar(atgardId: string) {
       setAtgarder((forra) =>
-        forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
+        forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar", klarDatum: idag() } : a)),
       );
     }
 

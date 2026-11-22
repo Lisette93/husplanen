@@ -3,34 +3,18 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Papper } from "@/components/ui/Papper";
-import { Fack } from "@/components/ui/Fack";
-import { Rost } from "@/components/ui/Rost";
-import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
+import { PrioritetPunkt } from "@/components/ui/Prioritet";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { SysslaRad } from "@/components/kalender/SysslaRad";
 import { LaggTill } from "@/components/plan/LaggTill";
 import { idag, tillfallen } from "@/lib/kalender";
-import { getPerson, getAktuellPerson, formateraDagOchManad } from "@/lib/data";
+import { getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { arOnboardingKlar } from "@/lib/onboarding";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
-
-/** Kortets överrad: vem som lade till åtgärden — samma avsändare som i Plan. */
-function avsandare(atgard: Atgard) {
-  if (atgard.avsandare.typ === "app") {
-    return { text: "Husplanen la till", initial: "H", farg: "#2C2416" };
-  }
-  const person = getPerson(atgard.avsandare.personId);
-  return {
-    text: `${person?.namn ?? "Någon"} la till`,
-    initial: person?.initial ?? "?",
-    farg: person?.avatarfarg ?? "#7A5E4C",
-  };
-}
 
 /** Värdet ändras bara av onboardingen och /aterstall, aldrig medan Hem visas. */
 const prenumereraInte = () => () => {};
@@ -50,12 +34,14 @@ export default function Home() {
 }
 
 /**
- * Skärm 16 — det som är tilldelat dig. Appen har ingen inloggning än; "du"
- * är den som gick igenom onboardingen (lib/data.ts, getAktuellPerson). Det finns ingen planerarroll: alla i hushållet kan bekräfta
- * och ändra i Plan, och tilldelning visar bara vem som gör vad.
+ * Skärm 16, variant C. Det som är tilldelat dig, annars hushållets viktigaste:
+ * den viktigaste som ett framlyft kort i prioritetens färg, de två nästa som
+ * rader. Appen har ingen inloggning än; "du" är den som gick igenom onboardingen
+ * (lib/data.ts, getAktuellPerson). Det finns ingen planerarroll: alla i
+ * hushållet kan ändra i Plan, och tilldelning visar bara vem som gör vad.
  */
 function Hem() {
-  const { atgarder, rum: allaRum, sysslor, markeraAtgardKlar, avtilldelaPerson } = useRumData();
+  const { atgarder, rum: allaRum, sysslor, markeraAtgardKlar } = useRumData();
   // QA-13: rummen slås upp i RumDataContext, så nya och omdöpta rum visas som de heter nu.
   const rumFor = (rumId: string) => allaRum.find((r) => r.id === rumId);
   const viewer = getAktuellPerson();
@@ -64,141 +50,87 @@ function Hem() {
   const viktigastForst = (a: Atgard, b: Atgard) =>
     PRIORITETSVIKT[a.prioritet] - PRIORITETSVIKT[b.prioritet] ||
     (a.skapadDatum < b.skapadDatum ? -1 : 1);
-  const mina = atgarder
-    .filter((a) => a.tilldeladePersonIds.includes(viewer.id) && a.tillstand !== "klar")
-    .sort(viktigastForst);
-  // När inget är tilldelat dig: hushållets tre viktigaste öppna.
-  const hushalletsViktigaste = atgarder
-    .filter((a) => a.tillstand !== "klar")
-    .sort(viktigastForst)
-    .slice(0, 3);
-  const [forsta, ...resten] = mina;
-  // Dagens tillfällen av de återkommande sysslorna, samma som Kalenders "Idag".
+  const oppna = atgarder.filter((a) => a.tillstand !== "klar").sort(viktigastForst);
+  const mina = oppna.filter((a) => a.tilldeladePersonIds.includes(viewer.id));
+  const [forsta, ...nasta] = mina.length > 0 ? mina : oppna;
+  // Framsteg för hela hushållet: klara den här kalendermånaden och alla öppna.
   const idagDatum = idag();
+  const klaraDennaManad = atgarder.filter(
+    (a) => a.tillstand === "klar" && a.klarDatum?.slice(0, 7) === idagDatum.slice(0, 7),
+  ).length;
+  // Dagens tillfällen av de återkommande sysslorna, samma som Kalenders "Idag".
   const sysslorIdag = sysslor.filter((s) => tillfallen(s, idagDatum, idagDatum).length > 0);
-  const forstaRum = forsta ? rumFor(forsta.rumId) : undefined;
-  const forstaAvsandare = forsta ? avsandare(forsta) : undefined;
+  const snart = forsta?.prioritet === "Gör snart";
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      {forsta && (
-        <Rost className="mb-5 flex gap-3">
-          <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={26} />
-          <div className="flex-1">
-            <p className="text-[13.5px] leading-normal text-bakgrund">
-              <strong>{forsta.rubrik}</strong> är din.
-            </p>
-            <p className="mt-0.5 text-xs text-streckad">
-              {forstaRum?.namn} ·{" "}
-              {forsta.prioritet === "Kan vänta" ? "ingen brådska den här veckan" : "bra att ta snart"}
-            </p>
-          </div>
-        </Rost>
-      )}
-
       <div className="mb-1 flex items-center justify-between">
-        <span className="font-fraunces text-[15px] text-mork">Husplanen</span>
+        <span className="text-xs font-medium text-terra">{formateraDagOchManad(new Date())}</span>
         {/* QA-09: avataren leder till Hushåll; 44px tryckyta runt 36px-cirkeln. */}
         <Link href="/hushall" aria-label="Hushåll" className="-m-1 flex h-11 w-11 items-center justify-center rounded-pill">
           <Avatar initial={viewer.initial} farg={viewer.avatarfarg} storlek={36} />
         </Link>
       </div>
-      <div className="mb-5 text-xs font-medium text-terra">{formateraDagOchManad(new Date())}</div>
+      <h1 className="mb-1 font-fraunces text-[28px] leading-tight text-mork">Hej {viewer.namn}</h1>
+      <p className="mb-5 text-[13px] text-text-svag">
+        {klaraDennaManad} klara den här månaden · {oppna.length} kvar
+      </p>
 
       {forsta ? (
         <>
-          <h1 className="mb-2 font-fraunces text-[25px] leading-tight text-mork">
-            {mina.length === 1 ? "En sak är din" : `${mina.length} saker är dina`}, {viewer.namn}.
-          </h1>
-          <p className="mb-5 text-sm leading-relaxed text-text-svag">
-            {mina.some((a) => a.prioritet === "Gör snart")
-              ? "Börja med det som brådskar."
-              : mina.length === 1
-                ? "Det är inte bråttom."
-                : "Inget av det är bråttom."}
-          </p>
-
-          <Papper className="mb-2">
-            <div className="mb-2 flex items-center gap-2">
-              <Avatar initial={forstaAvsandare!.initial} farg={forstaAvsandare!.farg} storlek={22} />
-              <span className="text-[11px] font-medium uppercase tracking-[1px] text-text-svag">
-                {forstaAvsandare!.text}
-              </span>
+          <section
+            aria-label="Viktigast just nu"
+            className={`mb-3 rounded-papper p-5 text-papper ${snart ? "bg-snart-kort" : "bg-gron"}`}
+          >
+            <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[1.5px]">
+              {forsta.prioritet} · {forsta.tidsuppskattning}
             </div>
-            <div className="mb-1.5 font-fraunces text-lg text-mork">{forsta.rubrik}</div>
-            <p className="mb-3 text-[13px] leading-normal text-text">
-              {forsta.tidsuppskattning} · {forsta.motivering}
-            </p>
-            <div className="flex gap-2">
-              <Beslut
-                variant="primar"
-                className="flex-1"
-                onClick={() => {
-                  markeraAtgardKlar(forsta.id);
-                  setTidslinjeDialogFor(forsta);
-                }}
-              >
-                Markera klar
-              </Beslut>
-              <Beslut variant="sekundar" onClick={() => avtilldelaPerson(forsta.id, viewer.id)}>
-                Inte jag
-              </Beslut>
-            </div>
-          </Papper>
-
-          {resten.map((atgard) => {
-            const rum = rumFor(atgard.rumId);
-            const gemensam = atgard.tilldeladePersonIds.length >= 2;
-            return (
-              <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
-                <Fack>
-                  <span className="flex-1">
-                    <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
-                    <span className="block text-xs text-text-svag">
-                      {rum?.namn} · {gemensam ? "ni gör den tillsammans" : "hos dig"}
-                    </span>
-                  </span>
-                  <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
-                </Fack>
+            <h2 className="mb-1.5 font-fraunces text-[21px] leading-snug">
+              <Link href={`/plan/${forsta.id}`} className="underline-offset-4 hover:underline">
+                {forsta.rubrik}
               </Link>
-            );
-          })}
+            </h2>
+            <p className="mb-4 text-[13.5px] leading-normal">{forsta.motivering}</p>
+            <button
+              type="button"
+              onClick={() => {
+                markeraAtgardKlar(forsta.id);
+                setTidslinjeDialogFor(forsta);
+              }}
+              className={`min-h-[44px] w-full rounded-beslut bg-papper px-4 text-sm font-medium outline-offset-2 outline-papper focus-visible:outline-[3px] ${
+                snart ? "text-snart-kort" : "text-gron"
+              }`}
+            >
+              Markera klar
+            </button>
+          </section>
 
-        </>
-      ) : hushalletsViktigaste.length > 0 ? (
-        <>
-          {/* Inget är tilldelat dig: hushållets tre viktigaste, utan förklarande text. */}
-          <h1 className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
-            Viktigast just nu
-          </h1>
-          {hushalletsViktigaste.map((atgard) => {
-            const innehall = (
-              <>
-                <span className="flex-1">
-                  <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
-                  <span className="block text-xs text-text-svag">
-                    {rumFor(atgard.rumId)?.namn} · {atgard.prioritet}
-                  </span>
+          {nasta.slice(0, 2).map((atgard) => (
+            <Link
+              key={atgard.id}
+              href={`/plan/${atgard.id}`}
+              className="flex min-h-[56px] items-center gap-3 border-b border-ram-ljus py-2.5"
+            >
+              <PrioritetPunkt prioritet={atgard.prioritet} />
+              <span className="flex-1">
+                <span className="block text-sm font-medium text-mork">{atgard.rubrik}</span>
+                <span className="block text-xs text-text-svag">
+                  {rumFor(atgard.rumId)?.namn} · {atgard.prioritet}
                 </span>
-                <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
-              </>
-            );
-            return (
-              <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
-                <Fack>{innehall}</Fack>
-              </Link>
-            );
-          })}
+              </span>
+              <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
+            </Link>
+          ))}
           <Link
             href="/plan"
-            className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
+            className="mt-1 flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
           >
             Hela planen →
           </Link>
         </>
       ) : (
         <>
-          <h1 className="mb-1 font-fraunces text-[25px] leading-tight text-mork">Planen är tom.</h1>
+          <h2 className="mb-1 font-fraunces text-[21px] leading-tight text-mork">Planen är tom.</h2>
           <LaggTill className="flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra">
             Lägg till →
           </LaggTill>
@@ -207,11 +139,11 @@ function Hem() {
 
       {sysslorIdag.length > 0 && (
         <section className="mt-6">
-          <h2 className="mb-2 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
+          <h2 className="mb-1 text-[10px] font-medium uppercase tracking-[1.5px] text-text-svag">
             Sysslor idag
           </h2>
           {sysslorIdag.map((s) => (
-            <SysslaRad key={s.id} syssla={s} datum={idagDatum} />
+            <SysslaRad key={s.id} syssla={s} datum={idagDatum} utanRam />
           ))}
         </section>
       )}
