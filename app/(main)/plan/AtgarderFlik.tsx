@@ -6,6 +6,7 @@ import { Papper } from "@/components/ui/Papper";
 import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { LaggTill } from "@/components/plan/LaggTill";
+import { PrioritetEtikett, PrioritetPunkt } from "@/components/ui/Prioritet";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
@@ -26,12 +27,15 @@ function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
   return (
     <Papper className="mb-2 flex items-center gap-1 border-none py-0 pr-1">
       <Link href={`/plan/${atgard.id}`} className="flex flex-1 items-start gap-3 py-[14px]">
-        <span className="mt-1.5 h-[9px] w-[9px] shrink-0 rounded-pill bg-terra" />
+        <PrioritetPunkt prioritet={atgard.prioritet} className="mt-1.5" />
         <span className="flex-1">
-          <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
-          <span className="flex items-center justify-between">
-            <span className="text-xs text-text-svag">
-              {atgard.prioritet} · {rum?.namn}
+          <span className="mb-1 block text-sm font-medium text-mork">{atgard.rubrik}</span>
+          <span className="flex items-center justify-between gap-2">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-svag">
+              <PrioritetEtikett prioritet={atgard.prioritet} />
+              <span>
+                {rum?.namn} · {atgard.tidsuppskattning}
+              </span>
             </span>
             {atgard.tilldeladePersonIds[0] && (
               <Avatar

@@ -23,6 +23,15 @@
   --color-fara: #7a1f16; /* destruktivt */
   --color-varning: #8a6410; /* avvikelse, försening */
 
+  /* Prioritet (skissboarden "Färgkoder för prioritet") — alltid med texten bredvid färgen. */
+  --color-snart-text: #9a4a24; /* på snart-yta: 5,5:1 */
+  --color-snart-yta: #f6e3d8;
+  --color-snart-punkt: #c4673a;
+  --color-snart-kort: #a9532b; /* framlyft kort, text papper: 5,5:1 */
+  --color-vanta-text: #3a5a40; /* på vänta-yta: 6,3:1 */
+  --color-vanta-yta: #e4ece3;
+  --color-vanta-punkt: #6b8f71;
+
   /* Radius — tre för ytor, en för kontroller, en för pill. Inga andra värden. */
   --radius-kontroll: 6px; /* kryssrutor, bockar */
   --radius-fack: 10px; /* rad i en lista */
@@ -47,6 +56,13 @@
   --color-kontroll: var(--color-kontroll);
   --color-fara: var(--color-fara);
   --color-varning: var(--color-varning);
+  --color-snart-text: var(--color-snart-text);
+  --color-snart-yta: var(--color-snart-yta);
+  --color-snart-punkt: var(--color-snart-punkt);
+  --color-snart-kort: var(--color-snart-kort);
+  --color-vanta-text: var(--color-vanta-text);
+  --color-vanta-yta: var(--color-vanta-yta);
+  --color-vanta-punkt: var(--color-vanta-punkt);
 
   --radius-kontroll: var(--radius-kontroll);
   --radius-fack: var(--radius-fack);
