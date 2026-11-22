@@ -51,7 +51,7 @@ function FaktaRad({ fakta }: { fakta: ReturnType<typeof getRumsfaktaForRum>[numb
 export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]">) {
   const { rumId } = use(params);
   const tillbaka = useTillbaka("/plan?flik=rum");
-  const { rum, atgarder, tidslinjeposter, laggTillBekraftadAtgard, borttagning } = useRumData();
+  const { rum, atgarder, tidslinjeposter, laggTillAtgard, borttagning } = useRumData();
   const [flik, setFlik] = useState<Flik>("atgarder");
   // Sätts vid klicket och nollställs när länken fått fokus — fokus flyttas en gång, inte varje gång Fakta visas.
   const flyttaFokusTillLanken = useRef(false);
@@ -83,7 +83,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
 
   function laggTillFaktaSomAtgard() {
     if (!gammalFakta) return;
-    laggTillBekraftadAtgard({
+    laggTillAtgard({
       rubrik: gammalFaktaRubrik,
       motivering: `${gammalFakta.nyckel}: ${gammalFakta.varde}. Uppgiften är äldre än fem år — värd en titt innan nästa säsong.`,
       rumId,

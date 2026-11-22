@@ -6,7 +6,9 @@ import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
 import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import {
+  antalSaker as sakerText,
   sorteraDumptext,
+  tillagdaText,
   uppskattaAntal,
   DumpSorteringError,
   type DumpForslag,
@@ -33,7 +35,7 @@ const PRIORITETSVIKT: Record<DumpForslag["prioritet"], number> = { "Gör snart":
 export default function OnboardingSorteringPage() {
   const router = useRouter();
   const { dumptext, rum: wizardRum } = useOnboarding();
-  const { rum, laggTillForeslagnaAtgarder } = useRumData();
+  const { rum, laggTillAtgarder } = useRumData();
   const sparaHushall = useSparaHushall();
   // Samma skärm används från Plan ("+ Lägg till") när onboardingen redan är klar —
   // då läggs förslagen till i det befintliga hushållet. Läses en gång: under
@@ -72,7 +74,7 @@ export default function OnboardingSorteringPage() {
       : { idForTempId: new Map<string, string>(), personId: getAktuellPerson().id };
 
     if (sorteratForslag.length > 0) {
-      laggTillForeslagnaAtgarder(
+      laggTillAtgarder(
         sorteratForslag.map((f) => ({
           rubrik: f.rubrik,
           motivering: f.motivering,
@@ -85,9 +87,12 @@ export default function OnboardingSorteringPage() {
       );
     }
     // QA-R8-02: utan förslag är inget "redo" — säg att det inte fanns något att sortera.
-    const antal = `${sorteratForslag.length} förslag att gå igenom`;
     visaKvitto(
-      sorteratForslag.length === 0 ? "Inget att sortera" : iOnboarding ? `Ditt hus är redo · ${antal}` : antal,
+      sorteratForslag.length === 0
+        ? "Inget att sortera"
+        : iOnboarding
+          ? `Ditt hus är redo · ${sakerText(sorteratForslag.length)} i planen`
+          : tillagdaText(sorteratForslag.length),
     );
     router.replace("/plan");
   }

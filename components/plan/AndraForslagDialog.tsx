@@ -9,7 +9,6 @@ import type { Atgard, Prioritet } from "@/lib/types";
 
 type AndraForslagDialogProps = {
   atgard: Atgard;
-  /** "Ändra förslaget" på förslagskortet; uppgiftsdetaljen ändrar en redan bekräftad åtgärd. */
   titel?: string;
   open: boolean;
   onClose: () => void;
@@ -22,11 +21,10 @@ const PRIORITETER: { value: Prioritet; beskrivning: string }[] = [
 
 /**
  * Rätta rum och prioritet och välj ett valfritt "När?"-datum (syns i
- * Kalender) — från förslagskortets "Ändra" (skärm 1) innan
- * förslaget bekräftas, och från uppgiftsdetaljen (skärm 2). Alla i
- * hushållet får ändra; det finns ingen planerarrätt.
+ * Kalender) — från "Ändra" på Plans kort och i uppgiftsdetaljen (skärm 2).
+ * Alla i hushållet får ändra; det finns ingen planerarrätt.
  */
-export function AndraForslagDialog({ atgard, titel = "Ändra förslaget", open, onClose }: AndraForslagDialogProps) {
+export function AndraForslagDialog({ atgard, titel = "Ändra rum och prioritet", open, onClose }: AndraForslagDialogProps) {
   const { rum, andraRumOchPrioritet } = useRumData();
   const rumfaltId = useId();
   const [rumId, setRumId] = useState(atgard.rumId);

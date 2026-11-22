@@ -165,8 +165,8 @@ export function faktaArForGammal(fakta: Rumsfakta, referensAr = 2026): boolean {
 export type RumSekundartext = { text: string; variant: "normal" | "varning" | "positiv" };
 
 /**
- * Rum-flikens sekundärrad (skärm 13): "senast gjort" eller "vem det väntar
- * på" — aldrig tomt. Tar emot listorna explicit så samma funktion kan
+ * Rum-flikens sekundärrad (skärm 13): nästa åtgärd eller "senast gjort" —
+ * aldrig tomt. Tar emot listorna explicit så samma funktion kan
  * användas mot både den statiska fixturen och RumDataContexts levande
  * tillstånd (efter att uppgifter flyttats).
  */
@@ -176,13 +176,7 @@ export function beraknaRumSekundartext(
 ): RumSekundartext {
   const oppna = alla.atgarder.filter((a) => a.rumId === rumId && a.tillstand !== "klar");
 
-  const vantar = oppna.find((a) => a.tillstand === "foreslagen" && a.avsandare.typ === "person");
-  if (vantar && vantar.avsandare.typ === "person") {
-    const person = getPerson(vantar.avsandare.personId);
-    return { text: `${vantar.rubrik} väntar på ${person?.namn ?? "någon"}`, variant: "normal" };
-  }
-
-  const bekraftad = oppna.find((a) => a.tillstand === "bekraftad");
+  const bekraftad = oppna[0];
   if (bekraftad) {
     return {
       text: `${bekraftad.rubrik} · ${bekraftad.prioritet}`,

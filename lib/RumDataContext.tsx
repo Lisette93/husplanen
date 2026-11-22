@@ -14,8 +14,8 @@ export type NyttRumIndata = {
 type UtanId<T> = T extends Tidslinjepost ? Omit<T, "id"> : never;
 export type NyTidslinjepost = UtanId<Tidslinjepost>;
 
-/** Skärm 4 — det stubbade sorteringsresultatet, innan 9.5 kopplar in en riktig modell. */
-export type NyForeslagenAtgard = {
+/** En ny åtgärd: från sorteringen (skärm 4) eller rumsdetaljens "Lägg till som åtgärd". */
+export type NyAtgard = {
   rubrik: string;
   motivering: string;
   rumId: string;
@@ -31,8 +31,8 @@ export type AtgardsAndring = { rumId: string; prioritet: Prioritet; narDatum: st
 type RumDataContextValue = {
   /**
    * Onboardingens avslut: ersätter allt med det nya hushållet (hus och personer)
-   * och tomma listor. Rummen och förslagen läggs till efteråt med skapaRum och
-   * laggTillForeslagnaAtgarder.
+   * och tomma listor. Rummen och åtgärderna läggs till efteråt med skapaRum och
+   * laggTillAtgarder.
    */
   startaHushall: (hus: HusProfil, personer: Person[]) => void;
   rum: Rum[];
@@ -42,7 +42,6 @@ type RumDataContextValue = {
   skapaSyssla: (syssla: Omit<Syssla, "id" | "avbockade">) => void;
   /** Bockar av, eller ångrar, ett enskilt tillfälle av en syssla. */
   vaxlaTillfalle: (sysslaId: string, datum: string) => void;
-  bekraftaAtgard: (atgardId: string) => void;
   markeraAtgardKlar: (atgardId: string) => void;
   vaxlaForarbete: (atgardId: string, punkt: string) => void;
   tilldelaAtgard: (atgardId: string, personIds: string[]) => void;
@@ -63,8 +62,8 @@ type RumDataContextValue = {
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
-  laggTillForeslagnaAtgarder: (forslag: NyForeslagenAtgard[]) => void;
-  laggTillBekraftadAtgard: (atgard: NyForeslagenAtgard) => string;
+  laggTillAtgarder: (nya: NyAtgard[]) => void;
+  laggTillAtgard: (atgard: NyAtgard) => string;
 };
 
 const RumDataContext = createContext<RumDataContextValue | null>(null);
@@ -143,13 +142,6 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
-    function bekraftaAtgard(atgardId: string) {
-      setAtgarder((forra) =>
-        forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "bekraftad" } : a)),
-      );
-    }
-
-    /** Ett förslag som markeras klar räknas som bekräftat — det går förbi kön (klar följer på bekräftad). */
     function markeraAtgardKlar(atgardId: string) {
       setAtgarder((forra) =>
         forra.map((a) => (a.id === atgardId ? { ...a, tillstand: "klar" } : a)),
@@ -172,18 +164,9 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
-    /** Ett förslag som tilldelas räknas som bekräftat, oavsett var det tilldelas ifrån. */
     function tilldelaAtgard(atgardId: string, personIds: string[]) {
       setAtgarder((forra) =>
-        forra.map((a) =>
-          a.id === atgardId
-            ? {
-                ...a,
-                tilldeladePersonIds: personIds,
-                tillstand: a.tillstand === "foreslagen" ? "bekraftad" : a.tillstand,
-              }
-            : a,
-        ),
+        forra.map((a) => (a.id === atgardId ? { ...a, tilldeladePersonIds: personIds } : a)),
       );
     }
 
@@ -275,24 +258,24 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       setTidslinjeposter((forra) => [{ ...post, id } as Tidslinjepost, ...forra]);
     }
 
-    /** Skärm 4, avslutet av dumpflödet — landar i samma bekräftelsekö som skärm 1. */
-    function laggTillForeslagnaAtgarder(forslag: NyForeslagenAtgard[]) {
+    /** Avslutet av sorteringen — det användaren skrev hamnar direkt i Plan, utan bekräftelsekö. */
+    function laggTillAtgarder(nya: NyAtgard[]) {
       const nu = new Date().toISOString().slice(0, 10);
       setAtgarder((forra) => [
         ...forra,
-        ...forslag.map((f, index) => ({
+        ...nya.map((f, index) => ({
           ...f,
           id: `atgard-dump-${Date.now()}-${index}`,
           forarbetslista: [],
           tilldeladePersonIds: [],
-          tillstand: "foreslagen" as const,
+          tillstand: "bekraftad" as const,
           skapadDatum: nu,
         })),
       ]);
     }
 
-    /** Rumsdetaljens "Lägg till som åtgärd" (Fakta) — hamnar bekräftad i Plan direkt. */
-    function laggTillBekraftadAtgard(ny: NyForeslagenAtgard) {
+    /** Rumsdetaljens "Lägg till som åtgärd" (Fakta) — hamnar i Plan direkt. */
+    function laggTillAtgard(ny: NyAtgard) {
       const id = `atgard-fakta-${Date.now()}`;
       setAtgarder((forra) => [
         ...forra,
@@ -316,7 +299,6 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       sysslor,
       skapaSyssla,
       vaxlaTillfalle,
-      bekraftaAtgard,
       markeraAtgardKlar,
       vaxlaForarbete,
       tilldelaAtgard,
@@ -331,8 +313,8 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       flyttaAlltFranRum,
       raknaRumskopplingar,
       laggTillTidslinjepost,
-      laggTillForeslagnaAtgarder,
-      laggTillBekraftadAtgard,
+      laggTillAtgarder,
+      laggTillAtgard,
     };
   }, [rum, atgarder, tidslinjeposter, sysslor, borttagnaRumIds, rumPaVagBort]);
 

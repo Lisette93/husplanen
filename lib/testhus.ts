@@ -94,8 +94,8 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Liten insats",
       tidsuppskattning: "15 min",
       tilldeladePersonIds: [],
-      avsandare: { typ: "app" },
-      tillstand: "foreslagen",
+      avsandare: { typ: "person", personId: partner.id },
+      tillstand: "bekraftad",
       skapadDatum: dagarSedan(1),
     }),
     atgard({
@@ -146,7 +146,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       tidsuppskattning: "10 min",
       tilldeladePersonIds: [],
       avsandare: { typ: "person", personId: partner.id },
-      tillstand: "foreslagen",
+      tillstand: "bekraftad",
       skapadDatum: dagarSedan(2),
     }),
     atgard({

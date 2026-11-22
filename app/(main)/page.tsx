@@ -21,7 +21,7 @@ const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta
 /** Kortets överrad: vem som lade till åtgärden — samma avsändare som i Plan. */
 function avsandare(atgard: Atgard) {
   if (atgard.avsandare.typ === "app") {
-    return { text: "Husplanen föreslår", initial: "H", farg: "#2C2416" };
+    return { text: "Husplanen la till", initial: "H", farg: "#2C2416" };
   }
   const person = getPerson(atgard.avsandare.personId);
   return {
@@ -66,7 +66,7 @@ function Hem() {
   const mina = atgarder
     .filter((a) => a.tilldeladePersonIds.includes(viewer.id) && a.tillstand !== "klar")
     .sort(viktigastForst);
-  // När inget är tilldelat dig: hushållets tre viktigaste öppna, föreslagna eller bekräftade.
+  // När inget är tilldelat dig: hushållets tre viktigaste öppna.
   const hushalletsViktigaste = atgarder
     .filter((a) => a.tillstand !== "klar")
     .sort(viktigastForst)
@@ -182,24 +182,9 @@ function Hem() {
                 <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
               </>
             );
-            if (atgard.tillstand !== "foreslagen") {
-              return (
-                <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
-                  <Fack>{innehall}</Fack>
-                </Link>
-              );
-            }
-            // Samma förslagsmarkering som Plans kompakta förslagsrad: streckad ram och avsändaren.
-            const fran = avsandare(atgard);
             return (
-              <Link
-                key={atgard.id}
-                href={`/plan/${atgard.id}`}
-                className="mb-2 flex items-center gap-3 rounded-papper border-[1.5px] border-dashed border-streckad bg-[rgba(253,250,246,.4)] px-4 py-[14px]"
-              >
-                <span className="sr-only">Förslag:</span>
-                <Avatar initial={fran.initial} farg={fran.farg} />
-                {innehall}
+              <Link key={atgard.id} href={`/plan/${atgard.id}`} className="mb-2 block">
+                <Fack>{innehall}</Fack>
               </Link>
             );
           })}

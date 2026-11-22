@@ -49,6 +49,16 @@ export async function sorteraDumptext(text: string, rum: RumForSortering[]): Pro
   return data.forslag as DumpForslag[];
 }
 
+/** "1 sak" / "3 saker". */
+export function antalSaker(antal: number): string {
+  return `${antal} ${antal === 1 ? "sak" : "saker"}`;
+}
+
+/** Bekräftelsen när sorterade saker lagts till i ett befintligt hushåll. */
+export function tillagdaText(antal: number): string {
+  return `${antalSaker(antal)} ${antal === 1 ? "tillagd" : "tillagda"} i Plan. Ändra om något inte stämmer.`;
+}
+
 /**
  * Hur många saker texten verkar innehålla innan modellen svarat: en per rad,
  * eller — om allt står på en rad — en per komma/"och". Bara en uppskattning

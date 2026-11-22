@@ -57,7 +57,8 @@ export type Rum = {
 
 export type Prioritet = "Gör snart" | "Kan vänta";
 export type Insats = "Liten insats" | "Medel insats" | "Stor insats";
-export type AtgardTillstand = "foreslagen" | "bekraftad" | "klar";
+/** Det som läggs till hamnar direkt i Plan som "bekraftad" — det finns ingen bekräftelsekö. */
+export type AtgardTillstand = "bekraftad" | "klar";
 
 export type Avsandare = { typ: "person"; personId: string } | { typ: "app" };
 

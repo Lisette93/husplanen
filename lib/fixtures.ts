@@ -87,7 +87,7 @@ export const atgarder: Atgard[] = [
     forarbetslista: [],
     tilldeladePersonIds: [],
     avsandare: { typ: "person", personId: "karl" },
-    tillstand: "foreslagen",
+    tillstand: "bekraftad",
     skapadDatum: "2026-06-14",
   },
   {
@@ -129,7 +129,7 @@ export const atgarder: Atgard[] = [
     forarbetslista: [],
     tilldeladePersonIds: [],
     avsandare: { typ: "person", personId: "karl" },
-    tillstand: "foreslagen",
+    tillstand: "bekraftad",
     skapadDatum: "2026-06-14",
   },
   {
@@ -157,7 +157,7 @@ export const atgarder: Atgard[] = [
     forarbetslista: [],
     tilldeladePersonIds: [],
     avsandare: { typ: "app" },
-    tillstand: "foreslagen",
+    tillstand: "bekraftad",
     skapadDatum: "2026-06-14",
   },
 ];

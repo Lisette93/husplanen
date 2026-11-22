@@ -27,10 +27,9 @@ export default function PlanPage({ searchParams }: PageProps<"/plan">) {
   const flik: Flik = useSearchParams().get("flik") === "rum" ? "rum" : "atgarder";
   const setFlik = (ny: Flik) =>
     window.history.replaceState(null, "", ny === "rum" ? "/plan?flik=rum" : "/plan");
-  const { atgarder, avslutaBorttagning } = useRumData();
+  const { avslutaBorttagning } = useRumData();
   // Ta bort rum är framme här; rummets sidor säger nu att rummet är borttaget (QA-R3b-01).
   useEffect(() => avslutaBorttagning(), [avslutaBorttagning]);
-  const antalForeslagna = atgarder.filter((a) => a.tillstand === "foreslagen").length;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -62,18 +61,13 @@ export default function PlanPage({ searchParams }: PageProps<"/plan">) {
           aria-selected={flik === "atgarder"}
           tabIndex={flik === "atgarder" ? 0 : -1}
           aria-controls="panel-atgarder"
-          className={`flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 pb-2.5 text-[15px] ${
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center pb-2.5 text-[15px] ${
             flik === "atgarder"
               ? "border-b-2 border-terra font-medium text-mork"
               : "text-text-svag"
           }`}
         >
           Åtgärder
-          {antalForeslagna > 0 && (
-            <span className="flex min-h-[18px] min-w-[18px] items-center justify-center rounded-pill bg-terra px-1 text-[11px] font-bold text-papper">
-              {antalForeslagna}
-            </span>
-          )}
         </button>
         <button
           id="flik-rum"

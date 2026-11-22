@@ -169,7 +169,6 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       <AndraForslagDialog
         key={visaAndraDialog ? "andra-oppen" : "andra-stangd"}
         atgard={atgard}
-        titel="Ändra rum och prioritet"
         open={visaAndraDialog}
         onClose={() => setVisaAndraDialog(false)}
       />

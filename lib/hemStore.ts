@@ -62,11 +62,19 @@ function las(): HemData {
   if (data) return data;
   try {
     const sparat = window.localStorage.getItem(NYCKEL);
-    data = sparat ? { ...TOM, ...(JSON.parse(sparat) as Partial<HemData>) } : TOM;
+    data = sparat ? uppgradera({ ...TOM, ...(JSON.parse(sparat) as Partial<HemData>) }) : TOM;
   } catch {
     data = TOM;
   }
   return data;
+}
+
+/** Data sparad före borttagningen av bekräftelsekön kan ha förslag kvar — de är nu vanliga åtgärder. */
+function uppgradera(sparat: HemData): HemData {
+  const atgarder = sparat.atgarder.map((a) =>
+    (a.tillstand as string) === "foreslagen" ? { ...a, tillstand: "bekraftad" as const } : a,
+  );
+  return { ...sparat, atgarder };
 }
 
 export function prenumerera(lyssnare_: () => void) {
