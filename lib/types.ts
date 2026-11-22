@@ -83,18 +83,24 @@ export type Atgard = {
   narDatum?: string;
 };
 
-export type Upprepning = "varje-vecka" | "varannan-vecka" | "varje-manad";
+export type Upprepning =
+  | "varje-vecka"
+  | "varannan-vecka"
+  | "varje-manad"
+  | "var-tredje-manad"
+  | "varje-halvar"
+  | "varje-ar";
 
 /** Återkommande syssla (soptunnan, brandvarnarbatteriet) — skapas med "+" i Kalender. */
 export type Syssla = {
   id: string;
   titel: string;
   upprepning: Upprepning;
-  /** Varje och varannan vecka: 1 = måndag … 7 = söndag. */
+  /** Varje och varannan vecka: 1 = måndag … 7 = söndag. Räknas ut från startDatum. */
   veckodag?: number;
-  /** Varje månad: dag 1–31 (sista dagen i kortare månader). */
+  /** Månad, kvartal, halvår och år: dag 1–31 (sista dagen i kortare månader). Räknas ut från startDatum. */
   dagIManaden?: number;
-  /** Första möjliga tillfället ("YYYY-MM-DD"), dagen sysslan skapades. */
+  /** Första gången ("YYYY-MM-DD"). Månadsintervallen räknas från den här månaden. */
   startDatum: string;
   /** Vem som gör den; null = ingen särskild. */
   personId: string | null;

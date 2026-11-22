@@ -4,13 +4,8 @@ import { Fack } from "@/components/ui/Fack";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { getPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
-import type { Syssla, Upprepning } from "@/lib/types";
-
-const UPPREPNING_TEXT: Record<Upprepning, string> = {
-  "varje-vecka": "varje vecka",
-  "varannan-vecka": "varannan vecka",
-  "varje-manad": "varje månad",
-};
+import { UPPREPNING_TEXT } from "@/lib/kalender";
+import type { Syssla } from "@/lib/types";
 
 /**
  * Ett tillfälle av en återkommande syssla — i Kalenders agenda och bland dagens

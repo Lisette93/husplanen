@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { Fack } from "@/components/ui/Fack";
 import { SysslaRad } from "@/components/kalender/SysslaRad";
-import { formateraTidslinjedatum } from "@/lib/data";
-import { idag, plusDagar, tillfallen, veckodagFor, VECKODAGAR } from "@/lib/kalender";
+import { formateraTidslinjedatum, getPerson } from "@/lib/data";
+import { idag, nastaTillfalle, plusDagar, tillfallen, UPPREPNING_TEXT, veckodagFor, VECKODAGAR } from "@/lib/kalender";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Syssla } from "@/lib/types";
 
@@ -20,9 +20,19 @@ function dagrubrik(datum: string, forsta: string): string {
   return namn.charAt(0).toUpperCase() + namn.slice(1);
 }
 
+/** "nästa gång idag", "nästa gång imorgon", annars "nästa gång lördag 15 november". */
+function nastaText(datum: string | null, forsta: string): string {
+  if (!datum) return "ingen planerad";
+  if (datum === forsta) return "nästa gång idag";
+  if (datum === plusDagar(forsta, 1)) return "nästa gång imorgon";
+  return `nästa gång ${VECKODAGAR[veckodagFor(datum) - 1]} ${formateraTidslinjedatum(datum)}`;
+}
+
 /**
  * Skärm 11, lätt version: en agenda för de kommande fyra veckorna, dag för dag,
- * med åtgärder som har ett "När?"-datum och sysslornas tillfällen. Ingen
+ * med åtgärder som har ett "När?"-datum och sysslornas tillfällen. Under den
+ * alla sysslor med hur ofta och när de görs nästa gång — så att sysslor med
+ * långa intervall (halvår, år) syns även när de ligger utanför agendan. Ingen
  * månadsvy, inga notiser, ingen synk (BUILD_PLAN: utanför planen).
  */
 export default function KalenderPage() {
@@ -76,6 +86,30 @@ export default function KalenderPage() {
           ))}
         </section>
       ))}
+
+      {sysslor.length > 0 && (
+        <section className="mt-3">
+          <h2 className="mb-2 font-fraunces text-[19px] text-mork">Alla sysslor</h2>
+          <ul>
+            {sysslor
+              .map((s) => ({ syssla: s, nasta: nastaTillfalle(s, forsta) }))
+              .sort((a, b) => (a.nasta ?? "9999").localeCompare(b.nasta ?? "9999"))
+              .map(({ syssla, nasta }) => {
+                const vem = syssla.personId ? getPerson(syssla.personId)?.namn : undefined;
+                return (
+                  <li key={syssla.id} className="border-b border-ram-ljus py-2.5 last:border-b-0">
+                    <span className="block text-sm font-medium text-mork">{syssla.titel}</span>
+                    <span className="block text-xs text-text-svag">
+                      {UPPREPNING_TEXT[syssla.upprepning].charAt(0).toUpperCase() +
+                        UPPREPNING_TEXT[syssla.upprepning].slice(1)}{" "}
+                      · {nastaText(nasta, forsta)} · {vem ?? "Ingen särskild"}
+                    </span>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      )}
 
       <Link
         href="/kalender/ny"

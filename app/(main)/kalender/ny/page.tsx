@@ -5,7 +5,7 @@ import { useTillbaka } from "@/components/nav/AppHistorik";
 import { TextField } from "@/components/ui/TextField";
 import { RadioRow } from "@/components/ui/RadioRow";
 import { formateraTidslinjedatum, getPersoner } from "@/lib/data";
-import { idag, plusDagar, tillfallen, veckodagFor, VECKODAGAR } from "@/lib/kalender";
+import { idag, veckodagFor, VECKODAGAR } from "@/lib/kalender";
 import { visaKvitto } from "@/lib/kvitto";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Upprepning } from "@/lib/types";
@@ -14,14 +14,20 @@ const UPPREPNINGAR: { value: Upprepning; label: string }[] = [
   { value: "varje-vecka", label: "Varje vecka" },
   { value: "varannan-vecka", label: "Varannan vecka" },
   { value: "varje-manad", label: "Varje månad" },
+  { value: "var-tredje-manad", label: "Var tredje månad" },
+  { value: "varje-halvar", label: "Varje halvår" },
+  { value: "varje-ar", label: "Varje år" },
 ];
+
+const VECKOVIS: Upprepning[] = ["varje-vecka", "varannan-vecka"];
 
 const SELECT_KLASS =
   "min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2";
 const ETIKETT_KLASS = "mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag";
 
 /**
- * Ny återkommande syssla ("+" i Kalender): titel, hur ofta, vilken dag och vem.
+ * Ny återkommande syssla ("+" i Kalender): titel, hur ofta, första gången och
+ * vem. Veckodag och dag i månaden räknas ut från datumet för första gången.
  * Fasta val — ingen fri upprepningsregel (BUILD_PLAN: recurring-rule-editor är
  * utanför planen).
  */
@@ -31,34 +37,33 @@ export default function NySysslaPage() {
   const personer = getPersoner();
   const dagId = useId();
   const vemId = useId();
-  const startDatum = idag();
+  const idagDatum = idag();
 
   const [titel, setTitel] = useState("");
   const [upprepning, setUpprepning] = useState<Upprepning>("varje-vecka");
-  const [veckodag, setVeckodag] = useState(() => veckodagFor(startDatum));
-  const [dagIManaden, setDagIManaden] = useState(() => Number(startDatum.slice(8, 10)));
+  const [startDatum, setStartDatum] = useState(idagDatum);
   const [personId, setPersonId] = useState("");
 
-  const giltig = titel.trim().length > 0;
-  const manatlig = upprepning === "varje-manad";
+  // Första gången kan inte ligga bakåt i tiden (date-fältets min hindrar inte inskrivna datum).
+  const giltigtDatum = /^\d{4}-\d{2}-\d{2}$/.test(startDatum) && startDatum >= idagDatum;
+  const giltig = titel.trim().length > 0 && giltigtDatum;
 
   function spara() {
     if (!giltig) return;
-    const ny = {
+    skapaSyssla({
       titel: titel.trim(),
       upprepning,
-      ...(manatlig ? { dagIManaden } : { veckodag }),
+      ...(VECKOVIS.includes(upprepning)
+        ? { veckodag: veckodagFor(startDatum) }
+        : { dagIManaden: Number(startDatum.slice(8, 10)) }),
       startDatum,
       personId: personId || null,
-    };
-    skapaSyssla(ny);
-    // Första tillfället inom två månader (en månadssyssla kan ligga nästan en månad bort).
-    const forsta = tillfallen({ ...ny, id: "", avbockade: [] }, startDatum, plusDagar(startDatum, 62))[0];
+    });
     const nar =
-      forsta === startDatum
+      startDatum === idagDatum
         ? "idag"
-        : forsta && `${VECKODAGAR[veckodagFor(forsta) - 1]} ${formateraTidslinjedatum(forsta)}`;
-    visaKvitto(nar ? `Sysslan är skapad · första gången ${nar}` : "Sysslan är skapad");
+        : `${VECKODAGAR[veckodagFor(startDatum) - 1]} ${formateraTidslinjedatum(startDatum)}`;
+    visaKvitto(`Sysslan är skapad · första gången ${nar}`);
     // Tillbaka dit man kom ifrån (QA-16), inte push, så formuläret inte ligger kvar i historiken.
     tillbaka();
   }
@@ -103,34 +108,22 @@ export default function NySysslaPage() {
 
       <div className="mb-5">
         <label htmlFor={dagId} className={ETIKETT_KLASS}>
-          {manatlig ? "Vilket datum?" : "Vilken dag?"}
+          Första gången
         </label>
-        {manatlig ? (
-          <select
-            id={dagId}
-            value={dagIManaden}
-            onChange={(event) => setDagIManaden(Number(event.target.value))}
-            className={SELECT_KLASS}
-          >
-            {Array.from({ length: 31 }, (_, i) => i + 1).map((dag) => (
-              <option key={dag} value={dag}>
-                Den {dag}:e{dag > 28 ? " (sista dagen i kortare månader)" : ""}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <select
-            id={dagId}
-            value={veckodag}
-            onChange={(event) => setVeckodag(Number(event.target.value))}
-            className={SELECT_KLASS}
-          >
-            {VECKODAGAR.map((namn, i) => (
-              <option key={namn} value={i + 1}>
-                {namn.charAt(0).toUpperCase() + namn.slice(1)}
-              </option>
-            ))}
-          </select>
+        <input
+          id={dagId}
+          type="date"
+          value={startDatum}
+          min={idagDatum}
+          onChange={(event) => setStartDatum(event.target.value)}
+          aria-invalid={!giltigtDatum}
+          aria-describedby={giltigtDatum ? undefined : `${dagId}-fel`}
+          className={SELECT_KLASS}
+        />
+        {!giltigtDatum && (
+          <p id={`${dagId}-fel`} className="mt-1.5 text-xs text-fara">
+            Välj idag eller ett senare datum.
+          </p>
         )}
       </div>
 
