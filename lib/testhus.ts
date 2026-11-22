@@ -1,5 +1,6 @@
 // Ett färdigt hushåll för användartesterna (/testhus): onboardingen klar, rum,
-// tio åtgärder med blandad insats och prioritet, en återkommande syssla och
+// tio åtgärder med blandad insats och prioritet (inga förslag — allt ligger i
+// Plan), tre återkommande sysslor (varje månad, var tredje månad, varje år) och
 // takbytet 2019 med kvitto i Tidslinjen. Datumen räknas från idag, så att
 // "När?"-datumen alltid ligger inom Kalenders fyra veckor.
 //
@@ -205,8 +206,28 @@ export function skapaTesthus(namn: string, med: string): HemData {
         upprepning: "varje-manad",
         // Fyra dagar fram, så att den syns i Kalender men inte är avklarad.
         dagIManaden: Number(plusDagar(nu, 4).slice(8, 10)),
-        startDatum: nu,
+        startDatum: plusDagar(nu, 4),
         personId: partner.id,
+        avbockade: [],
+      },
+      {
+        id: "testhus-ventilationsdon",
+        titel: "Rensa ventilationsdonen",
+        upprepning: "var-tredje-manad",
+        // Elva dagar fram: syns i agendan, och nästa gång om tre månader i Alla sysslor.
+        dagIManaden: Number(plusDagar(nu, 11).slice(8, 10)),
+        startDatum: plusDagar(nu, 11),
+        personId: du.id,
+        avbockade: [],
+      },
+      {
+        id: "testhus-sotning",
+        titel: "Boka sotning",
+        upprepning: "varje-ar",
+        // Utanför Kalenders fyra veckor — syns bara i Alla sysslor.
+        dagIManaden: Number(plusDagar(nu, 60).slice(8, 10)),
+        startDatum: plusDagar(nu, 60),
+        personId: null,
         avbockade: [],
       },
     ],
