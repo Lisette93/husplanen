@@ -117,7 +117,7 @@ export default function OnboardingDelaPage() {
                 + Lägg till en till
               </button>
               <p className="text-xs text-text-svag">
-                De kan få uppgifter.
+                Bjud in dem för att fördela uppgifter och få en gemensam överblick över allt som ska göras i huset.
               </p>
             </fieldset>
           )}
