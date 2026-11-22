@@ -93,7 +93,8 @@ export default function OnboardingSorteringPage() {
           ? `Ditt hus är redo · ${sakerText(sorteratForslag.length)} i planen`
           : tillagdaText(sorteratForslag.length),
     );
-    router.replace("/plan");
+    // Onboardingen slutar på Hem, där den viktigaste saken ligger överst.
+    router.replace(iOnboarding ? "/" : "/plan");
   }
 
   /** "Försök igen": nollställ skärmen och sortera på nytt. */
