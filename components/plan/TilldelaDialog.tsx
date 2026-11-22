@@ -5,7 +5,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
-import { getAktuellPerson, getPersoner, uppraknaNamn } from "@/lib/data";
+import { getAktuellPerson, getPersoner } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard } from "@/lib/types";
 
@@ -23,21 +23,11 @@ function knapptext(antal: number): string {
   return `Tilldela ${antal} personer`;
 }
 
-/** Skärm 12 — de invalda personernas namn, inte "han/hon", så förklaringen inte gissar kön. */
-function forklaringstext(namn: string[]): string {
-  if (namn.length === 0) {
-    return "Ingen är tilldelad.";
-  }
-  if (namn.length === 1) {
-    return `${namn[0]} gör den.`;
-  }
-  return `${uppraknaNamn(namn)} gör den tillsammans.`;
-}
-
 /**
  * Skärm 12 — "Vem hjälps åt?". Hushållet är de som namngavs i onboardingens
  * steg 3. Ingen kan bjudas in än (kräver backend), så raden för en
  * inbjuden-men-osvarad medlem (granskningens anmärkning) är utelämnad.
+ * Kryssrutorna och knappen räcker — ingen sammanfattningsruta.
  */
 export function TilldelaDialog({ atgard, rumNamn, open, onClose }: TilldelaDialogProps) {
   const { atgarder, tilldelaAtgard } = useRumData();
@@ -107,20 +97,9 @@ export function TilldelaDialog({ atgard, rumNamn, open, onClose }: TilldelaDialo
         })}
       </fieldset>
 
-      <div className="mt-4 rounded-beslut bg-ram-ljus p-[14px] text-[12.5px] leading-normal text-text">
-        {forklaringstext(valda.map((id) => personer.find((p) => p.id === id)?.namn ?? "Någon"))}
-      </div>
-
       <Beslut variant="primar" className="mt-4 min-h-[52px] w-full text-[15px]" onClick={spara}>
         {knapptext(valda.length)}
       </Beslut>
-      <button
-        type="button"
-        className="min-h-[44px] w-full text-[13px] text-text-svag"
-        onClick={() => setValda([])}
-      >
-        Ingen tilldelad ännu
-      </button>
     </Dialog>
   );
 }
