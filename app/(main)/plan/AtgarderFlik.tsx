@@ -6,7 +6,7 @@ import { Papper } from "@/components/ui/Papper";
 import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { LaggTill } from "@/components/plan/LaggTill";
-import { PrioritetEtikett, PrioritetPunkt } from "@/components/ui/Prioritet";
+import { PrioritetPunkt } from "@/components/ui/Prioritet";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import type { Atgard, Prioritet, Rum } from "@/lib/types";
@@ -29,13 +29,10 @@ function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
       <Link href={`/plan/${atgard.id}`} className="flex flex-1 items-start gap-3 py-[14px]">
         <PrioritetPunkt prioritet={atgard.prioritet} className="mt-1.5" />
         <span className="flex-1">
-          <span className="mb-1 block text-sm font-medium text-mork">{atgard.rubrik}</span>
+          <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
           <span className="flex items-center justify-between gap-2">
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-svag">
-              <PrioritetEtikett prioritet={atgard.prioritet} />
-              <span>
-                {rum?.namn} · {atgard.tidsuppskattning}
-              </span>
+            <span className="text-xs text-text-svag">
+              {rum?.namn} · {atgard.tidsuppskattning}
             </span>
             {atgard.tilldeladePersonIds[0] && (
               <Avatar
@@ -98,7 +95,7 @@ export function AtgarderFlik() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder.</h2>
+      <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder</h2>
       <p className="mb-5 text-[13px] text-text-svag">{atgarder.length} att göra</p>
 
       {PRIORITETSORDNING.map((prioritet) => {
