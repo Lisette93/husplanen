@@ -108,7 +108,7 @@ export default function OnboardingDumpPage() {
           type="button"
           onClick={() => {
             sparaHushall();
-            router.push("/plan");
+            router.push("/");
           }}
           className="min-h-[44px] text-[13px] text-text-svag"
         >
