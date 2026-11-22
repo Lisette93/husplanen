@@ -51,6 +51,22 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R9-01 | Kalender | Q | I 320×568, scrollat längst ner, täcker bekräftelsen (som nu ligger på `bottom-40` ovanför FAB:en) upp till cirka 50 px av sista raden i agendan i 6 s. Raden går att klicka i mitten, och rutan går att stänga. `components/ui/Kvitto.tsx`, `app/(main)/kalender/page.tsx` (`pb-28`) | 1 | Mer utfyllnad längst ner på `main` på sidor med FAB, t.ex. `pb-44`. |
 | QA-R9-02 | Hem | Q | En enda tilldelad sak som brådskar ger "En sak är din, Sara." följt av "Börja med det som brådskar.", fast det inte finns något annat att börja med. `app/(main)/page.tsx` | 1 | Skilj på en och flera även här, t.ex. "Den är bra att ta snart." |
 | QA-R4-05 | /aterstall i installerad PWA | Q | En installerad app har inget adressfält, så /aterstall går inte att skriva in. På iOS har en app på hemskärmen dessutom egen lagring, skild från Safari. | 0 | Kör användartesterna i en webbläsarflik, eller avinstallera och installera om mellan testpersonerna. |
+| QA-R10-01 | Snabbpanelen | T | "Lägg till" blir `disabled` under sorteringen, så fokus hamnar på body utanför dialogen och skärmläsaren får inte veta att sorteringen pågår. `components/plan/LaggTill.tsx` | 2 | `aria-disabled` i stället för `disabled`, eller fokus till ett `role="status"` med "Sorterar …". |
+| QA-R10-02 | Hem, Plan (tomt läge) | T | "Lägg till →" i tomt läge försvinner när saker lagts till, och fokus hamnar på body. Samma sak när sista åtgärden markeras klar på Hem. `app/(main)/page.tsx`, `plan/AtgarderFlik.tsx` | 2 | Flytta fokus till sidans rubrik eller det nya första kortet. |
+| QA-R10-03 | Hem | T | Efter Markera klar och Tidslinje-dialogen går fokus tillbaka till samma "Markera klar", som nu gäller nästa åtgärd. Ett nytt Enter markerar den klar utan förvarning. `app/(main)/page.tsx` | 2 | Fokus till kortets rubriklänk, eller ett uppläst "Nästa: {rubrik}". |
+| QA-R10-04 | Sortering (väntan) | T | Samma som QA-R8-05: steg som inte är klara har kontrasten 3,42:1 (axe serious). `onboarding/sortering/page.tsx` | 2 | Se QA-R8-05. |
+| QA-R10-05 | Tilldelningsdialogen | Q | Utan "Ingen tilldelad ännu" finns ingen synlig Avbryt; på mobil stänger man bara genom att trycka utanför. De andra dialogerna har Avbryt. `components/plan/TilldelaDialog.tsx` | 2 | Avbryt under knappen, som i de andra dialogerna. Observera i testerna om någon letar efter ett sätt att stänga. |
+| QA-R10-06 | Hem | T | Rubriklänken i det framlyfta kortet är 26 px hög — klarar WCAG 2.5.8 men inte appens 44 px. `app/(main)/page.tsx` | 1 | `block py-2` på länken. |
+| QA-R10-07 | Hem efter onboarding | Q | Bakåt från Hem efter onboardingen går till dumpen, som skickar vidare till Plan. `onboarding/dump/page.tsx` (`router.push("/")` i Hoppa över) | 1 | `router.replace("/")`, och låt dumpen skicka till / i stället för /plan. Testa bakåtgesten i Safari. |
+| QA-R10-08 | Snabbpanelen | Q | Ger sorteringen inget att lägga till stängs panelen med "Inget att sortera" och texten försvinner. `components/plan/LaggTill.tsx` | 1 | Låt panelen vara öppen med texten kvar och beskedet i panelen. |
+| QA-R10-09 | Hem | Q | Med en enda egen åtgärd visas den ensam utan rader, fast "M kvar" säger fler; min egen Kan vänta visas före hushållets otilldelade Gör snart. Följer "mina först". | 0 | Observation till testerna. Ev. fyll raderna med hushållets. |
+| QA-R10-10 | Kalender, Alla sysslor | Q | Nästa gång nästa år visas utan år ("torsdag 21 januari"). `app/(main)/kalender/page.tsx` | 1 | Visa året när det inte är i år. |
+| QA-R10-11 | Snabbpanelen | Q | Bara "Sorterar …" under anropet, ingen förklaring vid lång väntan (~20 s för långa texter). | 1 | "Långa listor tar upp till en halv minut." efter 8 s, som på sorteringsskärmen. |
+| QA-R10-12 | /onboarding | Q | Välkomstskärmen visas även när onboardingen är klar; "Kom igång" startar en ny som ersätter hushållet. Bara via adressfältet, samma som före omgången. | 0 | Observation. Ev. skicka till / när onboardingen är klar. |
+| QA-R10-13 | Onboarding steg 3 | Q | "Bjud in dem …" lovar en inbjudan som inte går att göra (Dela länk är dold). | 0 | Observation till testerna: notera om någon försöker bjuda in. |
+| QA-R10-14 | Bygg | B | eslint ger 7 varningar i tests/qa/*.mjs, inga i appen. | 0 | Ignorera tests/qa i eslint, eller städa filerna. |
+| QA-R10-15 | Kod | B | Kommentaren i `app/globals.css` säger 5,5:1 för papper på #A9532B; uppmätt 5,10:1 (klarar 4,5:1). | 0 | Rätta kommentaren. |
+| QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
 
@@ -60,3 +76,5 @@ Det här har inte kunnat testas utanför riktiga enheter. Kör det i samband med
 - VoiceOver och TalkBack. Skärmläsarnamnen är bara kontrollerade i Chromes tillgänglighetsträd.
 - Installation som PWA på iOS och Android: hemskärmsikon, maskable-beskärning och theme-color i webbläsarens ram.
 - Serverns gräns på 40 s mot en riktigt långsam modell.
+- Datumväljaren för "Första gången" och tangentbordet över snabbpanelen på iOS och Android (omgång 10).
+- Riktig sortering i snabbpanelen med lång text, cirka 2000 tecken (omgång 10 gjorde ett riktigt anrop med två rader).
