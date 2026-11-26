@@ -1,5 +1,5 @@
 // Ett färdigt hushåll för användartesterna (/testhus): onboardingen klar, rum,
-// tio åtgärder med blandad insats och prioritet (inga förslag — allt ligger i
+// tio åtgärder med blandad insats och alla tre prioriteter (inga förslag — allt ligger i
 // Plan), tre återkommande sysslor (varje månad, var tredje månad, varje år) och
 // takbytet 2019 med kvitto i Tidslinjen. Datumen räknas från idag, så att
 // "När?"-datumen alltid ligger inom Kalenders fyra veckor.
@@ -104,7 +104,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       rubrik: "Byta tilloppsslang till tvättmaskinen",
       motivering: "Gamla slangar kan spricka och ge vattenskador.",
       rumId: "testhus-tvattstuga",
-      prioritet: "Kan vänta",
+      prioritet: "Planera in",
       insats: "Liten insats",
       tidsuppskattning: "30 min",
       tilldeladePersonIds: [],
@@ -116,7 +116,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       rubrik: "Serva köksfläkten",
       motivering: "Filtren är igensatta och fläkten drar sämre.",
       rumId: "testhus-kok",
-      prioritet: "Kan vänta",
+      prioritet: "Planera in",
       insats: "Medel insats",
       tidsuppskattning: "2–3 timmar",
       forarbetslista: ["Stäng av strömmen till fläkten", "Ta ner och blötlägg fettfiltren", "Beställ nytt kolfilter"],
@@ -130,7 +130,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       rubrik: "Byta filter i ventilationen",
       motivering: "Filtret byts ungefär en gång om året, och det var länge sedan sist.",
       rumId: "testhus-tvattstuga",
-      prioritet: "Kan vänta",
+      prioritet: "Planera in",
       insats: "Liten insats",
       tidsuppskattning: "45 min",
       tilldeladePersonIds: [],

@@ -9,9 +9,8 @@ import { LaggTill } from "@/components/plan/LaggTill";
 import { PrioritetPunkt } from "@/components/ui/Prioritet";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
-import type { Atgard, Prioritet, Rum } from "@/lib/types";
-
-const PRIORITETSORDNING: Prioritet[] = ["Gör snart", "Kan vänta"];
+import { PRIORITETER } from "@/lib/prioritet";
+import type { Atgard, Rum } from "@/lib/types";
 
 /**
  * En åtgärd i Plan. Raden leder till uppgiftsdetaljen; "Ändra" bredvid öppnar
@@ -98,7 +97,7 @@ export function AtgarderFlik() {
       <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder</h2>
       <p className="mb-5 text-[13px] text-text-svag">{atgarder.length} att göra</p>
 
-      {PRIORITETSORDNING.map((prioritet) => {
+      {PRIORITETER.map((prioritet) => {
         const grupp = atgarder.filter((a) => a.prioritet === prioritet);
         if (grupp.length === 0) return null;
         return (

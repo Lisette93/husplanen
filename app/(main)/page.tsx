@@ -12,9 +12,15 @@ import { idag, tillfallen } from "@/lib/kalender";
 import { getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { arOnboardingKlar } from "@/lib/onboarding";
+import { PRIORITETSVIKT } from "@/lib/prioritet";
 import type { Atgard, Prioritet } from "@/lib/types";
 
-const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
+/** Det framlyfta kortet i prioritetens färg: bakgrund och knapptext (text papper på kortet, ≥ 5,5:1). */
+const KORTFARG: Record<Prioritet, { yta: string; knapptext: string }> = {
+  "Gör snart": { yta: "bg-snart-kort", knapptext: "text-snart-kort" },
+  "Planera in": { yta: "bg-planera-kort", knapptext: "text-planera-kort" },
+  "Kan vänta": { yta: "bg-gron", knapptext: "text-gron" },
+};
 
 /** Värdet ändras bara av onboardingen och /aterstall, aldrig medan Hem visas. */
 const prenumereraInte = () => () => {};
@@ -60,7 +66,7 @@ function Hem() {
   ).length;
   // Dagens tillfällen av de återkommande sysslorna, samma som Kalenders "Idag".
   const sysslorIdag = sysslor.filter((s) => tillfallen(s, idagDatum, idagDatum).length > 0);
-  const snart = forsta?.prioritet === "Gör snart";
+  const kortfarg = forsta ? KORTFARG[forsta.prioritet] : undefined;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -80,7 +86,7 @@ function Hem() {
         <>
           <section
             aria-label="Viktigast just nu"
-            className={`mb-3 rounded-papper p-5 text-papper ${snart ? "bg-snart-kort" : "bg-gron"}`}
+            className={`mb-3 rounded-papper p-5 text-papper ${kortfarg?.yta}`}
           >
             <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[1.5px]">
               {forsta.prioritet} · {forsta.tidsuppskattning}
@@ -97,9 +103,7 @@ function Hem() {
                 markeraAtgardKlar(forsta.id);
                 setTidslinjeDialogFor(forsta);
               }}
-              className={`min-h-[44px] w-full rounded-beslut bg-papper px-4 text-sm font-medium outline-offset-2 outline-papper focus-visible:outline-[3px] ${
-                snart ? "text-snart-kort" : "text-gron"
-              }`}
+              className={`min-h-[44px] w-full rounded-beslut bg-papper px-4 text-sm font-medium outline-offset-2 outline-papper focus-visible:outline-[3px] ${kortfarg?.knapptext}`}
             >
               Markera klar
             </button>

@@ -1,6 +1,7 @@
 // Steg 9.5 — klientsidans anrop till app/api/parse-dump. Ersätter den
 // tidsstyrda stubben (lib/dumpStub.ts, borttagen); samma exporterade form
 // (DumpForslag, sorteraDumptext) så väntan/sorterings-skärmen ändrades minimalt.
+import { PRIORITETSVIKT } from "./prioritet";
 import type { Insats, Prioritet, Rum } from "./types";
 
 /** Det modellen behöver veta om ett rum. Rum som inte skapats än (onboardingen) skickas med sitt tempId. */
@@ -48,8 +49,6 @@ export async function sorteraDumptext(text: string, rum: RumForSortering[]): Pro
 
   return data.forslag as DumpForslag[];
 }
-
-const PRIORITETSVIKT: Record<Prioritet, number> = { "Gör snart": 0, "Kan vänta": 1 };
 
 /** Sorteringsordning: det som brådskar först. */
 export function efterPrioritet(a: DumpForslag, b: DumpForslag): number {

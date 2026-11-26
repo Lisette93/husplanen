@@ -5,6 +5,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
 import { RadioRow } from "@/components/ui/RadioRow";
 import { useRumData } from "@/lib/RumDataContext";
+import { PRIORITETER, PRIORITETSBESKRIVNING } from "@/lib/prioritet";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 type AndraForslagDialogProps = {
@@ -13,11 +14,6 @@ type AndraForslagDialogProps = {
   open: boolean;
   onClose: () => void;
 };
-
-const PRIORITETER: { value: Prioritet; beskrivning: string }[] = [
-  { value: "Gör snart", beskrivning: "Risk för skada eller behövs i vardagen." },
-  { value: "Kan vänta", beskrivning: "Inget som blir värre av att vänta." },
-];
 
 /**
  * Rätta rum och prioritet och välj ett valfritt "När?"-datum (syns i
@@ -66,12 +62,12 @@ export function AndraForslagDialog({ atgard, titel = "Ändra rum och prioritet",
         </legend>
         {PRIORITETER.map((alt) => (
           <RadioRow
-            key={alt.value}
+            key={alt}
             name={`prioritet-${atgard.id}`}
-            label={alt.value}
-            description={alt.beskrivning}
-            checked={prioritet === alt.value}
-            onChange={() => setPrioritet(alt.value)}
+            label={alt}
+            description={PRIORITETSBESKRIVNING[alt]}
+            checked={prioritet === alt}
+            onChange={() => setPrioritet(alt)}
           />
         ))}
       </fieldset>

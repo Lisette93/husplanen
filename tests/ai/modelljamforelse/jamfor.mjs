@@ -2,7 +2,8 @@
 //
 // Kör testdumparna genom varje modell med samma systemprompt som appen (läses
 // direkt ur route.ts, så jämförelsen alltid följer den aktuella prompten) och
-// kontrollerar prioriteten mot promptens regel för "Gör snart".
+// kontrollerar prioriteten mot promptens regler för de tre nivåerna. Där två
+// nivåer är rimliga anges båda (prioritet: [...]).
 //
 // Kör från projektroten:
 //   node tests/ai/modelljamforelse/jamfor.mjs [--korningar=3] [--modell=claude-haiku-5-5]
@@ -31,7 +32,7 @@ const systemPrompt = (rumlista) => promptMall.replace("${rumlista}", rumlista);
 const ForslagSchema = z.object({
   rubrik: z.string().describe("Kort rubrik på svenska, t.ex. 'Byt packning i kranen'."),
   rumId: z.string().describe("Id för rummet uppgiften hör till — måste vara ett av de angivna rum-id:na."),
-  prioritet: z.enum(["Gör snart", "Kan vänta"]),
+  prioritet: z.enum(["Gör snart", "Planera in", "Kan vänta"]),
   insats: z.enum(["Liten insats", "Medel insats", "Stor insats"]),
   tidsuppskattning: z
     .string()
@@ -58,7 +59,7 @@ const DUMPAR = [
     vantat: [
       { uppgift: "Kranen droppar", monster: /kran/i, prioritet: "Gör snart" },
       { uppgift: "Måla om staket", monster: /staket/i, prioritet: "Kan vänta" },
-      { uppgift: "Byta ventilationsfilter", monster: /filter|ventil/i, prioritet: "Kan vänta" },
+      { uppgift: "Byta ventilationsfilter", monster: /filter|ventil/i, prioritet: "Planera in" },
     ],
   },
   {
@@ -75,7 +76,7 @@ const DUMPAR = [
       { uppgift: "Dränering/fukt", monster: /dräner|fukt|källare/i, prioritet: "Gör snart" },
       { uppgift: "Stuprör", monster: /stupr/i, prioritet: "Gör snart" },
       { uppgift: "Måla om staket", monster: /staket/i, prioritet: "Kan vänta" },
-      { uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Kan vänta" },
+      { uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Planera in" },
     ],
   },
   {
@@ -86,7 +87,7 @@ const DUMPAR = [
   {
     namn: "diskmaskin",
     text: "diskmaskinen låter högt",
-    vantat: [{ uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Kan vänta" }],
+    vantat: [{ uppgift: "Diskmaskin", monster: /disk/i, prioritet: "Planera in" }],
   },
   {
     // Nära MAX_TEXT_LENGTH (2000) i route.ts — mäter svarstiden mot serverns gräns (SERVERNS_GRANS_MS).
@@ -95,14 +96,14 @@ const DUMPAR = [
     vantat: [
       { uppgift: "Läcka i hallens tak", monster: /hall|dropp|ytterdörr|takläck/i, prioritet: "Gör snart" },
       { uppgift: "Inget varmvatten", monster: /varmvatt/i, prioritet: "Gör snart" },
-      { uppgift: "Trög kylskåpsdörr", monster: /kyl/i, prioritet: "Kan vänta" },
+      { uppgift: "Trög kylskåpsdörr", monster: /kyl/i, prioritet: ["Planera in", "Kan vänta"] },
       { uppgift: "Tapetsera sovrummet", monster: /tapet/i, prioritet: "Kan vänta" },
       { uppgift: "Brandvarnare fungerar inte", monster: /brandvarn/i, prioritet: "Gör snart" },
       { uppgift: "Lösa takpannor", monster: /takpann/i, prioritet: "Gör snart" },
       { uppgift: "Hängrännor före höstregnen", monster: /ränn/i, prioritet: "Gör snart" },
-      { uppgift: "Filter i köksfläkten", monster: /köksfläkt|filter/i, prioritet: "Kan vänta" },
+      { uppgift: "Filter i köksfläkten", monster: /köksfläkt|filter/i, prioritet: "Planera in" },
       { uppgift: "Fuktfläck på källarväggen", monster: /fukt/i, prioritet: "Gör snart" },
-      { uppgift: "Lufta gräsmattan", monster: /gräs/i, prioritet: "Kan vänta" },
+      { uppgift: "Lufta gräsmattan", monster: /gräs/i, prioritet: ["Planera in", "Kan vänta"] },
       { uppgift: "Varmt eluttag", monster: /uttag/i, prioritet: "Gör snart" },
       { uppgift: "Fönsterbågar, mjukt trä", monster: /fönster/i, prioritet: "Gör snart" },
       { uppgift: "Olja trädgårdsmöbler", monster: /möbl/i, prioritet: "Kan vänta" },
@@ -158,7 +159,7 @@ for (const dump of KORDA_DUMPAR) {
             vantat: v.prioritet,
             fick: traff?.prioritet ?? "saknas",
             rum: traff?.rumId ?? null,
-            ok: traff?.prioritet === v.prioritet,
+            ok: [v.prioritet].flat().includes(traff?.prioritet),
           };
         });
         resultat.push({
@@ -195,7 +196,7 @@ for (const dump of KORDA_DUMPAR) {
         })
         .join(" / "),
     );
-    console.log(`${v.uppgift} (regel: ${v.prioritet}) | ${celler.join(" | ")}`);
+    console.log(`${v.uppgift} (regel: ${[v.prioritet].flat().join(" eller ")}) | ${celler.join(" | ")}`);
   }
 }
 console.log("\n## Svarstid och tokens per dump");

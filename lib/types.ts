@@ -55,7 +55,7 @@ export type Rum = {
   vaning: Vaning;
 };
 
-export type Prioritet = "Gör snart" | "Kan vänta";
+export type Prioritet = "Gör snart" | "Planera in" | "Kan vänta";
 export type Insats = "Liten insats" | "Medel insats" | "Stor insats";
 /** Det som läggs till hamnar direkt i Plan som "bekraftad" — det finns ingen bekräftelsekö. */
 export type AtgardTillstand = "bekraftad" | "klar";

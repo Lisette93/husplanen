@@ -28,6 +28,10 @@
   --color-snart-yta: #f6e3d8;
   --color-snart-punkt: #c4673a;
   --color-snart-kort: #a9532b; /* framlyft kort, text papper: 5,5:1 */
+  --color-planera-text: #7a5a1e; /* på planera-yta: 5,2:1 */
+  --color-planera-yta: #f3e7c9;
+  --color-planera-punkt: #b08a3e;
+  --color-planera-kort: #7a5a1e; /* framlyft kort, text papper: 6,1:1 */
   --color-vanta-text: #3a5a40; /* på vänta-yta: 6,3:1 */
   --color-vanta-yta: #e4ece3;
   --color-vanta-punkt: #6b8f71;
@@ -60,6 +64,10 @@
   --color-snart-yta: var(--color-snart-yta);
   --color-snart-punkt: var(--color-snart-punkt);
   --color-snart-kort: var(--color-snart-kort);
+  --color-planera-text: var(--color-planera-text);
+  --color-planera-yta: var(--color-planera-yta);
+  --color-planera-punkt: var(--color-planera-punkt);
+  --color-planera-kort: var(--color-planera-kort);
   --color-vanta-text: var(--color-vanta-text);
   --color-vanta-yta: var(--color-vanta-yta);
   --color-vanta-punkt: var(--color-vanta-punkt);
