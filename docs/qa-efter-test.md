@@ -78,7 +78,7 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R11-10 | Hem, framlyft kort | Q | Tiden ärver versalerna: "GÖR SNART · CA 2 TIM". | 1 | `normal-case` på tiden. |
 | QA-R11-11 | Hem | Q | "Mina först" kan visa min Kan vänta före hushållets otilldelade Planera in (samma logik som QA-R10-09). | 0 | Observation till testerna. |
 | QA-R11-12 | globals.css | B | Tokens för prioritetens text och yta (alla tre nivåer) används inte; kontrasten stämmer (5,16:1 och 6,10:1). | 0 | Behåll för kommande etiketter, eller ta bort. |
-| QA-R11-13 | tests/qa/dead.mjs | B | `\s` i en sträng blir "s" — utskriften visar "Tvätt tuga". Påverkar inte resultatet. | 0 | `\s` eller `String.raw`. |
+| QA-R11-13 | tests/qa/dead.mjs | B | `\s` i en sträng blir "s" — utskriften visar "Tvätt tuga". Påverkar inte resultatet. | 0 | `\\s` eller `String.raw`. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
