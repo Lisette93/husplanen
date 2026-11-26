@@ -29,9 +29,38 @@ function nastaText(datum: string | null, forsta: string): string {
   return `nästa gång ${VECKODAGAR[veckodagFor(datum) - 1]} ${formateraTidslinjedatum(datum)}`;
 }
 
+/** En dag i agendan: sysslornas tillfällen först, sedan åtgärderna med datum. */
+function DagSektion({ dag, forsta, rumNamn }: { dag: Dag; forsta: string; rumNamn: (rumId: string) => string | undefined }) {
+  return (
+    <section className="mb-5">
+      <h3 className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+        {dagrubrik(dag.datum, forsta)}
+      </h3>
+      {dag.sysslor.map((s) => (
+        <SysslaRad key={s.id} syssla={s} datum={dag.datum} />
+      ))}
+      {dag.atgarder.map((a) => (
+        <Link key={a.id} href={`/plan/${a.id}`} className="mb-2 block">
+          <Fack>
+            <span className="flex-1">
+              <span className="block text-sm font-medium text-mork">{a.rubrik}</span>
+              <span className="block text-xs text-text-svag">
+                {rumNamn(a.rumId)} · {a.prioritet}
+              </span>
+            </span>
+            <Tid tid={a.tidsuppskattning} className="text-xs text-text-svag" />
+          </Fack>
+        </Link>
+      ))}
+    </section>
+  );
+}
+
 /**
- * Skärm 11, lätt version: en agenda för de kommande fyra veckorna, dag för dag,
- * med åtgärder som har ett "När?"-datum och sysslornas tillfällen. Under den
+ * Skärm 11, lätt version. Överst "Den här veckan": det som ska göras från idag
+ * till och med söndag. Under den agendan för resten av de fyra veckorna, dag
+ * för dag, med åtgärder som har ett "När?"-datum och sysslornas tillfällen —
+ * varje dag står bara på ett ställe. Under den
  * alla sysslor med hur ofta och när de görs nästa gång — så att sysslor med
  * långa intervall (halvår, år) syns även när de ligger utanför agendan. Ingen
  * månadsvy, inga notiser, ingen synk (BUILD_PLAN: utanför planen).
@@ -55,38 +84,42 @@ export default function KalenderPage() {
     for (const datum of tillfallen(s, forsta, sista)) dagFor(datum).sysslor.push(s);
   }
   const agenda = [...dagar.values()].sort((a, b) => (a.datum < b.datum ? -1 : 1));
+  // Veckan slutar på söndag (veckodag 7).
+  const sondag = plusDagar(forsta, 7 - veckodagFor(forsta));
+  const veckan = agenda.filter((d) => d.datum <= sondag);
+  const senare = agenda.filter((d) => d.datum > sondag);
+  const rumNamn = (rumId: string) => rum.find((r) => r.id === rumId)?.namn;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-28">
       <h1 className="mb-4 font-fraunces text-[25px] leading-tight text-mork">Kalender</h1>
 
-      {agenda.length === 0 && (
-        <p className="text-sm leading-relaxed text-text-svag">Inget inplanerat de kommande fyra veckorna.</p>
-      )}
-
-      {agenda.map((dag) => (
-        <section key={dag.datum} className="mb-5">
-          <h2 className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-            {dagrubrik(dag.datum, forsta)}
-          </h2>
-          {dag.sysslor.map((s) => (
-            <SysslaRad key={s.id} syssla={s} datum={dag.datum} />
-          ))}
-          {dag.atgarder.map((a) => (
-            <Link key={a.id} href={`/plan/${a.id}`} className="mb-2 block">
-              <Fack>
-                <span className="flex-1">
-                  <span className="block text-sm font-medium text-mork">{a.rubrik}</span>
-                  <span className="block text-xs text-text-svag">
-                    {rum.find((r) => r.id === a.rumId)?.namn} · {a.prioritet}
-                  </span>
-                </span>
-                <Tid tid={a.tidsuppskattning} className="text-xs text-text-svag" />
-              </Fack>
+      <section aria-labelledby="den-har-veckan" className="mb-3">
+        <h2 id="den-har-veckan" className="mb-3 font-fraunces text-[19px] text-mork">
+          Den här veckan
+        </h2>
+        {veckan.length === 0 ? (
+          <div className="mb-5">
+            <p className="text-sm leading-relaxed text-text-svag">Inget planerat den här veckan</p>
+            <Link href="/plan" className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-terra">
+              Planera in en åtgärd →
             </Link>
+          </div>
+        ) : (
+          veckan.map((dag) => <DagSektion key={dag.datum} dag={dag} forsta={forsta} rumNamn={rumNamn} />)
+        )}
+      </section>
+
+      {senare.length > 0 && (
+        <section aria-labelledby="senare" className="mb-3">
+          <h2 id="senare" className="mb-3 font-fraunces text-[19px] text-mork">
+            Senare
+          </h2>
+          {senare.map((dag) => (
+            <DagSektion key={dag.datum} dag={dag} forsta={forsta} rumNamn={rumNamn} />
           ))}
         </section>
-      ))}
+      )}
 
       {sysslor.length > 0 && (
         <section className="mt-3">
