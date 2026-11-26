@@ -66,6 +66,19 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R10-13 | Onboarding steg 3 | Q | "Bjud in dem …" lovar en inbjudan som inte går att göra (Dela länk är dold). | 0 | Observation till testerna: notera om någon försöker bjuda in. |
 | QA-R10-14 | Bygg | B | eslint ger 7 varningar i tests/qa/*.mjs, inga i appen. | 0 | Ignorera tests/qa i eslint, eller städa filerna. |
 | QA-R10-15 | Kod | B | Kommentaren i `app/globals.css` säger 5,5:1 för papper på #A9532B; uppmätt 5,10:1 (klarar 4,5:1). | 0 | Rätta kommentaren. |
+| QA-R11-01 | Ändra-dialogen | T | Vid 200 % zoom blir fälten Från/Till ca 70 px breda och siffrorna klipps; När?-raden går utanför kanten (fanns före). Ifyllda fält saknar synlig etikett (bara sr-only). `components/plan/AndraForslagDialog.tsx` | 2 | `flex-wrap` och `min-w` på raderna, synliga etiketter "Från" och "Till". |
+| QA-R11-02 | Tidslinje-dialogen | Q | Mitten av uppskattningen förifylls som verklig kostnad och fokus står på Spara — ett tryck sparar en gissning i historiken och "Lagt på huset i år" (0–0 ger "0 kr"). `components/tidslinje/TidslinjeDialog.tsx` | 2 | Fältet tomt med uppskattningen som platshållare, eller en flagga som visar "ca" i Tidslinjen tills beloppet ändrats. Observera om testpersonerna rättar beloppet. |
+| QA-R11-03 | Plan | T | Grupprubrikerna är `div`, och länknamnet på raden saknar prioritet — skärmläsaren får inte veta nivån (fanns före, väger tyngre med tre nivåer). `plan/AtgarderFlik.tsx` | 2 | Grupprubrikerna som `h3`, eller prioriteten som sr-only i länken. |
+| QA-R11-04 | Plan, Hem | T | Punkterna för Gör snart och Planera in är svåra att skilja vid deuteranopi (simulerat ΔE 4,5). Texten bär betydelsen, så WCAG klaras. | 1 | Åtgärda R11-03; överväg olika form per nivå. |
+| QA-R11-05 | Ändra-dialogen | Q | Ingen validering av kostnad: negativa blir 0, decimaler avrundas trots `step=100`, orimligt stora belopp sparas. `lib/kostnad.ts` | 1 | Rimligt `max` och felmeddelande, eller ta bort `step`. |
+| QA-R11-06 | Klockikonen | Q | `formateraTid` ger "ca under en tim", "ca några tim" för fritexttider som AI:n ibland ger. `components/ui/Tid.tsx` | 1 | "ca" bara före siffra/en/ett; korta "timmar" bara efter siffra. |
+| QA-R11-07 | Plan (320 px) | Q | Kostnaden bryts mitt i ("ca" / "50–150 kr"). `plan/AtgarderFlik.tsx` | 1 | `whitespace-nowrap` runt kostnaden. |
+| QA-R11-08 | Kalender, tom vecka | Q | "Planera in en åtgärd →" krockar med prioritetsnamnet, och det syns inte i Plan hur man sätter datum. | 1 | T.ex. "Sätt datum på en åtgärd i Plan →". |
+| QA-R11-09 | Uppgiftsdetalj, klar | Q | En klar åtgärd visar fortfarande den uppskattade kostnaden, inte den verkliga. | 1 | Dölj uppskattningen när den är klar, eller visa verklig kostnad. |
+| QA-R11-10 | Hem, framlyft kort | Q | Tiden ärver versalerna: "GÖR SNART · CA 2 TIM". | 1 | `normal-case` på tiden. |
+| QA-R11-11 | Hem | Q | "Mina först" kan visa min Kan vänta före hushållets otilldelade Planera in (samma logik som QA-R10-09). | 0 | Observation till testerna. |
+| QA-R11-12 | globals.css | B | Tokens för prioritetens text och yta (alla tre nivåer) används inte; kontrasten stämmer (5,16:1 och 6,10:1). | 0 | Behåll för kommande etiketter, eller ta bort. |
+| QA-R11-13 | tests/qa/dead.mjs | B | `\s` i en sträng blir "s" — utskriften visar "Tvätt tuga". Påverkar inte resultatet. | 0 | `\s` eller `String.raw`. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
@@ -78,3 +91,5 @@ Det här har inte kunnat testas utanför riktiga enheter. Kör det i samband med
 - Serverns gräns på 40 s mot en riktigt långsam modell.
 - Datumväljaren för "Första gången" och tangentbordet över snabbpanelen på iOS och Android (omgång 10).
 - Riktig sortering i snabbpanelen med lång text, cirka 2000 tecken (omgång 10 gjorde ett riktigt anrop med två rader).
+- Hur VoiceOver och TalkBack läser "Uppskattad tid" och kostnadsintervallen, och siffertangentbordet för kostnadsfälten på iOS (omgång 11).
+- "Den här veckan" en söndag, då veckan bara är en dag (omgång 11).
