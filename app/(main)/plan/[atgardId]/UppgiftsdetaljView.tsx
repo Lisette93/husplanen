@@ -12,6 +12,7 @@ import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { getPerson, getAktuellPerson, uppraknaNamn, formateraTidslinjedatum } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
+import { formateraKostnad } from "@/lib/kostnad";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
   const tillbaka = useTillbaka("/plan");
@@ -86,13 +87,20 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           <button
             type="button"
             onClick={() => setVisaAndraDialog(true)}
-            aria-label="Ändra rum, prioritet och datum"
+            aria-label="Ändra rum, prioritet, kostnad och datum"
             className="min-h-[44px] shrink-0 px-1 text-[13px] font-medium text-terra"
           >
             Ändra
           </button>
         )}
       </div>
+
+      {atgard.uppskattadKostnad && (
+        <p className="mb-4 text-[13px] text-text">
+          Uppskattad kostnad:{" "}
+          <span className="font-medium text-mork">{formateraKostnad(atgard.uppskattadKostnad)}</span>
+        </p>
+      )}
 
       <button
         type="button"
@@ -162,6 +170,8 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       </div>
 
       <TidslinjeDialog
+        // Ny för varje öppning, så att den förifyllda kostnaden följer en ändrad uppskattning.
+        key={visaTidslinjeDialog ? "tidslinje-oppen" : "tidslinje-stangd"}
         atgard={atgard}
         open={visaTidslinjeDialog}
         onClose={() => setVisaTidslinjeDialog(false)}

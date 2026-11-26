@@ -10,6 +10,7 @@ import { PrioritetPunkt } from "@/components/ui/Prioritet";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { PRIORITETER } from "@/lib/prioritet";
+import { formateraKostnad, formateraTotal, summeraKostnader } from "@/lib/kostnad";
 import type { Atgard, Rum } from "@/lib/types";
 
 /**
@@ -32,6 +33,7 @@ function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
           <span className="flex items-center justify-between gap-2">
             <span className="text-xs text-text-svag">
               {rum?.namn} · {atgard.tidsuppskattning}
+              {atgard.uppskattadKostnad && ` · ${formateraKostnad(atgard.uppskattadKostnad)}`}
             </span>
             {atgard.tilldeladePersonIds[0] && (
               <Avatar
@@ -66,6 +68,8 @@ export function AtgarderFlik() {
 
   const rumForId = (rumId: string) => rum.find((r) => r.id === rumId);
   const atgarder = allaAtgarder.filter((a) => a.tillstand !== "klar");
+  const total = summeraKostnader(atgarder.map((a) => a.uppskattadKostnad));
+  const utanUppskattning = atgarder.filter((a) => !a.uppskattadKostnad).length;
 
   if (atgarder.length === 0) {
     return (
@@ -95,7 +99,15 @@ export function AtgarderFlik() {
   return (
     <div className="flex flex-1 flex-col">
       <h2 className="mb-1 font-fraunces text-2xl text-mork">Alla åtgärder</h2>
-      <p className="mb-5 text-[13px] text-text-svag">{atgarder.length} att göra</p>
+      <p className={`text-[13px] text-text-svag ${total ? "mb-1" : "mb-5"}`}>{atgarder.length} att göra</p>
+      {total && (
+        <p className="mb-5 text-[13px] text-text">
+          Uppskattat totalt: <span className="font-medium text-mork">{formateraTotal(total)}</span>
+          {utanUppskattning > 0 && (
+            <span className="text-text-svag"> · {utanUppskattning} utan uppskattning</span>
+          )}
+        </p>
+      )}
 
       {PRIORITETER.map((prioritet) => {
         const grupp = atgarder.filter((a) => a.prioritet === prioritet);

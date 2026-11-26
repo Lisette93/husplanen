@@ -81,6 +81,7 @@ export default function OnboardingSorteringPage() {
           prioritet: f.prioritet,
           insats: f.insats,
           tidsuppskattning: f.tidsuppskattning,
+          uppskattadKostnad: f.uppskattadKostnad,
           avsandare: { typ: "person" as const, personId },
         })),
       );

@@ -2,7 +2,7 @@
 // tidsstyrda stubben (lib/dumpStub.ts, borttagen); samma exporterade form
 // (DumpForslag, sorteraDumptext) så väntan/sorterings-skärmen ändrades minimalt.
 import { PRIORITETSVIKT } from "./prioritet";
-import type { Insats, Prioritet, Rum } from "./types";
+import type { Insats, Kostnadsintervall, Prioritet, Rum } from "./types";
 
 /** Det modellen behöver veta om ett rum. Rum som inte skapats än (onboardingen) skickas med sitt tempId. */
 export type RumForSortering = Pick<Rum, "id" | "namn">;
@@ -14,6 +14,7 @@ export type DumpForslag = {
   prioritet: Prioritet;
   insats: Insats;
   tidsuppskattning: string;
+  uppskattadKostnad?: Kostnadsintervall;
   traffatRum: boolean;
 };
 

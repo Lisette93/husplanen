@@ -3,7 +3,7 @@
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { hamta, hamtaPaServern, prenumerera, uppdatera, type HemData, type HusProfil } from "./hemStore";
 import { idag } from "./kalender";
-import type { Atgard, Avsandare, Insats, Person, Prioritet, Rum, RumsTyp, Syssla, Tidslinjepost, Vaning } from "./types";
+import type { Atgard, Avsandare, Insats, Kostnadsintervall, Person, Prioritet, Rum, RumsTyp, Syssla, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
   namn: string;
@@ -23,11 +23,17 @@ export type NyAtgard = {
   prioritet: Prioritet;
   insats: Insats;
   tidsuppskattning: string;
+  uppskattadKostnad?: Kostnadsintervall;
   avsandare: Avsandare;
 };
 
-/** Ändra-dialogen: rum, prioritet och det valfria "När?"-datumet (null tar bort det). */
-export type AtgardsAndring = { rumId: string; prioritet: Prioritet; narDatum: string | null };
+/** Ändra-dialogen: rum, prioritet, uppskattad kostnad och det valfria "När?"-datumet (null tar bort det). */
+export type AtgardsAndring = {
+  rumId: string;
+  prioritet: Prioritet;
+  narDatum: string | null;
+  uppskattadKostnad: Kostnadsintervall | null;
+};
 
 type RumDataContextValue = {
   /**
@@ -230,13 +236,18 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
-    /** Ändra-dialogen (förslagskortet och uppgiftsdetaljen): rum, prioritet och "När?". */
+    /** Ändra-dialogen (förslagskortet och uppgiftsdetaljen): rum, prioritet, kostnad och "När?". */
     function andraRumOchPrioritet(atgardId: string, andring: AtgardsAndring) {
       flyttaAtgard(atgardId, andring.rumId);
       setAtgarder((forra) =>
         forra.map((a) =>
           a.id === atgardId
-            ? { ...a, prioritet: andring.prioritet, narDatum: andring.narDatum ?? undefined }
+            ? {
+                ...a,
+                prioritet: andring.prioritet,
+                narDatum: andring.narDatum ?? undefined,
+                uppskattadKostnad: andring.uppskattadKostnad ?? undefined,
+              }
             : a,
         ),
       );

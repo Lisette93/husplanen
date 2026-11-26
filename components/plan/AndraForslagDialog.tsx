@@ -6,6 +6,7 @@ import { Beslut } from "@/components/ui/Beslut";
 import { RadioRow } from "@/components/ui/RadioRow";
 import { useRumData } from "@/lib/RumDataContext";
 import { PRIORITETER, PRIORITETSBESKRIVNING } from "@/lib/prioritet";
+import { rensaIntervall } from "@/lib/kostnad";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 type AndraForslagDialogProps = {
@@ -16,20 +17,28 @@ type AndraForslagDialogProps = {
 };
 
 /**
- * Rätta rum och prioritet och välj ett valfritt "När?"-datum (syns i
- * Kalender) — från "Ändra" på Plans kort och i uppgiftsdetaljen (skärm 2).
+ * Rätta rum, prioritet och uppskattad kostnad och välj ett valfritt
+ * "När?"-datum (syns i Kalender) — från "Ändra" på Plans kort och i uppgiftsdetaljen (skärm 2).
  * Alla i hushållet får ändra; det finns ingen planerarrätt.
  */
-export function AndraForslagDialog({ atgard, titel = "Ändra rum och prioritet", open, onClose }: AndraForslagDialogProps) {
+export function AndraForslagDialog({ atgard, titel = "Ändra åtgärden", open, onClose }: AndraForslagDialogProps) {
   const { rum, andraRumOchPrioritet } = useRumData();
   const rumfaltId = useId();
   const [rumId, setRumId] = useState(atgard.rumId);
   const [prioritet, setPrioritet] = useState<Prioritet>(atgard.prioritet);
   const datumfaltId = useId();
   const [narDatum, setNarDatum] = useState(atgard.narDatum ?? "");
+  const kostnadsfaltId = useId();
+  const [kostnadMin, setKostnadMin] = useState(atgard.uppskattadKostnad ? String(atgard.uppskattadKostnad.min) : "");
+  const [kostnadMax, setKostnadMax] = useState(atgard.uppskattadKostnad ? String(atgard.uppskattadKostnad.max) : "");
 
   function spara() {
-    andraRumOchPrioritet(atgard.id, { rumId, prioritet, narDatum: narDatum || null });
+    // Ett ensamt värde blir ett intervall på ett belopp; två tomma fält tar bort uppskattningen.
+    const uppskattadKostnad =
+      kostnadMin === "" && kostnadMax === ""
+        ? null
+        : rensaIntervall(Number(kostnadMin || kostnadMax), Number(kostnadMax || kostnadMin));
+    andraRumOchPrioritet(atgard.id, { rumId, prioritet, narDatum: narDatum || null, uppskattadKostnad });
     onClose();
   }
 
@@ -70,6 +79,44 @@ export function AndraForslagDialog({ atgard, titel = "Ändra rum och prioritet",
             onChange={() => setPrioritet(alt)}
           />
         ))}
+      </fieldset>
+
+      <fieldset className="mt-4">
+        <legend className="mb-1.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+          Uppskattad kostnad
+        </legend>
+        <div className="flex items-center gap-2">
+          <label htmlFor={`${kostnadsfaltId}-min`} className="sr-only">
+            Från, kronor
+          </label>
+          <input
+            id={`${kostnadsfaltId}-min`}
+            type="number"
+            min={0}
+            step={100}
+            inputMode="numeric"
+            placeholder="Från"
+            value={kostnadMin}
+            onChange={(event) => setKostnadMin(event.target.value)}
+            className="min-h-[52px] w-0 flex-1 rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+          />
+          <span aria-hidden="true" className="text-sm text-text-svag">–</span>
+          <label htmlFor={`${kostnadsfaltId}-max`} className="sr-only">
+            Till, kronor
+          </label>
+          <input
+            id={`${kostnadsfaltId}-max`}
+            type="number"
+            min={0}
+            step={100}
+            inputMode="numeric"
+            placeholder="Till"
+            value={kostnadMax}
+            onChange={(event) => setKostnadMax(event.target.value)}
+            className="min-h-[52px] w-0 flex-1 rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+          />
+          <span className="text-[13px] text-text-svag">kr</span>
+        </div>
       </fieldset>
 
       <label

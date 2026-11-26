@@ -57,6 +57,8 @@ export type Rum = {
 
 export type Prioritet = "Gör snart" | "Planera in" | "Kan vänta";
 export type Insats = "Liten insats" | "Medel insats" | "Stor insats";
+/** Uppskattad kostnad i hela kronor, t.ex. { min: 500, max: 1500 }. */
+export type Kostnadsintervall = { min: number; max: number };
 /** Det som läggs till hamnar direkt i Plan som "bekraftad" — det finns ingen bekräftelsekö. */
 export type AtgardTillstand = "bekraftad" | "klar";
 
@@ -70,6 +72,8 @@ export type Atgard = {
   prioritet: Prioritet;
   insats: Insats;
   tidsuppskattning: string;
+  /** Uppskattad kostnad (AI:n eller Ändra-dialogen). Saknas på äldre åtgärder. */
+  uppskattadKostnad?: Kostnadsintervall;
   forarbetslista: string[];
   /** De punkter i forarbetslista som bockats av (skärm 2). */
   avbockatForarbete?: string[];

@@ -40,6 +40,8 @@ const ForslagSchema = z.object({
   motivering: z
     .string()
     .describe("En till två meningar på svenska som förklarar varför uppgiften är värd att göra."),
+  kostnadMin: z.number().int().describe("Lägsta rimliga kostnad i svenska kronor, t.ex. 500."),
+  kostnadMax: z.number().int().describe("Högsta rimliga kostnad i svenska kronor, t.ex. 1500."),
 });
 const SvarSchema = z.object({ forslag: z.array(ForslagSchema) });
 

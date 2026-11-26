@@ -7,6 +7,7 @@ import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { rensaIntervall } from "@/lib/kostnad";
 
 const MAX_TEXT_LENGTH = 2000;
 
@@ -21,6 +22,8 @@ const ForslagSchema = z.object({
   motivering: z
     .string()
     .describe("En till två meningar på svenska som förklarar varför uppgiften är värd att göra."),
+  kostnadMin: z.number().int().describe("Lägsta rimliga kostnad i svenska kronor, t.ex. 500."),
+  kostnadMax: z.number().int().describe("Högsta rimliga kostnad i svenska kronor, t.ex. 1500."),
 });
 
 const SvarSchema = z.object({
@@ -30,7 +33,7 @@ const SvarSchema = z.object({
 function systemPrompt(rumlista: string): string {
   return `Du är sorteringsmotorn i Husplanen, en app som hjälper husägare hålla koll på husunderhåll.
 
-Användaren har skrivit av sig i fritext — en sak per rad är vanligast, men raderna kan vara slarviga: flera saker på samma rad, ingen radbrytning alls, eller väldigt kortfattat. Din uppgift är att dela upp texten i enskilda uppgifter och för varje uppgift avgöra rum, prioritet, insats, tidsuppskattning och en kort motivering — exakt som en omtänksam partner som läser igenom listan och sorterar den.
+Användaren har skrivit av sig i fritext — en sak per rad är vanligast, men raderna kan vara slarviga: flera saker på samma rad, ingen radbrytning alls, eller väldigt kortfattat. Din uppgift är att dela upp texten i enskilda uppgifter och för varje uppgift avgöra rum, prioritet, insats, tidsuppskattning, ungefärlig kostnad och en kort motivering — exakt som en omtänksam partner som läser igenom listan och sorterar den.
 
 Tillgängliga rum (välj rumId ENDAST bland dessa, ange id:t exakt som det står):
 ${rumlista}
@@ -58,6 +61,7 @@ Regler:
   - lösöre, även när det hör till en årstid, t.ex. ställa in cyklarna eller tvätta utemattorna — säsongskritiskt gäller bara huset och fasta installationer
 - Exempel: "kranen droppar" → Gör snart (läcka). "byta filter i ventilationen" → Planera in (rutin som är dags). "måla om staketet" → Kan vänta (estetik). "det luktar fukt i källaren" → Gör snart (fukt). "frysen bildar mycket is" → Planera in (kan gå sönder).
 - Insats: "Liten insats" (under en timme, klarar man själv), "Medel insats" (några timmar, visst kunnande), "Stor insats" (en dag eller mer, oftast hantverkare).
+- Kostnad (kostnadMin–kostnadMax): ett realistiskt intervall i svenska kronor med dagens svenska priser. Avgör först om uppgiften rimligen görs själv (räkna bara material och enklare verktyg) eller av hantverkare (räkna arbete och material inklusive moms, efter rotavdrag). Avrunda till jämna belopp (t.ex. 200–500, 1 500–4 000, 25 000–60 000). Kostar det inget alls, t.ex. att olja en dörr med olja man har hemma eller att tömma en utekran, ange 0–0 eller ett litet intervall som 0–100.
 - Motivering: konkret och sakligt, aldrig alarmistiskt — samma ton som resten av appen. Förklara varför just den här uppgiften är värd att göra. Exakt en mening, högst cirka 15 ord, och börja inte med "Därför". T.ex. "Ett löst trappsteg är en snubbelrisk."
 - Skriv motiveringen på vardagssvenska, som man säger det till någon i hushållet. Använd inte ord från reglerna ovan, som "lösöre", "säsongskritiskt", "fasta installationer", "rutinunderhåll", "estetik" eller "följdskador". Säg i stället vad det betyder för just det här, t.ex. "Cyklarna klarar sig ute en tid till, det skadar inte huset" i stället för "Cyklarna är lösöre".
 - Rubriken ska vara kort och gå att förstå utan resten av texten.
@@ -126,10 +130,11 @@ export async function POST(request: Request) {
     }
 
     const rumIds = new Set(rum.map((r) => r.id));
-    const forslag = response.parsed_output.forslag.map((f) => ({
+    const forslag = response.parsed_output.forslag.map(({ kostnadMin, kostnadMax, ...f }) => ({
       ...f,
       rumId: rumIds.has(f.rumId) ? f.rumId : rum[0].id,
       traffatRum: rumIds.has(f.rumId),
+      uppskattadKostnad: rensaIntervall(kostnadMin, kostnadMax) ?? undefined,
     }));
 
     return NextResponse.json({ ok: true, forslag });
