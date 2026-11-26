@@ -6,6 +6,7 @@ import { Pill } from "@/components/ui/Pill";
 import { Beslut } from "@/components/ui/Beslut";
 import { Avatar } from "@/components/ui/Avatar";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { Tid } from "@/components/ui/Tid";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
@@ -80,7 +81,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       <h1 className="mb-1.5 font-fraunces text-2xl text-mork">{atgard.rubrik}</h1>
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="text-[13px] text-text-svag">
-          {atgard.tidsuppskattning} · {atgard.prioritet} · {rum?.namn}
+          <Tid tid={atgard.tidsuppskattning} className="align-bottom" /> · {atgard.prioritet} · {rum?.namn}
           {atgard.narDatum && ` · ${formateraTidslinjedatum(atgard.narDatum)}`}
         </p>
         {!klar && (

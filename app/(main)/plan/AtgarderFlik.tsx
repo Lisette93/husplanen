@@ -7,6 +7,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { LaggTill } from "@/components/plan/LaggTill";
 import { PrioritetPunkt } from "@/components/ui/Prioritet";
+import { Tid } from "@/components/ui/Tid";
 import { getPerson, uppraknaNamn } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { PRIORITETER } from "@/lib/prioritet";
@@ -32,7 +33,7 @@ function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
           <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
           <span className="flex items-center justify-between gap-2">
             <span className="text-xs text-text-svag">
-              {rum?.namn} · {atgard.tidsuppskattning}
+              {rum?.namn} · <Tid tid={atgard.tidsuppskattning} className="align-bottom" />
               {atgard.uppskattadKostnad && ` · ${formateraKostnad(atgard.uppskattadKostnad)}`}
             </span>
             {atgard.tilldeladePersonIds[0] && (

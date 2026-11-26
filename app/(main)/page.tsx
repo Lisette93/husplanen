@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/Avatar";
 import { PrioritetPunkt } from "@/components/ui/Prioritet";
+import { Tid } from "@/components/ui/Tid";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { SysslaRad } from "@/components/kalender/SysslaRad";
 import { LaggTill } from "@/components/plan/LaggTill";
@@ -89,7 +90,7 @@ function Hem() {
             className={`mb-3 rounded-papper p-5 text-papper ${kortfarg?.yta}`}
           >
             <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[1.5px]">
-              {forsta.prioritet} · {forsta.tidsuppskattning}
+              {forsta.prioritet} · <Tid tid={forsta.tidsuppskattning} className="align-bottom" />
             </div>
             <h2 className="mb-1.5 font-fraunces text-[21px] leading-snug">
               <Link href={`/plan/${forsta.id}`} className="underline-offset-4 hover:underline">
@@ -122,7 +123,7 @@ function Hem() {
                   {rumFor(atgard.rumId)?.namn} · {atgard.prioritet}
                 </span>
               </span>
-              <span className="text-xs text-text-svag">{atgard.tidsuppskattning}</span>
+              <Tid tid={atgard.tidsuppskattning} className="text-xs text-text-svag" />
             </Link>
           ))}
           <Link

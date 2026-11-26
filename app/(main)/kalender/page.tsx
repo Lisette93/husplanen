@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fack } from "@/components/ui/Fack";
+import { Tid } from "@/components/ui/Tid";
 import { SysslaRad } from "@/components/kalender/SysslaRad";
 import { formateraTidslinjedatum, getPerson } from "@/lib/data";
 import { idag, nastaTillfalle, plusDagar, tillfallen, UPPREPNING_TEXT, veckodagFor, VECKODAGAR } from "@/lib/kalender";
@@ -80,7 +81,7 @@ export default function KalenderPage() {
                     {rum.find((r) => r.id === a.rumId)?.namn} · {a.prioritet}
                   </span>
                 </span>
-                <span className="text-xs text-text-svag">{a.tidsuppskattning}</span>
+                <Tid tid={a.tidsuppskattning} className="text-xs text-text-svag" />
               </Fack>
             </Link>
           ))}
