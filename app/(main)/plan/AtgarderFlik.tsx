@@ -115,9 +115,10 @@ export function AtgarderFlik() {
         if (grupp.length === 0) return null;
         return (
           <div key={prioritet}>
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            {/* QA-R11-03: en riktig rubrik, så att skärmläsare hör prioriteten och kan hoppa mellan grupperna. */}
+            <h2 className="mb-2 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
               {prioritet}
-            </div>
+            </h2>
             {grupp.map((atgard) => (
               <AtgardRad key={atgard.id} atgard={atgard} rum={rumForId(atgard.rumId)} />
             ))}
