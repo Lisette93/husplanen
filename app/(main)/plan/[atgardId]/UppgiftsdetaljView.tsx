@@ -171,7 +171,7 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
       </div>
 
       <TidslinjeDialog
-        // Ny för varje öppning, så att den förifyllda kostnaden följer en ändrad uppskattning.
+        // Ny för varje öppning: tomma fält och den aktuella uppskattningen.
         key={visaTidslinjeDialog ? "tidslinje-oppen" : "tidslinje-stangd"}
         atgard={atgard}
         open={visaTidslinjeDialog}

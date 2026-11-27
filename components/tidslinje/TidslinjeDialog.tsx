@@ -6,7 +6,7 @@ import { Beslut } from "@/components/ui/Beslut";
 import { formateraDagOchManad, getAktuellPerson } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { visaKvitto } from "@/lib/kvitto";
-import { formateraKostnad, forslagPaVerkligKostnad } from "@/lib/kostnad";
+import { formateraTotal, forslagPaVerkligKostnad } from "@/lib/kostnad";
 import type { Atgard } from "@/lib/types";
 
 type TidslinjeDialogProps = {
@@ -21,18 +21,18 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
   const sparaKnappRef = useRef<HTMLButtonElement>(null);
   const faltId = useId();
 
-  // Den uppskattade kostnaden föreslås som verklig kostnad; skriv över med vad det kostade.
-  const forifylldKostnad = atgard.uppskattadKostnad
-    ? String(forslagPaVerkligKostnad(atgard.uppskattadKostnad))
-    : "";
-  const [kostnad, setKostnad] = useState(forifylldKostnad);
+  // QA-R11-02: fältet är tomt, så att en gissning aldrig sparas som verklig kostnad av
+  // misstag. Uppskattningen står under fältet, och "Använd uppskattningen" fyller i den
+  // för den som inte vet det exakta beloppet.
+  const uppskattning = atgard.uppskattadKostnad;
+  const [kostnad, setKostnad] = useState("");
   const [leverantor, setLeverantor] = useState("");
   const [kvitto, setKvitto] = useState(false);
   const [garantiAktiv, setGarantiAktiv] = useState(false);
   const [garantiAr, setGarantiAr] = useState("");
 
   function nollstall() {
-    setKostnad(forifylldKostnad);
+    setKostnad("");
     setLeverantor("");
     setKvitto(false);
     setGarantiAktiv(false);
@@ -89,15 +89,24 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           placeholder="0"
           value={kostnad}
           onChange={(event) => setKostnad(event.target.value)}
-          aria-describedby={atgard.uppskattadKostnad ? `${faltId}-uppskattat` : undefined}
+          aria-describedby={uppskattning ? `${faltId}-uppskattat` : undefined}
           className="w-full self-stretch bg-transparent text-[15px] text-mork placeholder:text-text-svag focus:outline-none"
         />
         <span className="text-[13px] text-text-svag">kr</span>
       </div>
-      {atgard.uppskattadKostnad && (
-        <p id={`${faltId}-uppskattat`} className="-mt-1 mb-2.5 text-xs text-text-svag">
-          Uppskattat: {formateraKostnad(atgard.uppskattadKostnad)}. Ändra till vad det kostade.
-        </p>
+      {uppskattning && (
+        <div className="-mt-1 mb-2.5 flex flex-wrap items-center justify-between gap-x-3">
+          <p id={`${faltId}-uppskattat`} className="text-xs text-text-svag">
+            Uppskattat: {formateraTotal(uppskattning)}
+          </p>
+          <button
+            type="button"
+            onClick={() => setKostnad(String(forslagPaVerkligKostnad(uppskattning)))}
+            className="min-h-[44px] text-[13px] font-medium text-terra"
+          >
+            Använd uppskattningen
+          </button>
+        </div>
       )}
 
       <label htmlFor={`${faltId}-leverantor`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
