@@ -52,9 +52,7 @@ export default function OnboardingHusPage() {
         Steg 1 av 4
       </div>
       <h1 className="mb-6 font-fraunces text-[26px] leading-[1.2] text-mork">
-        Vad är det
-        <br />
-        för hus?
+        Vad är det för hus?
       </h1>
       <fieldset className="mb-6">
         <legend className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">

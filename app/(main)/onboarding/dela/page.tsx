@@ -36,9 +36,7 @@ export default function OnboardingDelaPage() {
         Steg 3 av 4
       </div>
       <h1 className="mb-5 font-fraunces text-[26px] leading-[1.2] text-mork">
-        Bor ni
-        <br />
-        flera här?
+        Bor ni flera här?
       </h1>
       <fieldset className="mb-1">
         <legend className="sr-only">Bor ni flera här?</legend>

@@ -69,9 +69,7 @@ export default function OnboardingRumPage() {
         Steg 2 av 4
       </div>
       <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-        Vilka rum
-        <br />
-        har du?
+        Vilka rum har du?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
         Vanligt i {BOSTADSTYP_LABEL[bostadstyp]} från {husetsAlder(husProfil)}. Ändra det som inte

@@ -132,9 +132,7 @@ export default function TidslinjePage() {
         </Link>
       </div>
       <h1 className="mb-4 font-fraunces text-[25px] leading-tight text-mork">
-        Vad ni har gjort
-        <br />
-        med huset.
+        Vad ni har gjort med huset.
       </h1>
 
       <Papper className="mb-5">

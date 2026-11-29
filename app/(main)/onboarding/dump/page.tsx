@@ -50,9 +50,7 @@ export default function OnboardingDumpPage() {
         Steg 4 av 4
       </div>
       <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
-        Vad behöver göras
-        <br />
-        i huset?
+        Vad behöver göras i huset?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
         Skriv allt du kommer på, en sak per rad. Du kan ändra efteråt.
