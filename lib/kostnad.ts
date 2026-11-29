@@ -4,10 +4,10 @@ import type { Kostnadsintervall } from "./types";
 
 const kr = (belopp: number) => belopp.toLocaleString("sv-SE");
 
-/** "ca 500–1 500 kr", "ca 300 kr" eller "ingen kostnad". */
+/** "ca 500–1 500 kr", "1 200 kr" (ett exakt belopp, utan "ca") eller "ingen kostnad". */
 export function formateraKostnad({ min, max }: Kostnadsintervall): string {
   if (max === 0) return "ingen kostnad";
-  if (min === max) return `ca ${kr(max)} kr`;
+  if (min === max) return `${kr(max)} kr`;
   return `ca ${kr(min)}–${kr(max)} kr`;
 }
 

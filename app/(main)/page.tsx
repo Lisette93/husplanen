@@ -80,7 +80,7 @@ function Hem() {
       <h1 className="mb-1 font-fraunces text-[28px] leading-tight text-mork">Hej {viewer.namn}</h1>
       <p className="mb-5 text-[13px] text-text-svag">
         {oppna.length} {oppna.length === 1 ? "åtgärd" : "åtgärder"}
-        {total && total.max > 0 && ` · ca ${formateraTotal(total)} uppskattat`}
+        {total && total.max > 0 && ` · ${total.min === total.max ? "" : "ca "}${formateraTotal(total)} uppskattat`}
       </p>
 
       {forsta ? (
