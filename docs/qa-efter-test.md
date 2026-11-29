@@ -84,6 +84,23 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R12-02 | Tidslinje-dialogen | Q | 0–0 står som "Uppskattat: 0 kr" här men "ingen kostnad" i Plan och detaljvyn. | 1 | "Uppskattat: ingen kostnad", eller dölj knappen vid 0. |
 | QA-R12-03 | Tidslinje-dialogen | T | Vid 200 % text är innehållet högre än dialogen; Spara hamnar under kanten men går att scrolla till (startfokus på Spara). | 0 | Observation. |
 | QA-R12-04 | Hem | T | Vid dubbel textstorlek blir Hem 386 px brett i 375 px (fanns före omgången; elementet inte identifierat). | 1 | Leta upp elementet som inte bryts. |
+| QA-R13-01 | Onboarding steg 2 | Q | Ett eget rum med samma namn som ett befintligt ("Sovrum") ger två rum som båda heter "Sovrum"; `laggTillEgetRum` numrerar inte om. `app/(main)/onboarding/rum/page.tsx` | 2 | `numrera([...rum, nytt], sortFor(nytt.namn))` även här. |
+| QA-R13-02 | Tidslinje-dialogen | Q | "Vem gjorde det?" har alltid den aktuella personen som förval, även när åtgärden är tilldelad någon annan. Ett snabbt Spara ger fel person i historiken. `components/tidslinje/TidslinjeDialog.tsx` | 2 | Förval: första tilldelade personen, annars den aktuella. |
+| QA-R13-03 | Tidslinje-dialogen | Q | Firma utan namn sparas utan leverantör och utförare, så att en firma gjorde jobbet försvinner. | 1 | Spara "Firma" som leverantör när namnet är tomt. |
+| QA-R13-04 | Detaljvyn, Berätta mer | Q | Bedöm igen skriver över prio, tid och kostnad även när användaren själv satt dem (snabbpanelen, Ändra). `lib/RumDataContext.tsx` (`uppdateraBedomning`) | 1 | Behåll manuellt satta värden, eller visa före/efter i kvittot. |
+| QA-R13-05 | Bottennaven | T | Vid 200 % text går "Tidslinje" (nu sist) 5–6 px utanför kanten i 320–375 px; troligen orsaken till QA-R12-04. `components/nav/BottomNav.tsx` | 1 | `min-w-0`/`break-words` på etiketten eller mindre gap. |
+| QA-R13-06 | Snabbpanelen | Q | Tid och kostnad avgörs av `uppskattaAntal ≤ 1`; delar AI:n ändå upp texten får alla samma tid och kostnad. | 1 | Använd dem bara när `forslag.length === 1`. |
+| QA-R13-07 | Snabbpanelen | Q | Val i Mer val gäller även när det är hopfällt, utan att knappen visar att något är valt. | 1 | "Mer val · Prio 2" på knappen, eller nollställ vid hopfällning. |
+| QA-R13-08 | Snabbpanelen, Eget belopp | Q | Negativt belopp ignoreras tyst (AI:ns kostnad sparas); inget tak för orimliga belopp. | 1 | Felmeddelande och rimligt `max`. |
+| QA-R13-09 | Onboarding steg 2 | Q | Ett eget rum som heter "Rum 2" blir "Rum 1" vid "+" (siffran tolkas som numrering). | 1 | Numrera bara rum appen själv numrerat, eller acceptera kantfallet. |
+| QA-R13-10 | Plan / Åtgärder | Q | Alla belopp 0–0 ger "Uppskattat totalt: 0 kr", men "ingen kostnad" i månadsrubrikerna och ingen kostnad på Hem. | 1 | `formateraKostnad`, eller dölj raden vid 0. |
+| QA-R13-11 | Plan / Rum (gammal data) | Q | Sparat spann "Före 1950" visas som "Från före 1950 · klimatzon 3". | 1 | "Byggt före 1950" när spannet börjar med "Före". |
+| QA-R13-12 | Plan | Q | Åtgärder → Rum → Åtgärder tappar Per månad (flikbytet skriver bara `flik`). Tillbaka från en åtgärd behåller valet. | 0 | Behåll `visa` vid flikbyte, om det är önskat. |
+| QA-R13-13 | Plan (axe) | T | `target-size` på ett "Ändra" som delvis täcks av ett fast element vid en viss scrollposition; troligen mätartefakt. | 0 | Observation. |
+| QA-R13-14 | Bygg | B | Next varnar att `package-lock.json` i hemkatalogen (utanför repot) ignoreras. | 0 | Flytta filen eller sätt `turbopack.root`. |
+| QA-R13-15 | Plan, Kalender, detaljvyn (320 px, 200 % text) | T | Fanns före: Ändra-knapparna och tiderna i Kalendern (nowrap) går utanför; detaljvyn för vissa åtgärder blir 25–40 px för bred (element ej hittat). | 0 | Samma område som QA-R11-07 och R12-04. |
+| QA-R13-16 | Dumpsteget | Q | "detaljer som prio, kostnad och hur bråttom det är" räknar upp prio och brådska som två saker. | 0 | T.ex. "prio, tid och kostnad". |
+| QA-R13-17 | Plan, flikarna | T | aria-controls på den inaktiva fliken pekar på en panel som inte finns i DOM (fanns före). | 0 | Observation. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
@@ -98,3 +115,5 @@ Det här har inte kunnat testas utanför riktiga enheter. Kör det i samband med
 - Riktig sortering i snabbpanelen med lång text, cirka 2000 tecken (omgång 10 gjorde ett riktigt anrop med två rader).
 - Hur VoiceOver och TalkBack läser "Uppskattad tid" och kostnadsintervallen, och siffertangentbordet för kostnadsfälten på iOS (omgång 11).
 - "Den här veckan" en söndag, då veckan bara är en dag (omgång 11).
+- Native `<select>` för byggår (228 år) och Vem gjorde det, och sifferfältet för Eget belopp med decimalkomma, på iOS och Android (omgång 13).
+- Hur ofta den riktiga modellen ger följdfrågor eller delar upp en rad i flera (omgång 13).
