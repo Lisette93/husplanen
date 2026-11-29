@@ -87,8 +87,14 @@ export default function OnboardingRumPage() {
 
   function laggTillEgetRum() {
     if (!egetRum.namn.trim()) return;
-    const nytt: OnboardingRum = { ...egetRum, namn: egetRum.namn.trim(), ifyllt: true, tempId: nyttTempId() };
-    setRum([...rum, nytt]);
+    // QA-R13-01: finns sorten redan (oavsett versaler) numreras rummen, t.ex. Sovrum 1 och Sovrum 2.
+    // Finns sorten inte står namnet kvar som det skrevs.
+    const namn = egetRum.namn.trim();
+    const befintligSort = rum
+      .map((r) => sortFor(r.namn))
+      .find((s) => s.toLowerCase() === sortFor(namn).toLowerCase());
+    const nytt: OnboardingRum = { ...egetRum, namn: befintligSort ?? namn, ifyllt: true, tempId: nyttTempId() };
+    setRum(befintligSort ? numrera([...rum, nytt], befintligSort) : [...rum, nytt]);
     setEgetRum({ namn: "", typ: "annat", vaning: "entreplan" });
     setVisaEgetRum(false);
   }
