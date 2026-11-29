@@ -93,6 +93,7 @@ export default function KalenderPage() {
   const veckan = agenda.filter((d) => d.datum <= sondag);
   const senare = agenda.filter((d) => d.datum > sondag);
   const rumNamn = (rumId: string) => rum.find((r) => r.id === rumId)?.namn;
+  const intePlanerade = atgarder.filter((a) => a.tillstand !== "klar" && !a.narDatum).length;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-28">
@@ -126,6 +127,20 @@ export default function KalenderPage() {
             <DagSektion key={dag.datum} dag={dag} forsta={forsta} rumNamn={rumNamn} />
           ))}
         </section>
+      )}
+
+      {intePlanerade > 0 && (
+        <div className="mb-5">
+          <p className="text-sm leading-relaxed text-text">
+            {intePlanerade} {intePlanerade === 1 ? "åtgärd är inte planerad" : "åtgärder är inte planerade"} än
+          </p>
+          <Link
+            href="/plan?flik=atgarder&visa=manad#inte-planerat"
+            className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-terra"
+          >
+            Planera in →
+          </Link>
+        </div>
       )}
 
       {sysslor.length > 0 && (

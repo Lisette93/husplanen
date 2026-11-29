@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
@@ -142,6 +142,13 @@ function Grupperingsval({ varde }: { varde: Gruppering }) {
 
 export function AtgarderFlik() {
   const gruppering: Gruppering = useSearchParams().get("visa") === "manad" ? "manad" : "prio";
+  // Kalenderns "Planera in →" länkar till #inte-planerat. Listan finns först när datan är
+  // läst, efter Next:s egen ankarscroll, så rubriken scrollas fram här.
+  useEffect(() => {
+    if (window.location.hash === "#inte-planerat") {
+      document.getElementById("inte-planerat")?.scrollIntoView({ block: "start" });
+    }
+  }, []);
   const { atgarder: allaAtgarder, rum } = useRumData();
 
   const rumForId = (rumId: string) => rum.find((r) => r.id === rumId);
@@ -201,7 +208,7 @@ export function AtgarderFlik() {
         <div key={grupp.nyckel} className={grupp.detalj ? "mb-3" : undefined}>
           {/* QA-R11-03: en riktig rubrik, så att skärmläsare hör prioriteten eller månaden och kan hoppa mellan grupperna. */}
           {grupp.detalj ? (
-            <h2 className="mb-2 text-[13px] text-text-svag">
+            <h2 id={grupp.nyckel === "inte-planerat" ? "inte-planerat" : undefined} className="mb-2 scroll-mt-4 text-[13px] text-text-svag">
               <span className="font-medium text-mork">{grupp.rubrik}</span> · {grupp.detalj}
             </h2>
           ) : (
