@@ -39,7 +39,10 @@ const KOSTNADER: { etikett: string; intervall: Kostnadsintervall }[] = [
   { etikett: "2 000–10 000 kr", intervall: { min: 2000, max: 10000 } },
   { etikett: "10 000–50 000 kr", intervall: { min: 10000, max: 50000 } },
   { etikett: "50 000–150 000 kr", intervall: { min: 50000, max: 150000 } },
+  { etikett: "150 000–500 000 kr", intervall: { min: 150000, max: 500000 } },
 ];
+/** Värdet för "Eget belopp" i kostnadsvalet: ett belopp, sparat som intervall med min = max. */
+const EGET = "eget";
 
 const SELECTKLASS =
   "min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2";
@@ -59,6 +62,8 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
   // "" = låt modellen välja; kostnaden som index i KOSTNADER.
   const [valdTid, setValdTid] = useState("");
   const [valdKostnad, setValdKostnad] = useState("");
+  const egetFaltId = useId();
+  const [egetBelopp, setEgetBelopp] = useState("");
   const [sorterar, setSorterar] = useState(false);
   const [fel, setFel] = useState<string | null>(null);
   // Stängs panelen medan modellen arbetar läggs inget till.
@@ -79,7 +84,15 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
       const personId = getAktuellPerson().id;
       // Tid och kostnad gäller bara när det är en sak — fälten syns då inte annars.
       const tid = enSak ? valdTid : "";
-      const kostnad = enSak && valdKostnad !== "" ? KOSTNADER[Number(valdKostnad)].intervall : undefined;
+      // Ett tomt eget belopp räknas som "Låt Husplanen välja".
+      const eget = Math.round(Number(egetBelopp));
+      const kostnad: Kostnadsintervall | undefined = !enSak || valdKostnad === ""
+        ? undefined
+        : valdKostnad === EGET
+          ? egetBelopp.trim() !== "" && Number.isFinite(eget) && eget >= 0
+            ? { min: eget, max: eget }
+            : undefined
+          : KOSTNADER[Number(valdKostnad)].intervall;
       const medPrioritet = forslag.map((f) => ({
         ...f,
         ...(valdPrioritet ? { prioritet: valdPrioritet } : {}),
@@ -187,7 +200,29 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
                   {k.etikett}
                 </option>
               ))}
+              <option value={EGET}>Eget belopp</option>
             </select>
+            {valdKostnad === EGET && (
+              <>
+                <label htmlFor={egetFaltId} className={ETIKETTKLASS}>
+                  Eget belopp
+                </label>
+                <div className="flex min-h-[52px] items-center rounded-beslut border border-kontroll bg-papper px-[14px] focus-within:outline focus-within:outline-[3px] focus-within:outline-terra focus-within:outline-offset-2">
+                  <input
+                    id={egetFaltId}
+                    type="number"
+                    min={0}
+                    inputMode="numeric"
+                    placeholder="T.ex. 1200"
+                    value={egetBelopp}
+                    onChange={(event) => setEgetBelopp(event.target.value)}
+                    readOnly={sorterar}
+                    className="w-full self-stretch bg-transparent text-sm text-mork placeholder:text-text-svag focus:outline-none"
+                  />
+                  <span className="text-[13px] text-text-svag">kr</span>
+                </div>
+              </>
+            )}
           </>
         ) : (
           <p className="mt-2 text-xs leading-normal text-text-svag">
