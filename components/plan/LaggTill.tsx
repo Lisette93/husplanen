@@ -84,7 +84,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
       const personId = getAktuellPerson().id;
       // Tid och kostnad gäller bara när det är en sak — fälten syns då inte annars.
       const tid = enSak ? valdTid : "";
-      // Ett tomt eget belopp räknas som "Låt Husplanen välja".
+      // Ett tomt eget belopp räknas som "Låt Husplanen uppskatta".
       const eget = Math.round(Number(egetBelopp));
       const kostnad: Kostnadsintervall | undefined = !enSak || valdKostnad === ""
         ? undefined
@@ -161,7 +161,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
           disabled={sorterar}
           className={SELECTKLASS}
         >
-          <option value="">Låt Husplanen välja</option>
+          <option value="">Låt Husplanen avgöra</option>
           {PRIORITETER.map((p) => (
             <option key={p} value={p}>
               {p}
@@ -180,7 +180,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
               disabled={sorterar}
               className={SELECTKLASS}
             >
-              <option value="">Låt Husplanen välja</option>
+              <option value="">Låt Husplanen uppskatta</option>
               {TIDER.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -197,7 +197,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
               disabled={sorterar}
               className={SELECTKLASS}
             >
-              <option value="">Låt Husplanen välja</option>
+              <option value="">Låt Husplanen uppskatta</option>
               {KOSTNADER.map((k, index) => (
                 <option key={k.etikett} value={index}>
                   {k.etikett}
