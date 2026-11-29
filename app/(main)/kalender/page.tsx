@@ -21,12 +21,16 @@ function dagrubrik(datum: string, forsta: string): string {
   return namn.charAt(0).toUpperCase() + namn.slice(1);
 }
 
-/** "nästa gång idag", "nästa gång imorgon", annars "nästa gång lördag 15 november". */
+/**
+ * "Nästa gång: idag", "Nästa gång: imorgon", annars "Nästa gång: lördag 15
+ * november" — med årtalet när det är nästa år (årliga sysslor, QA-R10-10).
+ */
 function nastaText(datum: string | null, forsta: string): string {
-  if (!datum) return "ingen planerad";
-  if (datum === forsta) return "nästa gång idag";
-  if (datum === plusDagar(forsta, 1)) return "nästa gång imorgon";
-  return `nästa gång ${VECKODAGAR[veckodagFor(datum) - 1]} ${formateraTidslinjedatum(datum)}`;
+  if (!datum) return "Ingen nästa gång planerad";
+  if (datum === forsta) return "Nästa gång: idag";
+  if (datum === plusDagar(forsta, 1)) return "Nästa gång: imorgon";
+  const ar = datum.slice(0, 4) !== forsta.slice(0, 4) ? ` ${datum.slice(0, 4)}` : "";
+  return `Nästa gång: ${VECKODAGAR[veckodagFor(datum) - 1]} ${formateraTidslinjedatum(datum)}${ar}`;
 }
 
 /** En dag i agendan: sysslornas tillfällen först, sedan åtgärderna med datum. */
@@ -92,7 +96,10 @@ export default function KalenderPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-28">
-      <h1 className="mb-4 font-fraunces text-[25px] leading-tight text-mork">Kalender</h1>
+      <h1 className="mb-1 font-fraunces text-[25px] leading-tight text-mork">Kalender</h1>
+      <p className="mb-5 text-[13px] leading-normal text-text-svag">
+        Här ser du vad som ska göras och när. Återkommande sysslor kommer tillbaka av sig själva.
+      </p>
 
       <section aria-labelledby="den-har-veckan" className="mb-3">
         <h2 id="den-har-veckan" className="mb-3 font-fraunces text-[19px] text-mork">
@@ -133,10 +140,11 @@ export default function KalenderPage() {
                 return (
                   <li key={syssla.id} className="border-b border-ram-ljus py-2.5 last:border-b-0">
                     <span className="block text-sm font-medium text-mork">{syssla.titel}</span>
+                    <span className="block text-[13px] text-text">{nastaText(nasta, forsta)}</span>
                     <span className="block text-xs text-text-svag">
                       {UPPREPNING_TEXT[syssla.upprepning].charAt(0).toUpperCase() +
                         UPPREPNING_TEXT[syssla.upprepning].slice(1)}{" "}
-                      · {nastaText(nasta, forsta)} · {vem ?? "Ingen särskild"}
+                      · {vem ?? "Ingen särskild"}
                     </span>
                   </li>
                 );
