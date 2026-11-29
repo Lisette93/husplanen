@@ -9,6 +9,7 @@ import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import { husetsAlder } from "@/lib/hemStore";
 import { arOnboardingKlar } from "@/lib/onboarding";
 import { uppskattaAntal } from "@/lib/parseDump";
+import { useTillbaka } from "@/components/nav/AppHistorik";
 
 const CHIPS = ["Kolla dränering", "Serva värmepump", "Byta filter"];
 
@@ -27,6 +28,8 @@ export default function OnboardingDumpPage() {
   const router = useRouter();
   const sparaHushall = useSparaHushall();
   const { dumptext, setDumptext, husProfil } = useOnboarding();
+  // Texten ligger i OnboardingContext (onboardingens layout) och finns kvar vid tillbaka.
+  const tillbaka = useTillbaka("/onboarding/dela");
   // Läses en gång: "Hoppa över" gör onboardingen klar innan sidan lämnas.
   const [iOnboarding] = useState(() => !arOnboardingKlar());
   useEffect(() => {
@@ -45,6 +48,9 @@ export default function OnboardingDumpPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
+      <button type="button" onClick={tillbaka} className="-mt-3 mb-1 min-h-[44px] self-start py-3 text-sm text-text-svag">
+        ← Tillbaka
+      </button>
       <Stegindikator aktivtSteg={4} className="mb-6" />
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
         Steg 4 av 4
