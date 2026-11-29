@@ -22,6 +22,23 @@ function nyttTempId(): string {
   return `wiz-${Math.random().toString(36).slice(2, 9)}`;
 }
 
+/** "Sovrum 2" → "Sovrum". Rum av samma sort numreras med ett tal sist. */
+function sortFor(namn: string): string {
+  return namn.replace(/ \d+$/, "");
+}
+
+/** Numrerar om rummen av en sort: ett ensamt heter "Sovrum", fler heter "Sovrum 1", "Sovrum 2" … */
+function numrera(rum: OnboardingRum[], sort: string): OnboardingRum[] {
+  const avSorten = rum.filter((r) => sortFor(r.namn) === sort);
+  const nyttNamn = new Map(
+    avSorten.map((r, index) => [r.tempId, avSorten.length === 1 ? sort : `${sort} ${index + 1}`]),
+  );
+  return rum.map((r) => (nyttNamn.has(r.tempId) ? { ...r, namn: nyttNamn.get(r.tempId)! } : r));
+}
+
+/** En rad i listan: ett valt rum (med tempId) eller ett förslag som inte är valt. */
+type Rad = { alt: RumForslag; valt: OnboardingRum | null };
+
 export default function OnboardingRumPage() {
   const router = useRouter();
   const { bostadstyp, rum, setRum, husProfil } = useOnboarding();
@@ -29,10 +46,20 @@ export default function OnboardingRumPage() {
   const [egetRum, setEgetRum] = useState<NyttRumIndata>({ namn: "", typ: "annat", vaning: "entreplan" });
 
   const mojliga = foreslagnaRum(bostadstyp);
-  // Egna tillagda rum (via dialogen) hör inte till den fasta förslagslistan,
-  // men ska ändå synas och gå att kryssa ur — "blir ett rum som alla andra".
-  const anpassade = rum.filter((r) => !mojliga.some((m) => m.namn === r.namn));
-  const rutor = [...mojliga, ...anpassade];
+  // Varje förslag visas som de valda rummen av sin sort (Sovrum 1, Sovrum 2), eller
+  // som ett förslag att kryssa i. Egna tillagda rum (via dialogen) hör inte till den
+  // fasta förslagslistan, men ska ändå synas och gå att kryssa ur — "blir ett rum som
+  // alla andra".
+  const avSort = (sort: string) => rum.filter((r) => sortFor(r.namn) === sort);
+  const rader: Rad[] = [
+    ...mojliga.flatMap((alt): Rad[] => {
+      const valda = avSort(alt.namn);
+      return valda.length > 0 ? valda.map((r) => ({ alt, valt: r })) : [{ alt, valt: null }];
+    }),
+    ...rum
+      .filter((r) => !mojliga.some((m) => m.namn === sortFor(r.namn)))
+      .map((r) => ({ alt: r, valt: r })),
+  ];
 
   useEffect(() => {
     if (rum.length === 0) {
@@ -42,16 +69,20 @@ export default function OnboardingRumPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function arKryssad(alt: RumForslag): boolean {
-    return rum.some((r) => r.namn === alt.namn);
+  function vaxla(rad: Rad) {
+    if (rad.valt) {
+      const kvar = rum.filter((r) => r.tempId !== rad.valt!.tempId);
+      setRum(numrera(kvar, sortFor(rad.valt.namn)));
+    } else {
+      setRum([...rum, { ...rad.alt, tempId: nyttTempId() }]);
+    }
   }
 
-  function vaxlaAlternativ(alt: RumForslag) {
-    if (arKryssad(alt)) {
-      setRum(rum.filter((r) => r.namn !== alt.namn));
-    } else {
-      setRum([...rum, { ...alt, tempId: nyttTempId() }]);
-    }
+  /** "+": ett rum till av samma sort (Sovrum → Sovrum 1, Sovrum 2). */
+  function enTill(rad: Rad) {
+    const sort = sortFor(rad.alt.namn);
+    const nytt: OnboardingRum = { ...rad.alt, namn: sort, ifyllt: true, tempId: nyttTempId() };
+    setRum(numrera([...rum, nytt], sort));
   }
 
   function laggTillEgetRum() {
@@ -78,36 +109,51 @@ export default function OnboardingRumPage() {
 
       <fieldset className="mb-3">
         <legend className="sr-only">Vilka rum har du?</legend>
-        <div className="grid grid-cols-2 gap-2">
-          {rutor.map((alt) => {
-            const vald = arKryssad(alt);
+        <div className="flex flex-col gap-2">
+          {rader.map((rad) => {
+            const vald = rad.valt !== null;
+            const namn = rad.valt?.namn ?? rad.alt.namn;
             return (
-              <label
-                key={alt.namn}
+              <div
+                key={rad.valt?.tempId ?? `forslag-${rad.alt.namn}`}
                 className={cn(
-                  "flex min-h-[56px] cursor-pointer items-center gap-2.5 rounded-fack bg-papper px-3",
-                  "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
+                  "flex min-h-[52px] items-center rounded-fack bg-papper pr-1",
                   vald ? "border-[1.5px] border-gron" : "border border-ram-ljus",
                 )}
               >
-                <input
-                  type="checkbox"
-                  checked={vald}
-                  onChange={() => vaxlaAlternativ(alt)}
-                  className="peer sr-only"
-                />
-                <span
+                <label
                   className={cn(
-                    "flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-kontroll text-xs text-bakgrund",
-                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll",
+                    "flex min-h-[48px] flex-1 cursor-pointer items-center gap-2.5 rounded-fack px-3",
+                    "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
                   )}
                 >
-                  {vald && "✓"}
-                </span>
-                <span className={cn("text-[13.5px]", vald ? "font-medium text-mork" : "text-text")}>
-                  {alt.namn}
-                </span>
-              </label>
+                  <input
+                    type="checkbox"
+                    checked={vald}
+                    onChange={() => vaxla(rad)}
+                    className="peer sr-only"
+                  />
+                  <span
+                    className={cn(
+                      "flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-kontroll text-xs text-bakgrund",
+                      vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll",
+                    )}
+                  >
+                    {vald && "✓"}
+                  </span>
+                  <span className={cn("text-[13.5px]", vald ? "font-medium text-mork" : "text-text")}>
+                    {namn}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  onClick={() => enTill(rad)}
+                  aria-label={`Lägg till en till: ${sortFor(namn)}`}
+                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-beslut text-lg text-terra"
+                >
+                  +
+                </button>
+              </div>
             );
           })}
         </div>
