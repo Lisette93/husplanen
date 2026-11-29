@@ -118,6 +118,13 @@ const MANADSNAMN = [
   "juli", "augusti", "september", "oktober", "november", "december",
 ];
 
+/** "December" för "2026-12", "Januari 2027" när året inte är iAr — Plans "Per månad". */
+export function manadsrubrik(arOchManad: string, iAr: string): string {
+  const namn = manadFranDatum(arOchManad);
+  const versal = namn.charAt(0).toUpperCase() + namn.slice(1);
+  return arOchManad.slice(0, 4) === iAr ? versal : `${versal} ${arOchManad.slice(0, 4)}`;
+}
+
 function manadFranDatum(datum: string): string {
   const manadIndex = Number.parseInt(datum.slice(5, 7), 10) - 1;
   return MANADSNAMN[manadIndex] ?? datum;
