@@ -95,7 +95,7 @@ export default function OnboardingSorteringPage() {
           : tillagdaText(sorteratForslag.length),
     );
     // Onboardingen slutar på Hem, där den viktigaste saken ligger överst.
-    router.replace(iOnboarding ? "/" : "/plan");
+    router.replace(iOnboarding ? "/" : "/plan?flik=atgarder");
   }
 
   /** "Försök igen": nollställ skärmen och sortera på nytt. */

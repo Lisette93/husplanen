@@ -30,7 +30,7 @@ export default function OnboardingDumpPage() {
   // Läses en gång: "Hoppa över" gör onboardingen klar innan sidan lämnas.
   const [iOnboarding] = useState(() => !arOnboardingKlar());
   useEffect(() => {
-    if (!iOnboarding) router.replace("/plan");
+    if (!iOnboarding) router.replace("/plan?flik=atgarder");
   }, [iOnboarding, router]);
 
   // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"

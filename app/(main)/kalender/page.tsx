@@ -101,7 +101,7 @@ export default function KalenderPage() {
         {veckan.length === 0 ? (
           <div className="mb-5">
             <p className="text-sm leading-relaxed text-text-svag">Inget planerat den här veckan</p>
-            <Link href="/plan" className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-terra">
+            <Link href="/plan?flik=atgarder" className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-terra">
               Planera in en åtgärd →
             </Link>
           </div>

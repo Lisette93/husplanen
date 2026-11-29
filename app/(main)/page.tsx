@@ -127,7 +127,7 @@ function Hem() {
             </Link>
           ))}
           <Link
-            href="/plan"
+            href="/plan?flik=atgarder"
             className="mt-1 flex min-h-[44px] items-center self-start text-[13px] font-medium text-terra"
           >
             Hela planen →

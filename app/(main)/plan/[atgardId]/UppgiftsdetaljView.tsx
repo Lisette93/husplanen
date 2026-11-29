@@ -16,7 +16,7 @@ import { useTillbaka } from "@/components/nav/AppHistorik";
 import { formateraKostnad } from "@/lib/kostnad";
 
 export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
-  const tillbaka = useTillbaka("/plan");
+  const tillbaka = useTillbaka("/plan?flik=atgarder");
   const { atgarder, rum: allaRum, markeraAtgardKlar, vaxlaForarbete } = useRumData();
   const [visaTidslinjeDialog, setVisaTidslinjeDialog] = useState(false);
   const [visaTilldelaDialog, setVisaTilldelaDialog] = useState(false);

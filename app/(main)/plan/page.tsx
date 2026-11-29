@@ -12,8 +12,9 @@ import { fliktangenter } from "@/lib/fliktangenter";
 type Flik = "atgarder" | "rum";
 
 /**
- * Fliken står i adressen (/plan?flik=rum), så att bakåt från ett rum landar på
- * Rum-fliken och att Ta bort rum kan skicka hit med fliken vald (QA-R3-04).
+ * Plan öppnar på Rum (RITE-omgång 2); Åtgärder står i adressen
+ * (/plan?flik=atgarder), så att bakåt från en åtgärd landar på Åtgärder.
+ * /plan?flik=rum fungerar fortfarande och visar Rum (QA-R3-04).
  *
  * Sidan läser searchParams och renderas därför per anrop, med rätt flik redan i
  * serverns HTML vid direktinträde och omladdning (QA-R3b-02; som statisk sida
@@ -25,9 +26,9 @@ type Flik = "atgarder" | "rum";
  */
 export default function PlanPage({ searchParams }: PageProps<"/plan">) {
   use(searchParams);
-  const flik: Flik = useSearchParams().get("flik") === "rum" ? "rum" : "atgarder";
+  const flik: Flik = useSearchParams().get("flik") === "atgarder" ? "atgarder" : "rum";
   const setFlik = (ny: Flik) =>
-    window.history.replaceState(null, "", ny === "rum" ? "/plan?flik=rum" : "/plan");
+    window.history.replaceState(null, "", ny === "atgarder" ? "/plan?flik=atgarder" : "/plan");
   const { avslutaBorttagning } = useRumData();
   // Ta bort rum är framme här; rummets sidor säger nu att rummet är borttaget (QA-R3b-01).
   useEffect(() => avslutaBorttagning(), [avslutaBorttagning]);
