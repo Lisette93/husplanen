@@ -101,6 +101,10 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R13-15 | Plan, Kalender, detaljvyn (320 px, 200 % text) | T | Fanns före: Ändra-knapparna och tiderna i Kalendern (nowrap) går utanför; detaljvyn för vissa åtgärder blir 25–40 px för bred (element ej hittat). | 0 | Samma område som QA-R11-07 och R12-04. |
 | QA-R13-16 | Dumpsteget | Q | "detaljer som prio, kostnad och hur bråttom det är" räknar upp prio och brådska som två saker. | 0 | T.ex. "prio, tid och kostnad". |
 | QA-R13-17 | Plan, flikarna | T | aria-controls på den inaktiva fliken pekar på en panel som inte finns i DOM (fanns före). | 0 | Observation. |
+| QA-R13-01, -02, -04, -16 | — | — | Åtgärdade i omgång 14: dubbla rumsnamn numreras, Vem gjorde det? förväljer den tilldelade, Bedöm igen behåller egen tid och kostnad, dumptexten säger "hur illa det är". | — | — |
+| QA-R14-01 | Onboarding steg 2 | Q | Ett eget rum jämförs bara mot valda rum, inte okryssade förslag: eget "gillestuga" + förslaget "Gillestuga" ger "Nästa · 14 rum", men bara 13 skapas (dubbletten tas bort oavsett versaler), och det egna rummets typ och våning gäller. `onboarding/rum/page.tsx`, `useSparaHushall.ts` | 2 | Jämför även mot förslagen och ta förslagets stavning, eller låt `vaxla` numrera om oavsett versaler. |
+| QA-R14-02 | Tidslinje-dialogen | Q | När båda är tilldelade förväljs alltid den första, även när den andra själv markerar klart (följer specen). | 1 | Förvälj den aktuella personen om den är bland de tilldelade, annars den första. |
+| QA-R14-03 | Onboarding steg 2 | Q | Ett eget rum som numreras får formulärets typ och våning (annat/entreplan), inte sortens; ett egenskrivet "Förråd 2" blir "Förråd 1" när "förråd" läggs till. | 0 | Ärv typ och våning från det befintliga rummet. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
