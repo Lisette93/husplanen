@@ -59,7 +59,8 @@ export default function OnboardingDumpPage() {
         Vad behöver göras i huset?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Skriv allt du kommer på, en sak per rad. Du kan ändra efteråt.
+        Skriv allt du kommer på, en sak per rad – kort räcker. Husplanen sorterar åt dig, och sedan kan
+        du lägga till detaljer som prio, kostnad och hur bråttom det är.
       </p>
 
       <label htmlFor="dumptext" className="sr-only">
