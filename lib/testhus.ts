@@ -1,5 +1,5 @@
 // Ett färdigt hushåll för användartesterna (/testhus): onboardingen klar, rum,
-// tio åtgärder med blandad insats, alla tre prioriteter och uppskattad kostnad (inga förslag — allt ligger i
+// tio åtgärder med blandad insats, alla tre prioriteter, uppskattad kostnad och några följdfrågor (inga förslag — allt ligger i
 // Plan), tre återkommande sysslor (varje månad, var tredje månad, varje år) och
 // takbytet 2019 med kvitto i Tidslinjen. Datumen räknas från idag, så att
 // "När?"-datumen alltid ligger inom Kalenders fyra veckor.
@@ -69,6 +69,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Liten insats",
       tidsuppskattning: "20 min",
       uppskattadKostnad: { min: 50, max: 300 },
+      foljdfraga: "Droppar det hela tiden eller bara ibland?",
       forarbetslista: ["Stäng av vattnet under handfatet", "Köp en ny packning"],
       tilldeladePersonIds: [partner.id],
       tillstand: "bekraftad",
@@ -112,6 +113,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Liten insats",
       tidsuppskattning: "30 min",
       uppskattadKostnad: { min: 200, max: 500 },
+      foljdfraga: "Hur gammal är slangen ungefär?",
       tilldeladePersonIds: [],
       tillstand: "bekraftad",
       skapadDatum: dagarSedan(14),
@@ -140,6 +142,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Liten insats",
       tidsuppskattning: "45 min",
       uppskattadKostnad: { min: 500, max: 1500 },
+      foljdfraga: "När byttes filtret senast?",
       tilldeladePersonIds: [],
       tillstand: "bekraftad",
       skapadDatum: dagarSedan(30),
@@ -153,6 +156,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Liten insats",
       tidsuppskattning: "10 min",
       uppskattadKostnad: { min: 0, max: 100 },
+      foljdfraga: "Går dörren att stänga ordentligt?",
       tilldeladePersonIds: [],
       avsandare: { typ: "person", personId: partner.id },
       tillstand: "bekraftad",
@@ -167,6 +171,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       insats: "Stor insats",
       tidsuppskattning: "2 dagar",
       uppskattadKostnad: { min: 1500, max: 4000 },
+      foljdfraga: "Har träet börjat bli mjukt någonstans?",
       tilldeladePersonIds: [],
       tillstand: "bekraftad",
       skapadDatum: dagarSedan(40),

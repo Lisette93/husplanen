@@ -74,6 +74,10 @@ export type Atgard = {
   tidsuppskattning: string;
   /** Uppskattad kostnad (AI:n eller Ändra-dialogen). Saknas på äldre åtgärder. */
   uppskattadKostnad?: Kostnadsintervall;
+  /** AI:ns följdfråga när sammanhanget kan ändra prioriteten ("Läcker det in just nu?"). */
+  foljdfraga?: string;
+  /** Hushållets svar på följdfrågan, efter "Bedöm igen". */
+  foljdsvar?: string;
   forarbetslista: string[];
   /** De punkter i forarbetslista som bockats av (skärm 2). */
   avbockatForarbete?: string[];

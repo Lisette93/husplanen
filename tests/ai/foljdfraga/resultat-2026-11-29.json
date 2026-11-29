@@ -1,0 +1,32 @@
+[
+  {
+    "text": "byt lås till ytterdörren",
+    "svar": "alla nycklar är borta",
+    "vantat": "Prio 1",
+    "sortering": {
+      "rubrik": "Byt lås på ytterdörren",
+      "rumId": "hall",
+      "prioritet": "Prio 2",
+      "insats": "Medel insats",
+      "tidsuppskattning": "2–3 timmar",
+      "motivering": "Ett nytt lås gör det svårare för obehöriga att ta sig in i bostaden.",
+      "foljdfraga": "Är låset trasigt eller byts det av säkerhetsskäl?",
+      "traffatRum": true,
+      "uppskattadKostnad": {
+        "min": 1500,
+        "max": 4000
+      }
+    },
+    "bedomning": {
+      "prioritet": "Prio 1",
+      "insats": "Medel insats",
+      "tidsuppskattning": "2–3 timmar",
+      "motivering": "Den som hittat en nyckel kan komma in utan att någon märker det.",
+      "uppskattadKostnad": {
+        "min": 1500,
+        "max": 4000
+      }
+    },
+    "ok": true
+  }
+]

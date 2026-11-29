@@ -10,6 +10,7 @@ import { Tid } from "@/components/ui/Tid";
 import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
+import { BerattaMer } from "@/components/plan/BerattaMer";
 import { getPerson, getAktuellPerson, uppraknaNamn, formateraTidslinjedatum } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
@@ -135,6 +136,8 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         Varför
       </div>
       <p className="mb-5 text-sm leading-relaxed text-text">{atgard.motivering}</p>
+
+      {atgard.foljdfraga && !klar && <BerattaMer atgard={atgard} rumNamn={rum?.namn} />}
 
       {atgard.forarbetslista.length > 0 && (
         <fieldset className="mb-5">

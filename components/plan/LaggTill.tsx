@@ -66,6 +66,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
           insats: f.insats,
           tidsuppskattning: f.tidsuppskattning,
           uppskattadKostnad: f.uppskattadKostnad,
+          foljdfraga: f.foljdfraga,
           avsandare: { typ: "person" as const, personId },
         })),
       );

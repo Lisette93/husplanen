@@ -15,6 +15,7 @@ export type DumpForslag = {
   insats: Insats;
   tidsuppskattning: string;
   uppskattadKostnad?: Kostnadsintervall;
+  foljdfraga?: string;
   traffatRum: boolean;
 };
 

@@ -3,6 +3,7 @@
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { hamta, hamtaPaServern, prenumerera, uppdatera, type HemData, type HusProfil } from "./hemStore";
 import { idag } from "./kalender";
+import type { Bedomning } from "./bedomIgen";
 import type { Atgard, Avsandare, Insats, Kostnadsintervall, Person, Prioritet, Rum, RumsTyp, Syssla, Tidslinjepost, Vaning } from "./types";
 
 export type NyttRumIndata = {
@@ -24,6 +25,7 @@ export type NyAtgard = {
   insats: Insats;
   tidsuppskattning: string;
   uppskattadKostnad?: Kostnadsintervall;
+  foljdfraga?: string;
   avsandare: Avsandare;
 };
 
@@ -34,6 +36,9 @@ export type AtgardsAndring = {
   narDatum: string | null;
   uppskattadKostnad: Kostnadsintervall | null;
 };
+
+/** "Bedöm igen": AI:ns nya bedömning och svaret den byggde på. */
+export type NyBedomning = Bedomning & { foljdsvar: string };
 
 type RumDataContextValue = {
   /**
@@ -66,6 +71,7 @@ type RumDataContextValue = {
   avslutaBorttagning: () => void;
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
   andraRumOchPrioritet: (atgardId: string, andring: AtgardsAndring) => void;
+  uppdateraBedomning: (atgardId: string, bedomning: NyBedomning) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
@@ -253,6 +259,25 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    /** Uppgiftsdetaljens "Bedöm igen": prio, insats, motivering, tid och kostnad från AI:n. */
+    function uppdateraBedomning(atgardId: string, ny: NyBedomning) {
+      setAtgarder((forra) =>
+        forra.map((a) =>
+          a.id === atgardId
+            ? {
+                ...a,
+                prioritet: ny.prioritet,
+                insats: ny.insats,
+                motivering: ny.motivering,
+                tidsuppskattning: ny.tidsuppskattning,
+                uppskattadKostnad: ny.uppskattadKostnad ?? a.uppskattadKostnad,
+                foljdsvar: ny.foljdsvar,
+              }
+            : a,
+        ),
+      );
+    }
+
     function flyttaAlltFranRum(franRumId: string, tillRumId: string) {
       setAtgarder((forra) => forra.map((a) => (a.rumId === franRumId ? { ...a, rumId: tillRumId } : a)));
       setTidslinjeposter((forra) => forra.map((p) => (p.rumId === franRumId ? { ...p, rumId: tillRumId } : p)));
@@ -322,6 +347,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       avslutaBorttagning,
       flyttaAtgard,
       andraRumOchPrioritet,
+      uppdateraBedomning,
       flyttaAlltFranRum,
       raknaRumskopplingar,
       laggTillTidslinjepost,
