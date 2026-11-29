@@ -3,11 +3,13 @@
 import { useId, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { Beslut } from "@/components/ui/Beslut";
-import { formateraDagOchManad, getAktuellPerson } from "@/lib/data";
+import { formateraDagOchManad, getAktuellPerson, getPersoner } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { visaKvitto } from "@/lib/kvitto";
 import { formateraTotal, forslagPaVerkligKostnad } from "@/lib/kostnad";
 import type { Atgard } from "@/lib/types";
+
+const FIRMA = "firma";
 
 type TidslinjeDialogProps = {
   atgard: Atgard;
@@ -26,6 +28,8 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
   // för den som inte vet det exakta beloppet.
   const uppskattning = atgard.uppskattadKostnad;
   const [kostnad, setKostnad] = useState("");
+  // "Vem gjorde det?": någon i hushållet (person-id) eller FIRMA, med firmans namn i ett eget fält.
+  const [vem, setVem] = useState<string>(() => getAktuellPerson().id);
   const [leverantor, setLeverantor] = useState("");
   const [kvitto, setKvitto] = useState(false);
   const [garantiAktiv, setGarantiAktiv] = useState(false);
@@ -33,6 +37,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
 
   function nollstall() {
     setKostnad("");
+    setVem(getAktuellPerson().id);
     setLeverantor("");
     setKvitto(false);
     setGarantiAktiv(false);
@@ -47,12 +52,11 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
       rumId: atgard.rumId,
       rubrik: atgard.rubrik,
       kostnad: kostnad ? Number(kostnad) : null,
-      leverantor: leverantor.trim() || null,
+      leverantor: vem === FIRMA ? leverantor.trim() || null : null,
       garantidatum: garantiAktiv && garantiAr ? garantiAr : null,
       kvitto,
       foton: 0,
-      // Den som markerar klar är den som gjorde den.
-      utforarePersonId: getAktuellPerson().id,
+      utforarePersonId: vem === FIRMA ? null : vem,
       kalla: "uppgift",
       atgardId: atgard.id,
     });
@@ -109,17 +113,37 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         </div>
       )}
 
-      <label htmlFor={`${faltId}-leverantor`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+      <label htmlFor={`${faltId}-vem`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vem gjorde det?
       </label>
-      <input
-        id={`${faltId}-leverantor`}
-        type="text"
-        placeholder="Firma eller ni själva"
-        value={leverantor}
-        onChange={(event) => setLeverantor(event.target.value)}
-        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-kontroll px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
-      />
+      <select
+        id={`${faltId}-vem`}
+        value={vem}
+        onChange={(event) => setVem(event.target.value)}
+        className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+      >
+        {getPersoner().map((person) => (
+          <option key={person.id} value={person.id}>
+            {person.namn}
+          </option>
+        ))}
+        <option value={FIRMA}>Firma</option>
+      </select>
+      {vem === FIRMA && (
+        <>
+          <label htmlFor={`${faltId}-leverantor`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
+            Firmans namn
+          </label>
+          <input
+            id={`${faltId}-leverantor`}
+            type="text"
+            placeholder="T.ex. Uppsala VVS"
+            value={leverantor}
+            onChange={(event) => setLeverantor(event.target.value)}
+            className="mb-2.5 min-h-[48px] w-full rounded-beslut border border-kontroll px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+          />
+        </>
+      )}
 
       <div className="mb-4 flex gap-2">
         <button
