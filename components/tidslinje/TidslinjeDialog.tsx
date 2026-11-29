@@ -29,7 +29,10 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
   const uppskattning = atgard.uppskattadKostnad;
   const [kostnad, setKostnad] = useState("");
   // "Vem gjorde det?": någon i hushållet (person-id) eller FIRMA, med firmans namn i ett eget fält.
-  const [vem, setVem] = useState<string>(() => getAktuellPerson().id);
+  // QA-R13-02: förval är den som var tilldelad (den första om flera), annars den aktuella personen.
+  const forvaldVem = () =>
+    atgard.tilldeladePersonIds.find((id) => getPersoner().some((p) => p.id === id)) ?? getAktuellPerson().id;
+  const [vem, setVem] = useState<string>(forvaldVem);
   const [leverantor, setLeverantor] = useState("");
   const [kvitto, setKvitto] = useState(false);
   const [garantiAktiv, setGarantiAktiv] = useState(false);
@@ -37,7 +40,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
 
   function nollstall() {
     setKostnad("");
-    setVem(getAktuellPerson().id);
+    setVem(forvaldVem());
     setLeverantor("");
     setKvitto(false);
     setGarantiAktiv(false);
