@@ -13,8 +13,8 @@ import {
 const FLIKAR = [
   { href: "/", etikett: "Hem", Ikon: HemIkon },
   { href: "/plan", etikett: "Plan", Ikon: PlanIkon },
-  { href: "/tidslinje", etikett: "Tidslinje", Ikon: TidslinjeIkon },
   { href: "/kalender", etikett: "Kalender", Ikon: KalenderIkon },
+  { href: "/tidslinje", etikett: "Tidslinje", Ikon: TidslinjeIkon },
 ] as const;
 
 export function BottomNav() {
