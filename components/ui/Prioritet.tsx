@@ -2,9 +2,9 @@ import { cn } from "@/lib/cn";
 import type { Prioritet } from "@/lib/types";
 
 const PUNKTFARG: Record<Prioritet, string> = {
-  "Gör snart": "bg-snart-punkt",
-  "Planera in": "bg-planera-punkt",
-  "Kan vänta": "bg-vanta-punkt",
+  "Prio 1": "bg-snart-punkt",
+  "Prio 2": "bg-planera-punkt",
+  "Prio 3": "bg-vanta-punkt",
 };
 
 /**

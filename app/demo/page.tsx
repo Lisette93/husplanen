@@ -73,7 +73,7 @@ export default function DemoPage() {
       <Sektion titel="Pill">
         <div className="flex flex-wrap items-center gap-2">
           <Pill variant="neutral">4</Pill>
-          <Pill variant="outline">Kan vänta</Pill>
+          <Pill variant="outline">Prio 3</Pill>
           <Pill variant="outline-gron">Garanti till 2027</Pill>
           <Pill variant="fylld-gron">Villa</Pill>
         </div>

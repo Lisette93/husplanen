@@ -55,7 +55,7 @@ export type Rum = {
   vaning: Vaning;
 };
 
-export type Prioritet = "Gör snart" | "Planera in" | "Kan vänta";
+export type Prioritet = "Prio 1" | "Prio 2" | "Prio 3";
 export type Insats = "Liten insats" | "Medel insats" | "Stor insats";
 /** Uppskattad kostnad i hela kronor, t.ex. { min: 500, max: 1500 }. */
 export type Kostnadsintervall = { min: number; max: number };

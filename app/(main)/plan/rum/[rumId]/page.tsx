@@ -87,7 +87,7 @@ export default function RumsdetaljPage({ params }: PageProps<"/plan/rum/[rumId]"
       rubrik: gammalFaktaRubrik,
       motivering: `${gammalFakta.nyckel}: ${gammalFakta.varde}. Uppgiften är äldre än fem år — värd en titt innan nästa säsong.`,
       rumId,
-      prioritet: "Kan vänta",
+      prioritet: "Prio 3",
       insats: "Liten insats",
       tidsuppskattning: "1 timme",
       avsandare: { typ: "person", personId: getAktuellPerson().id },

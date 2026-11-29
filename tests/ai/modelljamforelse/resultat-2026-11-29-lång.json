@@ -1,0 +1,116 @@
+[
+  {
+    "dump": "lång",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "korning": 1,
+    "ms": 10580,
+    "stop": "end_turn",
+    "usage": {
+      "input_tokens": 3483,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1464,
+      "output_tokens_details": {
+        "thinking_tokens": 762
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    },
+    "antalForslag": 5,
+    "kontroll": [
+      {
+        "uppgift": "Takläcka",
+        "vantat": "Prio 1",
+        "fick": "Prio 1",
+        "rum": "tak",
+        "ok": true
+      },
+      {
+        "uppgift": "Dränering/fukt",
+        "vantat": "Prio 1",
+        "fick": "Prio 1",
+        "rum": "dranering",
+        "ok": true
+      },
+      {
+        "uppgift": "Stuprör",
+        "vantat": "Prio 1",
+        "fick": "Prio 1",
+        "rum": "fasad",
+        "ok": true
+      },
+      {
+        "uppgift": "Måla om staket",
+        "vantat": "Prio 3",
+        "fick": "Prio 3",
+        "rum": "tradgard",
+        "ok": true
+      },
+      {
+        "uppgift": "Diskmaskin",
+        "vantat": "Prio 2",
+        "fick": "Prio 2",
+        "rum": "kok",
+        "ok": true
+      }
+    ],
+    "forslag": [
+      {
+        "rubrik": "Laga läckan vid skorstenen i taket",
+        "rumId": "tak",
+        "prioritet": "Prio 1",
+        "insats": "Stor insats",
+        "tidsuppskattning": "En dag",
+        "motivering": "Vatten som tränger in vid skorstenen kan snabbt ge fuktskador i takkonstruktionen och vinden.",
+        "kostnadMin": 3000,
+        "kostnadMax": 15000
+      },
+      {
+        "rubrik": "Åtgärda dräneringen på baksidan",
+        "rumId": "dranering",
+        "prioritet": "Prio 1",
+        "insats": "Stor insats",
+        "tidsuppskattning": "1–2 dagar",
+        "motivering": "En trasig dränering gör att fukten stannar kvar runt källaren, och lukten visar att problemet redan märks.",
+        "kostnadMin": 20000,
+        "kostnadMax": 50000
+      },
+      {
+        "rubrik": "Fäst det lossnade stupröret vid garaget",
+        "rumId": "fasad",
+        "prioritet": "Prio 1",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Vattnet som rinner rakt ner mot grunden kan ge fukt i källaren, så det är enkelt att fixa snart.",
+        "kostnadMin": 0,
+        "kostnadMax": 300
+      },
+      {
+        "rubrik": "Mål om staketet mot grannen",
+        "rumId": "tradgard",
+        "prioritet": "Prio 3",
+        "insats": "Medel insats",
+        "tidsuppskattning": "En helg",
+        "motivering": "Ett nymålat staket ger en snyggare tomt, men det går bra att vänta med om det inte skadas.",
+        "kostnadMin": 1000,
+        "kostnadMax": 3000
+      },
+      {
+        "rubrik": "Undersök diskmaskinens höga ljud",
+        "rumId": "kok",
+        "prioritet": "Prio 2",
+        "insats": "Liten insats",
+        "tidsuppskattning": "30 min",
+        "motivering": "Ett högt ljud kan bero på ett igensatt filter eller något löst, och det blir ofta värre om det får vara.",
+        "kostnadMin": 0,
+        "kostnadMax": 300
+      }
+    ]
+  }
+]

@@ -108,9 +108,9 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
         className="min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       >
         <option value="">Låt Husplanen välja</option>
-        {PRIORITETER.map((p, index) => (
+        {PRIORITETER.map((p) => (
           <option key={p} value={p}>
-            {index + 1} {p}
+            {p}
           </option>
         ))}
       </select>

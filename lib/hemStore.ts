@@ -5,7 +5,7 @@
 // Läses med useSyncExternalStore (RumDataContext): servern och hydreringen ser
 // TOM, därefter läser klienten det sparade. Appen startar tom — fixturen i
 // lib/fixtures.ts används inte längre som startdata.
-import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Rum, Syssla, Tidslinjepost } from "./types";
+import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Prioritet, Rum, Syssla, Tidslinjepost } from "./types";
 
 /** Det onboardingen vet om huset (skärm 17). Adress, ort och boyta frågas inte efter. */
 export type HusProfil = {
@@ -69,11 +69,23 @@ function las(): HemData {
   return data;
 }
 
-/** Data sparad före borttagningen av bekräftelsekön kan ha förslag kvar — de är nu vanliga åtgärder. */
+/** Prioriteterna hette Gör snart, Planera in och Kan vänta före RITE-omgång 2. */
+const GAMLA_PRIORITETER: Record<string, Prioritet> = {
+  "Gör snart": "Prio 1",
+  "Planera in": "Prio 2",
+  "Kan vänta": "Prio 3",
+};
+
+/**
+ * Äldre sparad data: förslag från före borttagningen av bekräftelsekön blir
+ * vanliga åtgärder, och de gamla prioritetsnamnen blir Prio 1–3.
+ */
 function uppgradera(sparat: HemData): HemData {
-  const atgarder = sparat.atgarder.map((a) =>
-    (a.tillstand as string) === "foreslagen" ? { ...a, tillstand: "bekraftad" as const } : a,
-  );
+  const atgarder = sparat.atgarder.map((a) => ({
+    ...a,
+    tillstand: (a.tillstand as string) === "foreslagen" ? ("bekraftad" as const) : a.tillstand,
+    prioritet: GAMLA_PRIORITETER[a.prioritet] ?? a.prioritet,
+  }));
   return { ...sparat, atgarder };
 }
 

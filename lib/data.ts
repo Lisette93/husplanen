@@ -180,7 +180,7 @@ export function beraknaRumSekundartext(
   if (bekraftad) {
     return {
       text: `${bekraftad.rubrik} · ${bekraftad.prioritet}`,
-      variant: bekraftad.prioritet === "Gör snart" ? "varning" : "normal",
+      variant: bekraftad.prioritet === "Prio 1" ? "varning" : "normal",
     };
   }
 

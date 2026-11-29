@@ -18,9 +18,9 @@ import type { Atgard, Prioritet } from "@/lib/types";
 
 /** Det framlyfta kortet i prioritetens färg: bakgrund och knapptext (text papper på kortet, ≥ 5,5:1). */
 const KORTFARG: Record<Prioritet, { yta: string; knapptext: string }> = {
-  "Gör snart": { yta: "bg-snart-kort", knapptext: "text-snart-kort" },
-  "Planera in": { yta: "bg-planera-kort", knapptext: "text-planera-kort" },
-  "Kan vänta": { yta: "bg-gron", knapptext: "text-gron" },
+  "Prio 1": { yta: "bg-snart-kort", knapptext: "text-snart-kort" },
+  "Prio 2": { yta: "bg-planera-kort", knapptext: "text-planera-kort" },
+  "Prio 3": { yta: "bg-gron", knapptext: "text-gron" },
 };
 
 /** Värdet ändras bara av onboardingen och /aterstall, aldrig medan Hem visas. */
