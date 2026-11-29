@@ -51,9 +51,22 @@ export default function PlanPage({ searchParams }: PageProps<"/plan">) {
       <div
         role="tablist"
         aria-label="Plan"
-        onKeyDown={fliktangenter<Flik>(["atgarder", "rum"], flik, setFlik, (f) => `flik-${f}`)}
+        onKeyDown={fliktangenter<Flik>(["rum", "atgarder"], flik, setFlik, (f) => `flik-${f}`)}
         className="mb-5 flex gap-6 border-b border-ram-stark"
       >
+        <button
+          id="flik-rum"
+          role="tab"
+          onClick={() => setFlik("rum")}
+          aria-selected={flik === "rum"}
+          tabIndex={flik === "rum" ? 0 : -1}
+          aria-controls="panel-rum"
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center pb-2.5 text-[15px] ${
+            flik === "rum" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
+          }`}
+        >
+          Rum
+        </button>
         <button
           id="flik-atgarder"
           role="tab"
@@ -68,19 +81,6 @@ export default function PlanPage({ searchParams }: PageProps<"/plan">) {
           }`}
         >
           Åtgärder
-        </button>
-        <button
-          id="flik-rum"
-          role="tab"
-          onClick={() => setFlik("rum")}
-          aria-selected={flik === "rum"}
-          tabIndex={flik === "rum" ? 0 : -1}
-          aria-controls="panel-rum"
-          className={`flex min-h-[44px] min-w-[44px] items-center justify-center pb-2.5 text-[15px] ${
-            flik === "rum" ? "border-b-2 border-terra font-medium text-mork" : "text-text-svag"
-          }`}
-        >
-          Rum
         </button>
       </div>
 
