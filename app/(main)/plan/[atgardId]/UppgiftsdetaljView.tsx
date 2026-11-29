@@ -54,8 +54,8 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
     tilldelningsetikett = "Tilldelad";
     tilldelningsnamn = tilldelade[0].namn;
   } else {
-    tilldelningsetikett = "Ingen tilldelad";
-    tilldelningsnamn = "—";
+    tilldelningsetikett = "";
+    tilldelningsnamn = "";
   }
 
   return (
@@ -104,33 +104,46 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
         </p>
       )}
 
-      <button
-        type="button"
-        onClick={() => setVisaTilldelaDialog(true)}
-        className="mb-5 flex min-h-[44px] items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3 text-left"
-      >
-        <div className="flex">
-          {tilldelade.map((person, index) => (
-            <Avatar
-              key={person.id}
-              initial={person.initial}
-              farg={person.avatarfarg}
-              storlek={30}
-              className={index > 0 ? "-ml-2.5" : undefined}
-            />
-          ))}
-          {tilldelade.length === 0 && <Avatar initial="?" farg="#7A5E4C" storlek={30} />}
+      {tilldelade.length === 0 ? (
+        <div className="mb-5 flex min-h-[44px] items-center justify-between gap-3 rounded-beslut border-[1.5px] border-dashed border-streckad bg-papper py-1 pr-1 pl-[14px]">
+          <span className="text-sm text-text">Ingen gör den än</span>
+          <button
+            type="button"
+            onClick={() => setVisaTilldelaDialog(true)}
+            aria-label="Välj vem som gör den"
+            className="min-h-[44px] min-w-[44px] px-3 text-[13px] font-medium text-terra"
+          >
+            Välj
+          </button>
         </div>
-        <div className="flex-1">
-          <div className="text-[11px] uppercase tracking-[0.5px] text-text-svag">
-            {tilldelningsetikett}
+      ) : (
+        <button
+          type="button"
+          onClick={() => setVisaTilldelaDialog(true)}
+          className="mb-5 flex min-h-[44px] items-center gap-3 rounded-beslut border-[1.5px] border-ram-stark bg-papper px-[14px] py-3 text-left"
+        >
+          <div className="flex">
+            {tilldelade.map((person, index) => (
+              <Avatar
+                key={person.id}
+                initial={person.initial}
+                farg={person.avatarfarg}
+                storlek={30}
+                className={index > 0 ? "-ml-2.5" : undefined}
+              />
+            ))}
           </div>
-          <div className="text-sm font-medium text-mork">{tilldelningsnamn}</div>
-        </div>
-        <span aria-hidden="true" className="px-1 text-lg text-text-svag">
-          ›
-        </span>
-      </button>
+          <div className="flex-1">
+            <div className="text-[11px] uppercase tracking-[0.5px] text-text-svag">
+              {tilldelningsetikett}
+            </div>
+            <div className="text-sm font-medium text-mork">{tilldelningsnamn}</div>
+          </div>
+          <span aria-hidden="true" className="px-1 text-lg text-text-svag">
+            ›
+          </span>
+        </button>
+      )}
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Varför
