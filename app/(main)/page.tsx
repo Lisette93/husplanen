@@ -14,6 +14,7 @@ import { getAktuellPerson, formateraDagOchManad } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { arOnboardingKlar } from "@/lib/onboarding";
 import { PRIORITETSVIKT } from "@/lib/prioritet";
+import { formateraTotal, summeraKostnader } from "@/lib/kostnad";
 import type { Atgard, Prioritet } from "@/lib/types";
 
 /** Det framlyfta kortet i prioritetens färg: bakgrund och knapptext (text papper på kortet, ≥ 5,5:1). */
@@ -60,11 +61,9 @@ function Hem() {
   const oppna = atgarder.filter((a) => a.tillstand !== "klar").sort(viktigastForst);
   const mina = oppna.filter((a) => a.tilldeladePersonIds.includes(viewer.id));
   const [forsta, ...nasta] = mina.length > 0 ? mina : oppna;
-  // Framsteg för hela hushållet: klara den här kalendermånaden och alla öppna.
+  // Sammanfattning för hela hushållet: alla öppna och vad de ungefär kostar.
   const idagDatum = idag();
-  const klaraDennaManad = atgarder.filter(
-    (a) => a.tillstand === "klar" && a.klarDatum?.slice(0, 7) === idagDatum.slice(0, 7),
-  ).length;
+  const total = summeraKostnader(oppna.map((a) => a.uppskattadKostnad));
   // Dagens tillfällen av de återkommande sysslorna, samma som Kalenders "Idag".
   const sysslorIdag = sysslor.filter((s) => tillfallen(s, idagDatum, idagDatum).length > 0);
   const kortfarg = forsta ? KORTFARG[forsta.prioritet] : undefined;
@@ -80,7 +79,8 @@ function Hem() {
       </div>
       <h1 className="mb-1 font-fraunces text-[28px] leading-tight text-mork">Hej {viewer.namn}</h1>
       <p className="mb-5 text-[13px] text-text-svag">
-        {klaraDennaManad} klara den här månaden · {oppna.length} kvar
+        {oppna.length} {oppna.length === 1 ? "åtgärd" : "åtgärder"}
+        {total && total.max > 0 && ` · ca ${formateraTotal(total)} uppskattat`}
       </p>
 
       {forsta ? (
