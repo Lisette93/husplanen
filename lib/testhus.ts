@@ -187,7 +187,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
   ];
 
   return {
-    hus: { bostadstyp: "villa", byggarsspann: "1950–1975", byggar: 1974, klimatzon: 3 },
+    hus: { bostadstyp: "villa", byggar: 1974, klimatzon: 3 },
     personer: [du, partner],
     aktuellPersonId: du.id,
     rum,

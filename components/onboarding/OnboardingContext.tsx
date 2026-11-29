@@ -3,15 +3,15 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { STANDARDHUS, type HusProfil } from "@/lib/hemStore";
 import type { RumForslag } from "@/lib/onboardingRum";
-import type { Bostadstyp, Byggarsspann, Klimatzon } from "@/lib/types";
+import type { Bostadstyp, Klimatzon } from "@/lib/types";
 
 export type OnboardingRum = RumForslag & { tempId: string };
 export type Delning = "ensam" | "flera";
 
 type OnboardingContextValue = {
   bostadstyp: Bostadstyp;
-  byggarsspann: Byggarsspann;
-  exaktAr: string;
+  /** Byggåret; null = "Vet inte". */
+  byggar: number | null;
   klimatzon: Klimatzon;
   rum: OnboardingRum[];
   delning: Delning | null;
@@ -22,8 +22,7 @@ type OnboardingContextValue = {
   /** Svaren från steg 1 som husprofil — det som sparas när onboardingen är klar. */
   husProfil: HusProfil;
   setBostadstyp: (v: Bostadstyp) => void;
-  setByggarsspann: (v: Byggarsspann) => void;
-  setExaktAr: (v: string) => void;
+  setByggar: (v: number | null) => void;
   setKlimatzon: (v: Klimatzon) => void;
   setRum: (rum: OnboardingRum[]) => void;
   setDelning: (v: Delning) => void;
@@ -37,12 +36,11 @@ const OnboardingContext = createContext<OnboardingContextValue | null>(null);
 /**
  * Ett steg per skärm (17 · 18 · 19 · 3), en gemensam provider på
  * onboarding-layouten så svaren finns kvar när man backar mellan dem.
- * Förvalen är en vanlig villa (STANDARDHUS) — testpersonen rättar dem.
+ * Förvalen är en vanlig villa (STANDARDHUS) med okänt byggår — testpersonen rättar dem.
  */
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [bostadstyp, setBostadstyp] = useState<Bostadstyp>(STANDARDHUS.bostadstyp);
-  const [byggarsspann, setByggarsspann] = useState<Byggarsspann>(STANDARDHUS.byggarsspann);
-  const [exaktAr, setExaktAr] = useState("");
+  const [byggar, setByggar] = useState<number | null>(null);
   const [klimatzon, setKlimatzon] = useState<Klimatzon>(STANDARDHUS.klimatzon);
   const [rum, setRum] = useState<OnboardingRum[]>([]);
   const [delning, setDelning] = useState<Delning | null>(null);
@@ -51,17 +49,10 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [dumptext, setDumptext] = useState("");
 
   const value = useMemo<OnboardingContextValue>(() => {
-    const ar = Number.parseInt(exaktAr, 10);
-    const husProfil: HusProfil = {
-      bostadstyp,
-      byggarsspann,
-      klimatzon,
-      ...(ar >= 1600 && ar <= new Date().getFullYear() ? { byggar: ar } : {}),
-    };
+    const husProfil: HusProfil = { bostadstyp, klimatzon, ...(byggar ? { byggar } : {}) };
     return {
       bostadstyp,
-      byggarsspann,
-      exaktAr,
+      byggar,
       klimatzon,
       rum,
       delning,
@@ -70,8 +61,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       dumptext,
       husProfil,
       setBostadstyp,
-      setByggarsspann,
-      setExaktAr,
+      setByggar,
       setKlimatzon,
       setRum,
       setDelning,
@@ -79,7 +69,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
       setAndraNamn,
       setDumptext,
     };
-  }, [bostadstyp, byggarsspann, exaktAr, klimatzon, rum, delning, namn, andraNamn, dumptext]);
+  }, [bostadstyp, byggar, klimatzon, rum, delning, namn, andraNamn, dumptext]);
 
   return <OnboardingContext.Provider value={value}>{children}</OnboardingContext.Provider>;
 }

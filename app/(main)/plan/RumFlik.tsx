@@ -81,7 +81,7 @@ export function RumFlik() {
         {/* Onboardingen frågar inte efter adress, ort eller boyta — bara det steg 1 vet. */}
         <div className="mb-1 font-fraunces text-xl text-mork">{BOSTADSTYP_RUBRIK[hus.bostadstyp]}</div>
         <div className="mb-3 text-[12.5px] text-text-svag">
-          Från {husetsAlder(hus)} · klimatzon {hus.klimatzon}
+          {husetsAlder(hus) ? `Från ${husetsAlder(hus)} · klimatzon` : "Klimatzon"} {hus.klimatzon}
         </div>
         <div className="flex items-center gap-2.5 border-t border-ram-ljus pt-3">
           <div className="flex">

@@ -72,8 +72,8 @@ export default function OnboardingRumPage() {
         Vilka rum har du?
       </h1>
       <p className="mb-5 text-sm leading-relaxed text-text-svag">
-        Vanligt i {BOSTADSTYP_LABEL[bostadstyp]} från {husetsAlder(husProfil)}. Ändra det som inte
-        stämmer.
+        Vanligt i {BOSTADSTYP_LABEL[bostadstyp]}
+        {husetsAlder(husProfil) && ` från ${husetsAlder(husProfil)}`}. Ändra det som inte stämmer.
       </p>
 
       <fieldset className="mb-3">

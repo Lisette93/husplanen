@@ -10,8 +10,9 @@ import type { Atgard, Bostadstyp, Byggarsspann, Klimatzon, Person, Prioritet, Ru
 /** Det onboardingen vet om huset (skärm 17). Adress, ort och boyta frågas inte efter. */
 export type HusProfil = {
   bostadstyp: Bostadstyp;
-  byggarsspann: Byggarsspann;
-  /** Exakt byggår, om det angavs i stället för ett spann. */
+  /** Byggårsspannet från före RITE-omgång 2, då byggåret valdes som intervall. */
+  byggarsspann?: Byggarsspann;
+  /** Byggåret; saknas när man svarat "Vet inte". */
   byggar?: number;
   klimatzon: Klimatzon;
 };
@@ -40,7 +41,7 @@ export function nyPerson(namn: string, index: number): Person {
   };
 }
 
-export const STANDARDHUS: HusProfil = { bostadstyp: "villa", byggarsspann: "1950–1975", klimatzon: 3 };
+export const STANDARDHUS: HusProfil = { bostadstyp: "villa", klimatzon: 3 };
 
 const DU: Person = { id: "du", namn: "Du", initial: "D", avatarfarg: AVATARFARGER[0], notiser: true };
 
@@ -116,8 +117,9 @@ export function uppdatera(andring: (forra: HemData) => HemData) {
   lyssnare.forEach((l) => l());
 }
 
-/** "1970-talet", "1950–1975", "före 1950" — till "Vanligt i en villa från …". */
-export function husetsAlder(hus: HusProfil): string {
+/** "1970-talet" (eller ett äldre sparat spann som "1950–1975") — till "Vanligt i en villa från …". Null vid "Vet inte". */
+export function husetsAlder(hus: HusProfil): string | null {
   if (hus.byggar) return `${Math.floor(hus.byggar / 10) * 10}-talet`;
-  return hus.byggarsspann.charAt(0).toLowerCase() + hus.byggarsspann.slice(1);
+  if (hus.byggarsspann) return hus.byggarsspann.charAt(0).toLowerCase() + hus.byggarsspann.slice(1);
+  return null;
 }

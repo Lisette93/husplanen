@@ -1,13 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { Papper } from "@/components/ui/Papper";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { cn } from "@/lib/cn";
-import type { Bostadstyp, Byggarsspann, Klimatzon } from "@/lib/types";
+import type { Bostadstyp, Klimatzon } from "@/lib/types";
 
 const BOSTADSTYP_ALTERNATIV: { value: Bostadstyp; label: string }[] = [
   { value: "villa", label: "Villa" },
@@ -15,13 +15,8 @@ const BOSTADSTYP_ALTERNATIV: { value: Bostadstyp; label: string }[] = [
   { value: "lagenhet", label: "Lägenhet" },
 ];
 
-const BYGGARSSPANN_ALTERNATIV: Byggarsspann[] = [
-  "Före 1950",
-  "1950–1975",
-  "1976–1990",
-  "1991–2005",
-  "Efter 2005",
-];
+/** Äldsta året i listan. Nyast först, så att de flesta inte behöver scrolla långt. */
+const FORSTA_AR = 1800;
 
 /** Boverkets BBR-klimatzoner (energikrav) — zon I kallast i norr, zon IV varmast i söder. */
 const KLIMATZONER: { zon: Klimatzon; label: string; band: string }[] = [
@@ -36,14 +31,14 @@ export default function OnboardingHusPage() {
   const {
     bostadstyp,
     setBostadstyp,
-    byggarsspann,
-    setByggarsspann,
-    exaktAr,
-    setExaktAr,
+    byggar,
+    setByggar,
     klimatzon,
     setKlimatzon,
   } = useOnboarding();
-  const [visaExaktAr, setVisaExaktAr] = useState(false);
+  const byggarId = useId();
+  const iAr = new Date().getFullYear();
+  const ar = Array.from({ length: iAr - FORSTA_AR + 1 }, (_, i) => iAr - i);
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
@@ -87,60 +82,25 @@ export default function OnboardingHusPage() {
         </div>
       </fieldset>
 
-      <fieldset className="mb-2">
-        <legend className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-          Byggår
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {BYGGARSSPANN_ALTERNATIV.map((alt) => {
-            const vald = !visaExaktAr && byggarsspann === alt;
-            return (
-              <label
-                key={alt}
-                className={cn(
-                  "inline-flex min-h-[44px] cursor-pointer items-center rounded-pill px-3.5 text-[13px]",
-                  "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
-                  vald
-                    ? "bg-gron font-medium text-bakgrund"
-                    : "border-[1.5px] border-kontroll bg-papper text-text",
-                )}
-              >
-                <input
-                  type="radio"
-                  name="byggarsspann"
-                  value={alt}
-                  checked={vald}
-                  onChange={() => {
-                    setByggarsspann(alt);
-                    setVisaExaktAr(false);
-                  }}
-                  className="sr-only"
-                />
-                {alt}
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-      {visaExaktAr ? (
-        <input
-          type="number"
-          inputMode="numeric"
-          autoFocus
-          placeholder="T.ex. 1974"
-          value={exaktAr}
-          onChange={(event) => setExaktAr(event.target.value)}
-          className="mb-3 min-h-[44px] w-full rounded-beslut border border-kontroll bg-papper px-3.5 text-sm text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setVisaExaktAr(true)}
-          className="mb-3 min-h-[44px] text-[13px] font-medium text-terra"
-        >
-          Jag vet exakt år
-        </button>
-      )}
+      <label
+        htmlFor={byggarId}
+        className="mb-2.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag"
+      >
+        Byggår
+      </label>
+      <select
+        id={byggarId}
+        value={byggar ?? ""}
+        onChange={(event) => setByggar(event.target.value ? Number(event.target.value) : null)}
+        className="mb-6 min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
+      >
+        <option value="">Vet inte</option>
+        {ar.map((a) => (
+          <option key={a} value={a}>
+            {a}
+          </option>
+        ))}
+      </select>
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Klimatzon

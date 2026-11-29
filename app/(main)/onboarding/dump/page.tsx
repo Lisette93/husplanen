@@ -78,7 +78,8 @@ export default function OnboardingDumpPage() {
       </div>
 
       <div className="mb-2.5 text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
-        Vanligt i {BOSTADSTYP_LABEL[husProfil.bostadstyp]} från {husetsAlder(husProfil)}
+        Vanligt i {BOSTADSTYP_LABEL[husProfil.bostadstyp]}
+        {husetsAlder(husProfil) && ` från ${husetsAlder(husProfil)}`}
       </div>
       <div className="mb-6 flex flex-wrap gap-2">
         {CHIPS.map((chip) => (
