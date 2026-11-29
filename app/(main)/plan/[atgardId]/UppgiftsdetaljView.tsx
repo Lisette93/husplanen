@@ -11,6 +11,7 @@ import { TidslinjeDialog } from "@/components/tidslinje/TidslinjeDialog";
 import { TilldelaDialog } from "@/components/plan/TilldelaDialog";
 import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { BerattaMer } from "@/components/plan/BerattaMer";
+import { PlaneraIn } from "@/components/plan/PlaneraIn";
 import { getPerson, getAktuellPerson, uppraknaNamn, formateraTidslinjedatum } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { useTillbaka } from "@/components/nav/AppHistorik";
@@ -96,6 +97,8 @@ export function UppgiftsdetaljView({ atgardId }: { atgardId: string }) {
           </button>
         )}
       </div>
+
+      {!klar && <PlaneraIn atgard={atgard} className="-mt-2 mb-2" />}
 
       {atgard.uppskattadKostnad && (
         <p className="mb-4 text-[13px] text-text">

@@ -9,6 +9,7 @@ import { AndraForslagDialog } from "@/components/plan/AndraForslagDialog";
 import { LaggTill } from "@/components/plan/LaggTill";
 import { PrioritetPunkt } from "@/components/ui/Prioritet";
 import { Tid } from "@/components/ui/Tid";
+import { PlaneraIn } from "@/components/plan/PlaneraIn";
 import { getPerson, manadsrubrik, uppraknaNamn } from "@/lib/data";
 import { idag } from "@/lib/kalender";
 import { useRumData } from "@/lib/RumDataContext";
@@ -19,7 +20,8 @@ import type { Atgard, Rum } from "@/lib/types";
 /**
  * En åtgärd i Plan. Raden leder till uppgiftsdetaljen; "Ändra" bredvid öppnar
  * samma dialog som detaljvyn (rum, prioritet, När?) — det som sorterats in
- * direkt ska gå att rätta utan att öppna åtgärden.
+ * direkt ska gå att rätta utan att öppna åtgärden. "Planera in" under sätter
+ * datumet direkt.
  */
 function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
   const [visaAndra, setVisaAndra] = useState(false);
@@ -28,34 +30,38 @@ function AtgardRad({ atgard, rum }: { atgard: Atgard; rum?: Rum }) {
     .filter((namn): namn is string => Boolean(namn));
 
   return (
-    <Papper className="mb-2 flex items-center gap-1 border-none py-0 pr-1">
-      <Link href={`/plan/${atgard.id}`} className="flex flex-1 items-start gap-3 py-[14px]">
-        <PrioritetPunkt prioritet={atgard.prioritet} className="mt-1.5" />
-        <span className="flex-1">
-          <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
-          <span className="flex items-center justify-between gap-2">
-            <span className="text-xs text-text-svag">
-              {rum?.namn} · <Tid tid={atgard.tidsuppskattning} className="align-bottom" />
-              {atgard.uppskattadKostnad && ` · ${formateraKostnad(atgard.uppskattadKostnad)}`}
+    <Papper className="mb-2 border-none py-0 pr-1">
+      <div className="flex items-center gap-1">
+        <Link href={`/plan/${atgard.id}`} className="flex flex-1 items-start gap-3 pt-[14px] pb-1">
+          <PrioritetPunkt prioritet={atgard.prioritet} className="mt-1.5" />
+          <span className="flex-1">
+            <span className="mb-0.5 block text-sm font-medium text-mork">{atgard.rubrik}</span>
+            <span className="flex items-center justify-between gap-2">
+              <span className="text-xs text-text-svag">
+                {rum?.namn} · <Tid tid={atgard.tidsuppskattning} className="align-bottom" />
+                {atgard.uppskattadKostnad && ` · ${formateraKostnad(atgard.uppskattadKostnad)}`}
+              </span>
+              {atgard.tilldeladePersonIds[0] && (
+                <Avatar
+                  initial={getPerson(atgard.tilldeladePersonIds[0])?.initial ?? "?"}
+                  farg={getPerson(atgard.tilldeladePersonIds[0])?.avatarfarg ?? "#7A5E4C"}
+                />
+              )}
             </span>
-            {atgard.tilldeladePersonIds[0] && (
-              <Avatar
-                initial={getPerson(atgard.tilldeladePersonIds[0])?.initial ?? "?"}
-                farg={getPerson(atgard.tilldeladePersonIds[0])?.avatarfarg ?? "#7A5E4C"}
-              />
-            )}
           </span>
-        </span>
-        <span className="sr-only">{uppraknaNamn(tilldelad)}</span>
-      </Link>
-      <button
-        type="button"
-        onClick={() => setVisaAndra(true)}
-        aria-label={`Ändra ${atgard.rubrik}`}
-        className="min-h-[44px] min-w-[44px] shrink-0 px-3 text-[13px] font-medium text-terra"
-      >
-        Ändra
-      </button>
+          <span className="sr-only">{uppraknaNamn(tilldelad)}</span>
+        </Link>
+        <button
+          type="button"
+          onClick={() => setVisaAndra(true)}
+          aria-label={`Ändra ${atgard.rubrik}`}
+          className="min-h-[44px] min-w-[44px] shrink-0 px-3 text-[13px] font-medium text-terra"
+        >
+          Ändra
+        </button>
+      </div>
+      {/* Under texten, i linje med rubriken (punkten 9 px + mellanrum 12 px). */}
+      <PlaneraIn atgard={atgard} className="mb-1 ml-[21px]" />
       <AndraForslagDialog
         key={visaAndra ? `${atgard.id}-oppen` : `${atgard.id}-stangd`}
         atgard={atgard}

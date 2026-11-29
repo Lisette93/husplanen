@@ -76,6 +76,8 @@ type RumDataContextValue = {
   flyttaAtgard: (atgardId: string, tillRumId: string) => void;
   andraRumOchPrioritet: (atgardId: string, andring: AtgardsAndring) => void;
   uppdateraBedomning: (atgardId: string, bedomning: NyBedomning) => void;
+  /** "Planera in": sätter eller tar bort (null) "När?"-datumet. */
+  setNarDatum: (atgardId: string, datum: string | null) => void;
   flyttaAlltFranRum: (franRumId: string, tillRumId: string) => void;
   raknaRumskopplingar: (rumId: string) => { atgarder: number; tidslinjeposter: number };
   laggTillTidslinjepost: (post: NyTidslinjepost) => void;
@@ -285,6 +287,10 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       );
     }
 
+    function setNarDatum(atgardId: string, datum: string | null) {
+      setAtgarder((forra) => forra.map((a) => (a.id === atgardId ? { ...a, narDatum: datum ?? undefined } : a)));
+    }
+
     function flyttaAlltFranRum(franRumId: string, tillRumId: string) {
       setAtgarder((forra) => forra.map((a) => (a.rumId === franRumId ? { ...a, rumId: tillRumId } : a)));
       setTidslinjeposter((forra) => forra.map((p) => (p.rumId === franRumId ? { ...p, rumId: tillRumId } : p)));
@@ -355,6 +361,7 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
       flyttaAtgard,
       andraRumOchPrioritet,
       uppdateraBedomning,
+      setNarDatum,
       flyttaAlltFranRum,
       raknaRumskopplingar,
       laggTillTidslinjepost,
