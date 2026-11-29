@@ -38,7 +38,15 @@ export function AndraForslagDialog({ atgard, titel = "Ändra åtgärden", open, 
       kostnadMin === "" && kostnadMax === ""
         ? null
         : rensaIntervall(Number(kostnadMin || kostnadMax), Number(kostnadMax || kostnadMin));
-    andraRumOchPrioritet(atgard.id, { rumId, prioritet, narDatum: narDatum || null, uppskattadKostnad });
+    const forra = atgard.uppskattadKostnad;
+    const kostnadAndrad = forra?.min !== uppskattadKostnad?.min || forra?.max !== uppskattadKostnad?.max;
+    andraRumOchPrioritet(atgard.id, {
+      rumId,
+      prioritet,
+      narDatum: narDatum || null,
+      uppskattadKostnad,
+      kostnadAndrad,
+    });
     onClose();
   }
 

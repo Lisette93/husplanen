@@ -109,6 +109,9 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
           tidsuppskattning: f.tidsuppskattning,
           uppskattadKostnad: f.uppskattadKostnad,
           foljdfraga: f.foljdfraga,
+          // Markeras som egna, så att Bedöm igen inte skriver över dem (QA-R13-04).
+          ...(tid ? { egenTid: true } : {}),
+          ...(kostnad ? { egenKostnad: true } : {}),
           avsandare: { typ: "person" as const, personId },
         })),
       );

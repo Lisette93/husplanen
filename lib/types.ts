@@ -74,6 +74,10 @@ export type Atgard = {
   tidsuppskattning: string;
   /** Uppskattad kostnad (AI:n eller Ändra-dialogen). Saknas på äldre åtgärder. */
   uppskattadKostnad?: Kostnadsintervall;
+  /** Sant när användaren själv valt tiden (snabbpanelen) — "Bedöm igen" behåller den då (QA-R13-04). */
+  egenTid?: boolean;
+  /** Sant när användaren själv valt kostnaden (snabbpanelen eller Ändra) — "Bedöm igen" behåller den då. */
+  egenKostnad?: boolean;
   /** AI:ns följdfråga när sammanhanget kan ändra prioriteten ("Läcker det in just nu?"). */
   foljdfraga?: string;
   /** Hushållets svar på följdfrågan, efter "Bedöm igen". */

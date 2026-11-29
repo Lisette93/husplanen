@@ -26,6 +26,8 @@ export type NyAtgard = {
   tidsuppskattning: string;
   uppskattadKostnad?: Kostnadsintervall;
   foljdfraga?: string;
+  egenTid?: boolean;
+  egenKostnad?: boolean;
   avsandare: Avsandare;
 };
 
@@ -35,6 +37,8 @@ export type AtgardsAndring = {
   prioritet: Prioritet;
   narDatum: string | null;
   uppskattadKostnad: Kostnadsintervall | null;
+  /** Sant när kostnaden ändrades i dialogen; då är den användarens egen. */
+  kostnadAndrad: boolean;
 };
 
 /** "Bedöm igen": AI:ns nya bedömning och svaret den byggde på. */
@@ -253,6 +257,8 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
                 prioritet: andring.prioritet,
                 narDatum: andring.narDatum ?? undefined,
                 uppskattadKostnad: andring.uppskattadKostnad ?? undefined,
+                // En borttagen uppskattning är ingen egen kostnad längre.
+                egenKostnad: andring.kostnadAndrad ? andring.uppskattadKostnad !== null : a.egenKostnad,
               }
             : a,
         ),
@@ -269,8 +275,9 @@ export function RumDataProvider({ children }: { children: ReactNode }) {
                 prioritet: ny.prioritet,
                 insats: ny.insats,
                 motivering: ny.motivering,
-                tidsuppskattning: ny.tidsuppskattning,
-                uppskattadKostnad: ny.uppskattadKostnad ?? a.uppskattadKostnad,
+                // QA-R13-04: tid och kostnad som användaren valt själv står kvar.
+                tidsuppskattning: a.egenTid ? a.tidsuppskattning : ny.tidsuppskattning,
+                uppskattadKostnad: a.egenKostnad ? a.uppskattadKostnad : (ny.uppskattadKostnad ?? a.uppskattadKostnad),
                 foljdsvar: ny.foljdsvar,
               }
             : a,

@@ -10,7 +10,8 @@ import type { Atgard } from "@/lib/types";
 /**
  * "Berätta mer" i uppgiftsdetaljen: AI:ns följdfråga som rubrik, ett svar och
  * "Bedöm igen", som låter AI:n bedöma just den här åtgärden på nytt med svaret
- * (prio, motivering, tid och kostnad). Svaret sparas och står kvar i fältet.
+ * (prio, motivering, tid och kostnad). Tid och kostnad som användaren valt
+ * själv står kvar (QA-R13-04). Svaret sparas och står kvar i fältet.
  */
 export function BerattaMer({ atgard, rumNamn }: { atgard: Atgard; rumNamn?: string }) {
   const { uppdateraBedomning } = useRumData();
