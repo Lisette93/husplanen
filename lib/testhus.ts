@@ -1,13 +1,16 @@
 // Ett färdigt hushåll för användartesterna (/testhus): onboardingen klar, rum,
 // tio åtgärder med blandad insats, alla tre prioriteter, uppskattad kostnad och några följdfrågor (inga förslag — allt ligger i
-// Plan), tre återkommande sysslor (varje månad, var tredje månad, varje år) och
-// takbytet 2019 med kvitto i Tidslinjen. Datumen räknas från idag, så att
-// "När?"-datumen alltid ligger inom Kalenders fyra veckor.
+// Plan), två åtgärder som just blivit klara, tre återkommande sysslor (varje
+// månad, var tredje månad, varje år) och elva års historik i Tidslinjen —
+// åtgärder med kostnad, firma, garanti och kvitton, och händelser — så att
+// sökningen på rum, år och firma och "Lagt på huset i år" har något att visa.
+// Datumen räknas från idag och innevarande år, så att "När?"-datumen alltid
+// ligger inom Kalenders fyra veckor och garantierna löper även ett senare år.
 //
 // Soptunnan finns medvetet inte med — testpersonen skapar den själv.
 import { nyPerson, type HemData } from "./hemStore";
 import { idag, plusDagar } from "./kalender";
-import type { Atgard, Rum, RumsTyp, Vaning } from "./types";
+import type { Atgard, Rum, RumsTyp, Tidslinjepost, TidslinjepostAtgard, Vaning } from "./types";
 
 // Egna rum-id:n: fixturens rumsfakta slås upp på id ("badrum"), och de ska inte synas här.
 const RUM: [string, string, RumsTyp, Vaning][] = [
@@ -189,6 +192,233 @@ export function skapaTesthus(namn: string, med: string): HemData {
       tillstand: "bekraftad",
       skapadDatum: dagarSedan(45),
     }),
+    // Just klara — med poster i Tidslinjen från Markera klar (kalla "uppgift").
+    atgard({
+      id: "testhus-duschpackning",
+      rubrik: "Byta packning i duschblandaren",
+      motivering: "Blandaren droppade efter avstängning.",
+      rumId: "testhus-badrum",
+      prioritet: "Prio 1",
+      insats: "Liten insats",
+      tidsuppskattning: "30 min",
+      uppskattadKostnad: { min: 100, max: 300 },
+      tilldeladePersonIds: [du.id],
+      tillstand: "klar",
+      skapadDatum: dagarSedan(12),
+      klarDatum: dagarSedan(3),
+    }),
+    atgard({
+      id: "testhus-altanolja",
+      rubrik: "Olja altanen",
+      motivering: "Träet håller längre med olja före vintern.",
+      rumId: "testhus-tradgard",
+      prioritet: "Prio 2",
+      insats: "Medel insats",
+      tidsuppskattning: "3 timmar",
+      uppskattadKostnad: { min: 400, max: 900 },
+      tilldeladePersonIds: [partner.id],
+      tillstand: "klar",
+      skapadDatum: dagarSedan(25),
+      klarDatum: dagarSedan(8),
+    }),
+  ];
+
+  // Tidslinjens historik. arSedan(3, "05-18") = 18 maj för tre år sedan.
+  const ar = Number(nu.slice(0, 4));
+  const arSedan = (n: number, manadDag: string) => `${ar - n}-${manadDag}`;
+  const garantiTill = (n: number) => String(ar + n);
+  const post = (
+    p: Pick<TidslinjepostAtgard, "id" | "datum" | "rumId" | "rubrik" | "kostnad"> &
+      Partial<TidslinjepostAtgard>,
+  ): TidslinjepostAtgard => ({
+    typ: "atgard",
+    leverantor: null,
+    garantidatum: null,
+    kvitto: false,
+    foton: 0,
+    utforarePersonId: null,
+    kalla: "manuell",
+    ...p,
+  });
+  const handelse = (id: string, datum: string, rumId: string, rubrik: string, noteradAvPersonId: string): Tidslinjepost => ({
+    typ: "handelse",
+    id,
+    datum,
+    rumId,
+    rubrik,
+    noteradAvPersonId,
+  });
+
+  const tidslinjeposter: Tidslinjepost[] = [
+    // I år
+    post({
+      id: "testhus-tp-duschpackning",
+      datum: dagarSedan(3),
+      rumId: "testhus-badrum",
+      rubrik: "Byta packning i duschblandaren",
+      kostnad: 180,
+      kvitto: true,
+      dokument: ["Kvitto Bauhaus packningssats.pdf"],
+      utforarePersonId: du.id,
+      kalla: "uppgift",
+      atgardId: "testhus-duschpackning",
+    }),
+    post({
+      id: "testhus-tp-altanolja",
+      datum: dagarSedan(8),
+      rumId: "testhus-tradgard",
+      rubrik: "Olja altanen",
+      kostnad: 650,
+      utforarePersonId: partner.id,
+      kalla: "uppgift",
+      atgardId: "testhus-altanolja",
+    }),
+    handelse("testhus-tp-fukt", dagarSedan(40), "testhus-tvattstuga", "Fuktfläcken i källaren mätt — väggen är torr", du.id),
+    post({
+      id: "testhus-tp-diskmaskin",
+      datum: dagarSedan(120),
+      rumId: "testhus-kok",
+      rubrik: "Ny diskmaskin",
+      kostnad: 5400,
+      leverantor: "Elgiganten",
+      garantidatum: garantiTill(2),
+      kvitto: true,
+      dokument: ["Kvitto Elgiganten diskmaskin.pdf"],
+    }),
+    post({
+      id: "testhus-tp-sotning",
+      datum: dagarSedan(200),
+      rumId: "testhus-vardagsrum",
+      rubrik: "Sotning och brandskyddskontroll av kaminen",
+      kostnad: 1100,
+      leverantor: "Sotarna i Uppsala",
+      kvitto: true,
+      dokument: ["Protokoll brandskyddskontroll.pdf"],
+    }),
+    // Tidigare år
+    post({
+      id: "testhus-tp-fonster",
+      datum: arSedan(1, "10-25"),
+      rumId: "testhus-sovrum",
+      rubrik: "Tätade fönstren i sovrummet",
+      kostnad: 450,
+      utforarePersonId: partner.id,
+    }),
+    post({
+      id: "testhus-tp-tvattmaskin",
+      datum: arSedan(1, "02-08"),
+      rumId: "testhus-tvattstuga",
+      rubrik: "Ny tvättmaskin",
+      kostnad: 6200,
+      leverantor: "Elgiganten",
+      garantidatum: garantiTill(1),
+      kvitto: true,
+      dokument: ["Kvitto Elgiganten tvättmaskin.pdf"],
+    }),
+    post({
+      id: "testhus-tp-dranering",
+      datum: arSedan(2, "09-14"),
+      rumId: "testhus-tradgard",
+      rubrik: "Spolade dräneringen runt huset",
+      kostnad: 6500,
+      leverantor: "Uppsala Mark & Grund",
+      kvitto: true,
+      dokument: ["Faktura Uppsala Mark & Grund spolning.pdf"],
+      foton: 2,
+    }),
+    handelse("testhus-tp-vattenmatare", arSedan(3, "04-20"), "testhus-tvattstuga", "Vattenmätaren byttes av kommunen", partner.id),
+    post({
+      id: "testhus-tp-induktionshall",
+      datum: arSedan(4, "10-03"),
+      rumId: "testhus-kok",
+      rubrik: "Ny induktionshäll",
+      kostnad: 7900,
+      leverantor: "Elgiganten",
+      garantidatum: garantiTill(-2),
+      kvitto: true,
+      dokument: ["Kvitto Elgiganten induktionshäll.pdf"],
+    }),
+    post({
+      id: "testhus-tp-altan",
+      datum: arSedan(5, "07-12"),
+      rumId: "testhus-tradgard",
+      rubrik: "Byggde altanen",
+      kostnad: 38000,
+      kvitto: true,
+      dokument: ["Kvitto Byggmax virke altan.pdf"],
+      foton: 5,
+      utforarePersonId: du.id,
+    }),
+    post({
+      id: "testhus-tp-badrum",
+      datum: arSedan(6, "05-18"),
+      rumId: "testhus-badrum",
+      rubrik: "Renoverade badrummet",
+      kostnad: 165000,
+      leverantor: "Uppsala Kakel & Bad",
+      garantidatum: garantiTill(4),
+      kvitto: true,
+      dokument: ["Våtrumsintyg badrum.pdf", "Faktura Uppsala Kakel & Bad.pdf"],
+      foton: 6,
+    }),
+    post({
+      id: "testhus-takbyte",
+      datum: arSedan(7, "08-20"),
+      rumId: "testhus-tak",
+      rubrik: "Takbyte, nya betongpannor",
+      kostnad: 186000,
+      leverantor: "Uppsala Takservice",
+      garantidatum: garantiTill(3),
+      kvitto: true,
+      dokument: [`Kvitto Uppsala Takservice takbyte ${ar - 7}.pdf`],
+      foton: 4,
+    }),
+    post({
+      id: "testhus-tp-jordfelsbrytare",
+      datum: arSedan(8, "12-01"),
+      rumId: "testhus-hall",
+      rubrik: "Jordfelsbrytare installerad i elcentralen",
+      kostnad: 4800,
+      leverantor: "Elfirman i Uppsala",
+      kvitto: true,
+      dokument: ["Faktura Elfirman jordfelsbrytare.pdf", "Elsäkerhetsintyg.pdf"],
+    }),
+    handelse("testhus-tp-elbesiktning", arSedan(8, "11-05"), "testhus-hall", "Elbesiktning — jordfelsbrytare saknades", du.id),
+    post({
+      id: "testhus-tp-varmepump",
+      datum: arSedan(9, "03-22"),
+      rumId: "testhus-tvattstuga",
+      rubrik: "Ny värmepump, luft/vatten",
+      kostnad: 98000,
+      leverantor: "Uppsala Värme & Kyl",
+      garantidatum: garantiTill(1),
+      kvitto: true,
+      dokument: ["Faktura Uppsala Värme & Kyl värmepump.pdf", "Servicehäfte värmepump.pdf"],
+      foton: 1,
+    }),
+    post({
+      id: "testhus-tp-fasad",
+      datum: arSedan(10, "06-10"),
+      rumId: "testhus-fasad",
+      rubrik: "Målade om fasaden",
+      kostnad: 42000,
+      leverantor: "Målerifirman Svensson",
+      kvitto: true,
+      dokument: ["Faktura Målerifirman Svensson fasad.pdf"],
+      foton: 3,
+    }),
+    post({
+      id: "testhus-tp-ytterdorr",
+      datum: arSedan(11, "09-02"),
+      rumId: "testhus-hall",
+      rubrik: "Ny ytterdörr",
+      kostnad: 14500,
+      leverantor: "Uppsala Dörr & Fönster",
+      garantidatum: garantiTill(-1),
+      kvitto: true,
+      dokument: ["Kvitto Uppsala Dörr & Fönster ytterdörr.pdf"],
+    }),
+    handelse("testhus-tp-besiktning", arSedan(11, "04-15"), "testhus-fasad", "Huset köptes — överlåtelsebesiktning gjord", du.id),
   ];
 
   return {
@@ -197,23 +427,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     aktuellPersonId: du.id,
     rum,
     atgarder,
-    tidslinjeposter: [
-      {
-        id: "testhus-takbyte",
-        typ: "atgard",
-        datum: "2019-08-20",
-        rumId: "testhus-tak",
-        rubrik: "Takbyte, nya betongpannor",
-        kostnad: 186000,
-        leverantor: "Uppsala Takservice",
-        garantidatum: null,
-        kvitto: true,
-        dokument: ["Kvitto Uppsala Takservice takbyte 2019.pdf"],
-        foton: 4,
-        utforarePersonId: null,
-        kalla: "manuell",
-      },
-    ],
+    tidslinjeposter,
     sysslor: [
       {
         id: "testhus-golvbrunn",
