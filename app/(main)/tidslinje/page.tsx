@@ -105,7 +105,8 @@ export default function TidslinjePage() {
   const { tidslinjeposter, rum } = useRumData();
   const sokfaltId = useId();
   const [sokning, setSokning] = useState("");
-  const sokord = sokning.toLocaleLowerCase("sv-SE").split(/\s+/).filter(Boolean);
+  // QA-R18-01: kommatecken skiljer också orden, som i platshållaren "tak, 2019".
+  const sokord = sokning.toLocaleLowerCase("sv-SE").split(/[\s,]+/).filter(Boolean);
   const viewer = getAktuellPerson();
   // Räknas på hela historiken (inte sökträffarna) och innevarande år.
   const iAr = new Date().getFullYear();
