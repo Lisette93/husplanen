@@ -33,7 +33,9 @@ export function BottomNav() {
             href={href}
             aria-current={aktiv ? "page" : undefined}
             className={cn(
-              "flex h-12 w-[66px] flex-col items-center justify-center gap-1",
+              // Delar bredden lika i stället för fasta 66 px, så att "Tidslinje" får plats även
+              // med förstorad text på en smal skärm.
+              "flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-center",
               aktiv ? "font-medium text-gron" : "text-text-svag",
             )}
           >

@@ -15,7 +15,7 @@ export function formateraTid(tidsuppskattning: string): string {
  */
 export function Tid({ tid, className }: { tid: string; className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap", className)}>
+    <span className={cn("inline-flex items-center gap-1", className)}>
       <svg
         role="img"
         aria-label="Uppskattad tid"

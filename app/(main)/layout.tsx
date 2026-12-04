@@ -12,7 +12,9 @@ export default function HuvudLayout({ children }: { children: ReactNode }) {
       {/* Ingen transform här: den gjorde ramen till containing block för fixed-element, så
           FAB och dialoger hamnade längst ner i sidans innehåll i stället för på skärmen (QA-02).
           Fixed-element håller sig själva inom 390px-ramen (se Dialog och Tidslinjens FAB). */}
-      <div className="flex w-full max-w-[390px] flex-col bg-bakgrund">
+      {/* min-w-0: ramen krymper till skärmen i stället för att växa till innehållets minsta
+          bredd — annars breddar Chrome på mobil hela sidan och klipper höger kant. */}
+      <div className="flex w-full max-w-[390px] min-w-0 flex-col bg-bakgrund">
         <AterstallVidReset />
         <RumDataProvider>
           <FokusVidSkarmbyte />

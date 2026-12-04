@@ -86,6 +86,20 @@
 body {
   background: var(--color-bakgrund);
   color: var(--color-text);
+  /* Ingen sidscroll från 320 px, även med förstorad text: långa ord ("brandskyddskontroll")
+     bryts hellre än att trycka ut sidan. Bryter bara när ordet inte får plats. */
+  overflow-wrap: anywhere;
+}
+
+/* Formulärfält och fieldset är som standard minst ~20 tecken breda och kan då göra
+   raden bredare än skärmen; de ska krympa med raden. */
+input,
+select,
+textarea {
+  min-width: 0;
+}
+fieldset {
+  min-inline-size: 0;
 }
 
 /*

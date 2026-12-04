@@ -151,8 +151,9 @@ function NyTidslinjepostFormular() {
         className="mb-3.5 min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-[15px] text-mork focus-visible:border-gron focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
 
-      <div className="mb-1.5 flex gap-2">
-        <div className="flex-1">
+      {/* Bredvid varandra när det får plats, annars under varandra (smal skärm, stor text). */}
+      <div className="mb-1.5 flex flex-wrap gap-2">
+        <div className="min-w-[9rem] flex-1">
           <label htmlFor={`${faltId}-nar`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
             När
           </label>
@@ -164,7 +165,7 @@ function NyTidslinjepostFormular() {
             className="min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork"
           />
         </div>
-        <div className="flex-1">
+        <div className="min-w-[9rem] flex-1">
           {rum.length === 0 ? (
             <div aria-hidden="true" className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
               Rum
