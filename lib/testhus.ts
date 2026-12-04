@@ -33,6 +33,13 @@ export function skapaTesthus(namn: string, med: string): HemData {
   const partner = nyPerson(med, 1);
   const nu = idag();
   const dagarSedan = (n: number) => plusDagar(nu, -n);
+  const ar = Number(nu.slice(0, 4));
+  // QA-R17-09: posterna "i år" ligger alltid i innevarande år, hur tidigt på året det än är.
+  // senast(n): n dagar sedan, men inte före 1 januari. delAvAret(0,4): 40 % in i året hittills.
+  const nyarsdagen = `${ar}-01-01`;
+  const dagarIAr = Math.round((Date.parse(nu) - Date.parse(nyarsdagen)) / 86_400_000);
+  const senast = (n: number) => dagarSedan(Math.min(n, dagarIAr));
+  const delAvAret = (andel: number) => plusDagar(nyarsdagen, Math.floor(dagarIAr * andel));
   const atgard = (a: AtgardsIndata): Atgard => ({
     forarbetslista: [],
     avsandare: { typ: "person", personId: du.id },
@@ -205,7 +212,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       tilldeladePersonIds: [du.id],
       tillstand: "klar",
       skapadDatum: dagarSedan(12),
-      klarDatum: dagarSedan(3),
+      klarDatum: senast(3),
     }),
     atgard({
       id: "testhus-altanolja",
@@ -219,12 +226,11 @@ export function skapaTesthus(namn: string, med: string): HemData {
       tilldeladePersonIds: [partner.id],
       tillstand: "klar",
       skapadDatum: dagarSedan(25),
-      klarDatum: dagarSedan(8),
+      klarDatum: senast(8),
     }),
   ];
 
   // Tidslinjens historik. arSedan(3, "05-18") = 18 maj för tre år sedan.
-  const ar = Number(nu.slice(0, 4));
   const arSedan = (n: number, manadDag: string) => `${ar - n}-${manadDag}`;
   const garantiTill = (n: number) => String(ar + n);
   const post = (
@@ -253,7 +259,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     // I år
     post({
       id: "testhus-tp-duschpackning",
-      datum: dagarSedan(3),
+      datum: senast(3),
       rumId: "testhus-badrum",
       rubrik: "Byta packning i duschblandaren",
       kostnad: 180,
@@ -265,7 +271,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
     }),
     post({
       id: "testhus-tp-altanolja",
-      datum: dagarSedan(8),
+      datum: senast(8),
       rumId: "testhus-tradgard",
       rubrik: "Olja altanen",
       kostnad: 650,
@@ -273,10 +279,10 @@ export function skapaTesthus(namn: string, med: string): HemData {
       kalla: "uppgift",
       atgardId: "testhus-altanolja",
     }),
-    handelse("testhus-tp-fukt", dagarSedan(40), "testhus-tvattstuga", "Fuktfläcken i källaren mätt — väggen är torr", du.id),
+    handelse("testhus-tp-fukt", delAvAret(0.8), "testhus-tvattstuga", "Fuktfläcken i källaren mätt — väggen är torr", du.id),
     post({
       id: "testhus-tp-diskmaskin",
-      datum: dagarSedan(120),
+      datum: delAvAret(0.45),
       rumId: "testhus-kok",
       rubrik: "Ny diskmaskin",
       kostnad: 5400,
@@ -287,12 +293,13 @@ export function skapaTesthus(namn: string, med: string): HemData {
     }),
     post({
       id: "testhus-tp-sotning",
-      datum: dagarSedan(200),
+      datum: delAvAret(0.2),
       rumId: "testhus-vardagsrum",
       rubrik: "Sotning och brandskyddskontroll av kaminen",
       kostnad: 1100,
       leverantor: "Sotarna i Uppsala",
-      kvitto: true,
+      // Ett protokoll, inget kvitto — så att sökningen på "kvitto" bara träffar kort som visar ordet (QA-R17-06).
+      kvitto: false,
       dokument: ["Protokoll brandskyddskontroll.pdf"],
     }),
     // Tidigare år
@@ -323,7 +330,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       kostnad: 6500,
       leverantor: "Uppsala Mark & Grund",
       kvitto: true,
-      dokument: ["Faktura Uppsala Mark & Grund spolning.pdf"],
+      dokument: ["Kvitto Uppsala Mark & Grund spolning.pdf"],
       foton: 2,
     }),
     handelse("testhus-tp-vattenmatare", arSedan(3, "04-20"), "testhus-tvattstuga", "Vattenmätaren byttes av kommunen", partner.id),
@@ -358,19 +365,20 @@ export function skapaTesthus(namn: string, med: string): HemData {
       leverantor: "Uppsala Kakel & Bad",
       garantidatum: garantiTill(4),
       kvitto: true,
-      dokument: ["Våtrumsintyg badrum.pdf", "Faktura Uppsala Kakel & Bad.pdf"],
+      dokument: ["Våtrumsintyg badrum.pdf", "Kvitto Uppsala Kakel & Bad.pdf"],
       foton: 6,
     }),
     post({
       id: "testhus-takbyte",
-      datum: arSedan(7, "08-20"),
+      // Alltid 2019: Tidslinjens sökfält har exemplet "tak, 2019".
+      datum: "2019-08-20",
       rumId: "testhus-tak",
       rubrik: "Takbyte, nya betongpannor",
       kostnad: 186000,
       leverantor: "Uppsala Takservice",
       garantidatum: garantiTill(3),
       kvitto: true,
-      dokument: [`Kvitto Uppsala Takservice takbyte ${ar - 7}.pdf`],
+      dokument: ["Kvitto Uppsala Takservice takbyte 2019.pdf"],
       foton: 4,
     }),
     post({
@@ -381,7 +389,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       kostnad: 4800,
       leverantor: "Elfirman i Uppsala",
       kvitto: true,
-      dokument: ["Faktura Elfirman jordfelsbrytare.pdf", "Elsäkerhetsintyg.pdf"],
+      dokument: ["Kvitto Elfirman jordfelsbrytare.pdf", "Elsäkerhetsintyg.pdf"],
     }),
     handelse("testhus-tp-elbesiktning", arSedan(8, "11-05"), "testhus-hall", "Elbesiktning — jordfelsbrytare saknades", du.id),
     post({
@@ -393,7 +401,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       leverantor: "Uppsala Värme & Kyl",
       garantidatum: garantiTill(1),
       kvitto: true,
-      dokument: ["Faktura Uppsala Värme & Kyl värmepump.pdf", "Servicehäfte värmepump.pdf"],
+      dokument: ["Kvitto Uppsala Värme & Kyl värmepump.pdf", "Servicehäfte värmepump.pdf"],
       foton: 1,
     }),
     post({
@@ -404,7 +412,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
       kostnad: 42000,
       leverantor: "Målerifirman Svensson",
       kvitto: true,
-      dokument: ["Faktura Målerifirman Svensson fasad.pdf"],
+      dokument: ["Kvitto Målerifirman Svensson fasad.pdf"],
       foton: 3,
     }),
     post({
