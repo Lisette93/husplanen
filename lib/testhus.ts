@@ -35,7 +35,7 @@ export function skapaTesthus(namn: string, med: string): HemData {
   const dagarSedan = (n: number) => plusDagar(nu, -n);
   const ar = Number(nu.slice(0, 4));
   // QA-R17-09: posterna "i år" ligger alltid i innevarande år, hur tidigt på året det än är.
-  // senast(n): n dagar sedan, men inte före 1 januari. delAvAret(0,4): 40 % in i året hittills.
+  // senast(n): n dagar sedan, men inte före 1 januari. delAvAret(0.4): 40 % in i året hittills.
   const nyarsdagen = `${ar}-01-01`;
   const dagarIAr = Math.round((Date.parse(nu) - Date.parse(nyarsdagen)) / 86_400_000);
   const senast = (n: number) => dagarSedan(Math.min(n, dagarIAr));
