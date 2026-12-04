@@ -10,6 +10,7 @@ import { husetsAlder } from "@/lib/hemStore";
 import { uppskattaAntal } from "@/lib/parseDump";
 import { dumpChips } from "@/lib/dumpChips";
 import { useTillbaka } from "@/components/nav/AppHistorik";
+import { arOnboardingKlar } from "@/lib/onboarding";
 
 const BOSTADSTYP_LABEL: Record<string, string> = {
   villa: "en villa",
@@ -27,12 +28,13 @@ export default function OnboardingDumpPage() {
   const { dumptext, setDumptext, husProfil, rum } = useOnboarding();
   // Texten ligger i OnboardingContext (onboardingens layout) och finns kvar vid tillbaka.
   const tillbaka = useTillbaka("/onboarding/dela");
-  // Utan rum från steg 2 (omladdning, direktinträde, bakåt efter onboardingen) går det
-  // varken att sortera eller hoppa över — tillbaka till steg 2. Onboardingen skapar alltid
-  // ett eget hushåll, även om ett annat (t.ex. testhuset) redan finns.
+  // Utan rum från steg 2 (omladdning, direktinträde, bakåt) går det varken att sortera eller
+  // hoppa över. Finns redan ett hushåll (onboardingen klar, t.ex. bakåt från Hem) går det till
+  // Hem, så att ingen ersätter sitt hushåll av misstag (QA-R20-02); annars till steg 2.
+  // Den som aktivt går igenom stegen igen skapar fortfarande ett eget, nytt hushåll.
   const saknarRum = rum.length === 0;
   useEffect(() => {
-    if (saknarRum) router.replace("/onboarding/rum");
+    if (saknarRum) router.replace(arOnboardingKlar() ? "/" : "/onboarding/rum");
   }, [saknarRum, router]);
 
   // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"

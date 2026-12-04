@@ -15,6 +15,7 @@ import {
   type RumForSortering,
 } from "@/lib/parseDump";
 import { visaKvitto } from "@/lib/kvitto";
+import { arOnboardingKlar } from "@/lib/onboarding";
 
 /**
  * Skärm 4 — stegen speglar riktiga skeenden i det faktiska anropet
@@ -96,7 +97,7 @@ export default function OnboardingSorteringPage() {
   /** Själva anropet. Vid första körningen har state redan sina startvärden, så effekten anropar bara den här. */
   function sortera() {
     if (rumForModellen.length === 0) {
-      router.replace("/onboarding/rum");
+      router.replace(arOnboardingKlar() ? "/" : "/onboarding/rum");
       return;
     }
     sorteraDumptext(dumptext, rumForModellen)
@@ -132,12 +133,14 @@ export default function OnboardingSorteringPage() {
     // QA-35: dumptexten lever bara i OnboardingContext — vid omladdning eller direktinträde
     // finns ingen text att sortera, så skicka tillbaka till dumpen i stället för att anropa AI:n.
     if (!harText) {
-      router.replace("/onboarding/dump");
+      // Finns redan ett hushåll (bakåt, omladdning efter onboardingen) går det till Hem (QA-R20-02).
+      router.replace(arOnboardingKlar() ? "/" : "/onboarding/dump");
       return;
     }
-    // Inga rum (omladdning, direktinträde, alla urkryssade): tillbaka till steg 2.
+    // Inga rum (omladdning, direktinträde): tillbaka till steg 2, eller till Hem om ett
+    // hushåll redan finns (QA-R20-02).
     if (!harRum) {
-      router.replace("/onboarding/rum");
+      router.replace(arOnboardingKlar() ? "/" : "/onboarding/rum");
       return;
     }
     sortera();
