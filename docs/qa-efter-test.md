@@ -118,6 +118,16 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R16-04 | Dumpsteget | Q | Fanns före: samma chip kan tryckas flera gånger och läggs till som dubblett. | 1 | Hoppa över om raden redan finns, eller markera chipet som tillagt. |
 | QA-R16-05 | Dumpsteget | Q | Rubriken visar årtiondet ("från 1970-talet") medan chipsen följer gränsåren; 1974 och 1975 får samma rubrik men olika chips. | 0 | Observation, godtagbart. |
 | QA-R16-06 | Planera in | T | Varningen om passerat datum har ingen live-region och läses troligen upp först när fältet får fokus igen (ej verifierat med skärmläsare). | 0 | Testa med VoiceOver; `aria-live="polite"` vid behov. |
+| QA-R17-01 | Tidslinje (sök) | Q | "garanti" ger ingen träff fast sju poster har ett garantichip; garantin ingår inte i söktexten. `app/(main)/tidslinje/page.tsx` | 2 | Lägg "garanti" och garantiåret i söktexten när `garantidatum` finns. |
+| QA-R17-02 | Rumsdetalj, Historik | Q | Datumen visas utan år och utan årsrubriker; med flera års data ser gamla poster ut att vara från i år. `app/(main)/plan/rum/[rumId]/page.tsx` | 2 | Visa året när det inte är i år, eller gruppera per år som i Tidslinjen. |
+| QA-R17-03 | Tidslinje (200 % text) | T | Långa sammansatta ord ("brandskyddskontroll", "överlåtelsebesiktning") bryts inte; sidan scrollar horisontellt i 320–390 px. `tidslinje/page.tsx` | 2 | `break-words`/`[overflow-wrap:anywhere]` och `hyphens-auto` på rubrik och chip, `min-w-0` på kolumnen. |
+| QA-R17-04 | Tidslinje | Q | Utgångna garantier har samma gröna chip som löpande (sju chip, men "5 garantier löper"). | 1 | Neutralt chip och "Garanti gick ut 2024". |
+| QA-R17-05 | Tidslinje | Q | En post med ett foto visas som "1 foton". | 1 | "1 foto" i singular. |
+| QA-R17-06 | Tidslinje (sök), testdata | Q | "kvitto" ger 13 träffar men bara sju kort visar ordet; `kvitto: true` och ett dokumentnamn ("Faktura …", "Protokoll …") döljer kvittochipet. `lib/testhus.ts` | 1 | Sätt `kvitto: false` där dokumentet inte är ett kvitto, eller visa "Kvitto" även med dokument. |
+| QA-R17-07 | Tidslinje (längst ner) | Q | "+"-knappen ligger alltid över sista kortet (main har `pb-4`); fanns före men syns nu med lång lista. | 1 | `pb-24` på main. |
+| QA-R17-08 | Detaljvy, klar åtgärd | Q | Fanns före: en klar åtgärd säger "Du gör den här", tilldelningen går att öppna, och den uppskattade kostnaden visas i stället för den verkliga. | 1 | "Du gjorde den", ingen tilldelning, verklig kostnad från tidslinjeposten. |
+| QA-R17-09 | Testdata, datum | Q | "I år"-posterna räknas med dagar bakåt; testas appen tidigt på året hamnar flera i förra året och "Lagt på huset i år" blir lågt. Från 2027 träffar sökexemplet "2019" inget. `lib/testhus.ts` | 0 | "I år"-poster som passerade datum i innevarande år; dynamiskt år i platshållaren. |
+| QA-R17-10 | Rumsdetalj (320 px, 200 % text) | T | "Ändra" i rumshuvudet går 11 px utanför kanten (samma som QA-R13-15). | 0 | Se QA-R13-15. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
