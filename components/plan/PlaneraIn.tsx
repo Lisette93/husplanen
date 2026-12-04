@@ -80,6 +80,9 @@ function PlaneraInDialog({
 }) {
   const faltId = useId();
   const [datum, setDatum] = useState(atgard.narDatum ?? "");
+  // QA-R15-02: ett datum som redan har passerat går inte att välja.
+  const forsta = idag();
+  const passerat = datum !== "" && datum < forsta;
 
   return (
     <Dialog open onClose={onClose} title="Planera in">
@@ -93,14 +96,22 @@ function PlaneraInDialog({
       <input
         id={faltId}
         type="date"
+        min={forsta}
         value={datum}
+        aria-invalid={passerat || undefined}
+        aria-describedby={passerat ? `${faltId}-passerat` : undefined}
         onChange={(event) => setDatum(event.target.value)}
         className="min-h-[52px] w-full rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
       />
+      {passerat && (
+        <p id={`${faltId}-passerat`} className="mt-2 text-[13px] leading-normal text-fara">
+          Datumet har redan passerat. Välj idag eller ett senare datum.
+        </p>
+      )}
       <Beslut
         variant="primar"
-        className={`mt-4 min-h-[52px] w-full text-[15px] ${datum ? "" : "opacity-40"}`}
-        disabled={!datum}
+        className={`mt-4 min-h-[52px] w-full text-[15px] ${datum && !passerat ? "" : "opacity-40"}`}
+        disabled={!datum || passerat}
         onClick={() => onSpara(datum)}
       >
         Spara
