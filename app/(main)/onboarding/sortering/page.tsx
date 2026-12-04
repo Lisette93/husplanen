@@ -8,15 +8,12 @@ import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import {
   antalSaker as sakerText,
   sorteraDumptext,
-  tillagdaText,
   uppskattaAntal,
   DumpSorteringError,
   efterPrioritet,
   type DumpForslag,
   type RumForSortering,
 } from "@/lib/parseDump";
-import { getAktuellPerson } from "@/lib/data";
-import { arOnboardingKlar } from "@/lib/onboarding";
 import { visaKvitto } from "@/lib/kvitto";
 
 /**
@@ -34,12 +31,10 @@ const LANG_VANTAN_S = 8;
 export default function OnboardingSorteringPage() {
   const router = useRouter();
   const { dumptext, rum: wizardRum } = useOnboarding();
-  const { rum, laggTillAtgarder } = useRumData();
+  const { laggTillAtgarder } = useRumData();
   const sparaHushall = useSparaHushall();
-  // Dumpen finns bara i onboardingen ("Lägg till" i Plan och på Hem är snabbpanelen,
-  // components/plan/LaggTill.tsx), men grenen för ett befintligt hushåll finns kvar
-  // ifall skärmen nås efteråt. Läses en gång: under onboardingen blir den klar mitt i slutfor.
-  const [iOnboarding] = useState(() => !arOnboardingKlar());
+  // Onboardingen skapar alltid ett eget hushåll (sparaHushall ersätter allt), även om ett
+  // annat — t.ex. testhuset — redan finns. Det som sorteras blandas aldrig in i det.
   const [stegKlart, setStegKlart] = useState(0);
   const [forslag, setForslag] = useState<DumpForslag[] | null>(null);
   const [fel, setFel] = useState<string | null>(null);
@@ -57,20 +52,11 @@ export default function OnboardingSorteringPage() {
 
   // QA-14: rummen som valdes i steg 2 skapas först i slutfor, men modellen ska kunna välja
   // dem redan nu — de skickas med sitt tempId och översätts till riktiga id:n i slutfor.
-  // Under onboardingen ersätts hushållet i slutfor, så bara rummen från steg 2 gäller.
-  const befintligaRum = iOnboarding ? [] : rum;
-  const befintligaRumNamn = new Set(befintligaRum.map((r) => r.namn.toLowerCase()));
-  const rumForModellen: RumForSortering[] = [
-    ...befintligaRum.map((r) => ({ id: r.id, namn: r.namn })),
-    ...wizardRum
-      .filter((w) => !befintligaRumNamn.has(w.namn.toLowerCase()))
-      .map((w) => ({ id: w.tempId, namn: w.namn })),
-  ];
+  // Bara rummen från steg 2 gäller, eftersom hushållet ersätts i slutfor.
+  const rumForModellen: RumForSortering[] = wizardRum.map((w) => ({ id: w.tempId, namn: w.namn }));
 
   function slutfor(sorteratForslag: DumpForslag[]) {
-    const { idForTempId: riktigtId, personId } = iOnboarding
-      ? sparaHushall()
-      : { idForTempId: new Map<string, string>(), personId: getAktuellPerson().id };
+    const { idForTempId: riktigtId, personId } = sparaHushall();
 
     if (sorteratForslag.length > 0) {
       laggTillAtgarder(
@@ -91,12 +77,10 @@ export default function OnboardingSorteringPage() {
     visaKvitto(
       sorteratForslag.length === 0
         ? "Inget att sortera"
-        : iOnboarding
-          ? `Ditt hus är redo · ${sakerText(sorteratForslag.length)} i planen`
-          : tillagdaText(sorteratForslag.length),
+        : `Ditt hus är redo · ${sakerText(sorteratForslag.length)} i planen`,
     );
     // Onboardingen slutar på Hem, där den viktigaste saken ligger överst.
-    router.replace(iOnboarding ? "/" : "/plan?flik=atgarder");
+    router.replace("/");
   }
 
   /** "Försök igen": nollställ skärmen och sortera på nytt. */
@@ -111,6 +95,10 @@ export default function OnboardingSorteringPage() {
 
   /** Själva anropet. Vid första körningen har state redan sina startvärden, så effekten anropar bara den här. */
   function sortera() {
+    if (rumForModellen.length === 0) {
+      router.replace("/onboarding/rum");
+      return;
+    }
     sorteraDumptext(dumptext, rumForModellen)
       .then((resultat) => {
         if (avbrutenRef.current) return;
@@ -135,6 +123,8 @@ export default function OnboardingSorteringPage() {
   }
 
   const harText = dumptext.trim().length > 0;
+  // Sorteringen skickas aldrig med en tom rumslista: modellen måste ha rum att välja bland.
+  const harRum = rumForModellen.length > 0;
 
   useEffect(() => {
     if (startadRef.current) return;
@@ -143,6 +133,11 @@ export default function OnboardingSorteringPage() {
     // finns ingen text att sortera, så skicka tillbaka till dumpen i stället för att anropa AI:n.
     if (!harText) {
       router.replace("/onboarding/dump");
+      return;
+    }
+    // Inga rum (omladdning, direktinträde, alla urkryssade): tillbaka till steg 2.
+    if (!harRum) {
+      router.replace("/onboarding/rum");
       return;
     }
     sortera();
@@ -162,7 +157,7 @@ export default function OnboardingSorteringPage() {
     { klar: stegKlart >= 3, text: "Sorterat efter hur bråttom det är" },
   ];
 
-  if (!harText) {
+  if (!harText || !harRum) {
     return <main className="flex flex-1 flex-col bg-gron" aria-busy="true" />;
   }
 

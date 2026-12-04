@@ -177,7 +177,9 @@ export default function OnboardingRumPage() {
       <div className="mt-auto pt-4">
         <Beslut
           variant="primar"
-          className="w-full min-h-[52px] text-[15px]"
+          className="w-full min-h-[52px] text-[15px] disabled:opacity-40"
+          // Minst ett rum: sorteringen behöver rum att välja bland.
+          disabled={rum.length === 0}
           onClick={() => router.push("/onboarding/dela")}
         >
           Nästa · {rum.length} rum

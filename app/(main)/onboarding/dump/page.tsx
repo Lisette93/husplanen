@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import { husetsAlder } from "@/lib/hemStore";
-import { arOnboardingKlar } from "@/lib/onboarding";
 import { uppskattaAntal } from "@/lib/parseDump";
 import { dumpChips } from "@/lib/dumpChips";
 import { useTillbaka } from "@/components/nav/AppHistorik";
@@ -20,20 +19,21 @@ const BOSTADSTYP_LABEL: Record<string, string> = {
 
 /**
  * Skärm 3 — onboardingens steg 4. Finns bara i onboardingen: "Lägg till" i Plan
- * och på Hem är snabbpanelen (components/plan/LaggTill.tsx). Är onboardingen
- * redan klar, t.ex. vid bakåt från Plan, går sidan vidare till Plan.
+ * och på Hem är snabbpanelen (components/plan/LaggTill.tsx).
  */
 export default function OnboardingDumpPage() {
   const router = useRouter();
   const sparaHushall = useSparaHushall();
-  const { dumptext, setDumptext, husProfil } = useOnboarding();
+  const { dumptext, setDumptext, husProfil, rum } = useOnboarding();
   // Texten ligger i OnboardingContext (onboardingens layout) och finns kvar vid tillbaka.
   const tillbaka = useTillbaka("/onboarding/dela");
-  // Läses en gång: "Hoppa över" gör onboardingen klar innan sidan lämnas.
-  const [iOnboarding] = useState(() => !arOnboardingKlar());
+  // Utan rum från steg 2 (omladdning, direktinträde, bakåt efter onboardingen) går det
+  // varken att sortera eller hoppa över — tillbaka till steg 2. Onboardingen skapar alltid
+  // ett eget hushåll, även om ett annat (t.ex. testhuset) redan finns.
+  const saknarRum = rum.length === 0;
   useEffect(() => {
-    if (!iOnboarding) router.replace("/plan?flik=atgarder");
-  }, [iOnboarding, router]);
+    if (saknarRum) router.replace("/onboarding/rum");
+  }, [saknarRum, router]);
 
   // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"
   // om allt står på en rad (en lång rad som radbryts är fortfarande en rad).
@@ -43,7 +43,7 @@ export default function OnboardingDumpPage() {
     setDumptext(dumptext.trim().length > 0 ? `${dumptext.replace(/\n+$/, "")}\n${chip}` : chip);
   }
 
-  if (!iOnboarding) return <main className="flex flex-1 flex-col" />;
+  if (saknarRum) return <main className="flex flex-1 flex-col" />;
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
