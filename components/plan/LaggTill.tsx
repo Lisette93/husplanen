@@ -222,7 +222,7 @@ function Snabbpanel({ onClose }: { onClose: () => void }) {
                     readOnly={sorterar}
                     className="w-full self-stretch bg-transparent text-sm text-mork placeholder:text-text-svag focus:outline-none"
                   />
-                  <span className="text-[13px] text-text-svag">kr</span>
+                  <span className="shrink-0 text-[13px] text-text-svag">kr</span>
                 </div>
               </>
             )}

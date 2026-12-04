@@ -99,7 +99,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
           aria-describedby={uppskattning ? `${faltId}-uppskattat` : undefined}
           className="w-full self-stretch bg-transparent text-[15px] text-mork placeholder:text-text-svag focus:outline-none"
         />
-        <span className="text-[13px] text-text-svag">kr</span>
+        <span className="shrink-0 text-[13px] text-text-svag">kr</span>
       </div>
       {uppskattning && (
         <div className="-mt-1 mb-2.5 flex flex-wrap items-center justify-between gap-x-3">

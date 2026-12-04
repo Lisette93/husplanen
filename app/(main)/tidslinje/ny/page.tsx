@@ -218,7 +218,7 @@ function NyTidslinjepostFormular() {
                   onChange={(event) => setKostnad(event.target.value)}
                   className="w-full self-stretch bg-transparent text-sm text-mork placeholder:text-text-svag focus:outline-none"
                 />
-                <span className="text-xs text-text-svag">kr</span>
+                <span className="shrink-0 text-xs text-text-svag">kr</span>
               </div>
             </div>
             <div className="flex-1">

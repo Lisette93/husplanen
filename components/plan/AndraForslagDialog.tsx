@@ -123,7 +123,7 @@ export function AndraForslagDialog({ atgard, titel = "Ändra åtgärden", open, 
             onChange={(event) => setKostnadMax(event.target.value)}
             className="min-h-[52px] w-0 flex-1 rounded-beslut border border-kontroll bg-papper px-[14px] text-sm text-mork placeholder:text-text-svag focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-terra focus-visible:outline-offset-2"
           />
-          <span className="text-[13px] text-text-svag">kr</span>
+          <span className="shrink-0 text-[13px] text-text-svag">kr</span>
         </div>
       </fieldset>
 
