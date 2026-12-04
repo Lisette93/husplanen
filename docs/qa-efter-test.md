@@ -111,6 +111,13 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R15-04 | Kalender → Plan | T | Efter "Planera in →" scrollas vyn till "Inte planerat", men fokus läggs på den dolda h1:an överst. `components/a11y/FokusVidSkarmbyte.tsx` | 1 | Fokusera `#inte-planerat` (tabindex=-1) när hashen finns. |
 | QA-R15-05 | Kalender | Q | "Planera in en åtgärd →" (tom vecka) och "Planera in →" kan stå samtidigt med olika mål, och den första står kvar när allt redan har datum. | 1 | Samma mål för båda, och dölj/skriv om den första när inget är oplanerat. |
 | QA-R15-06 | Detaljvyn | Q | Datumet står två gånger (metaraden och knappen), och knappen är lika bred som raden. | 0 | Ta bort datumet ur metaraden, eller `self-start` på knappen. |
+| QA-R15-02 | — | — | Åtgärdat i omgång 16 för Planera in (min = idag, varning och avstängd Spara). Kvar i Ändra-dialogen, se QA-R16-01. | — | — |
+| QA-R16-01 | Ändra-dialogen | Q | Ändra-dialogens När? tillåter fortfarande ett passerat datum (saknar `min` och varning). `components/plan/AndraForslagDialog.tsx` | 1 | Samma logik som `PlaneraIn.tsx`, gärna ett gemensamt datumfält. |
+| QA-R16-02 | Dumpsteget | T | Fanns före: chipsens kant `border-ram-stark` har 1,34:1 mot bakgrunden; avgränsningen syns knappt (samma token som QA-23). `onboarding/dump/page.tsx` | 1 | `border-kontroll` (3,9:1). |
+| QA-R16-03 | Planera in | Q | Passerat-kontrollen jämför strängar: sexsiffriga år (som Chrome tillåter vid tangentbordsinmatning) bedöms fel. `components/plan/PlaneraIn.tsx` | 1 | `validity.rangeUnderflow`, eller kräv formatet ÅÅÅÅ-MM-DD. |
+| QA-R16-04 | Dumpsteget | Q | Fanns före: samma chip kan tryckas flera gånger och läggs till som dubblett. | 1 | Hoppa över om raden redan finns, eller markera chipet som tillagt. |
+| QA-R16-05 | Dumpsteget | Q | Rubriken visar årtiondet ("från 1970-talet") medan chipsen följer gränsåren; 1974 och 1975 får samma rubrik men olika chips. | 0 | Observation, godtagbart. |
+| QA-R16-06 | Planera in | T | Varningen om passerat datum har ingen live-region och läses troligen upp först när fältet får fokus igen (ej verifierat med skärmläsare). | 0 | Testa med VoiceOver; `aria-live="polite"` vid behov. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
@@ -127,3 +134,4 @@ Det här har inte kunnat testas utanför riktiga enheter. Kör det i samband med
 - "Den här veckan" en söndag, då veckan bara är en dag (omgång 11).
 - Native `<select>` för byggår (228 år) och Vem gjorde det, och sifferfältet för Eget belopp med decimalkomma, på iOS och Android (omgång 13).
 - Hur ofta den riktiga modellen ger följdfrågor eller delar upp en rad i flera (omgång 13).
+- Om datumväljaren i iOS och Android respekterar `min` i Planera in, och hur ett sparat passerat datum visas där (omgång 16).
