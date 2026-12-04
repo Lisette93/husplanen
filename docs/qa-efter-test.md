@@ -128,6 +128,10 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R17-08 | Detaljvy, klar åtgärd | Q | Fanns före: en klar åtgärd säger "Du gör den här", tilldelningen går att öppna, och den uppskattade kostnaden visas i stället för den verkliga. | 1 | "Du gjorde den", ingen tilldelning, verklig kostnad från tidslinjeposten. |
 | QA-R17-09 | Testdata, datum | Q | "I år"-posterna räknas med dagar bakåt; testas appen tidigt på året hamnar flera i förra året och "Lagt på huset i år" blir lågt. Från 2027 träffar sökexemplet "2019" inget. `lib/testhus.ts` | 0 | "I år"-poster som passerade datum i innevarande år; dynamiskt år i platshållaren. |
 | QA-R17-10 | Rumsdetalj (320 px, 200 % text) | T | "Ändra" i rumshuvudet går 11 px utanför kanten (samma som QA-R13-15). | 0 | Se QA-R13-15. |
+| QA-R17-06, QA-R17-09 | — | — | Åtgärdade i testdatan (omgång 18): sökningen på "kvitto" träffar bara kort som visar ordet, och posterna "i år" ligger alltid i innevarande år. | — | — |
+| QA-R18-01 | Tidslinje (sök) | Q | Skriver man platshållarens exempel som det står, "tak, 2019", blir det ingen träff: sökordet blir "tak," med kommatecken (fanns före). `app/(main)/tidslinje/page.tsx` | 2 | Dela även på kommatecken (`split(/[\s,]+/)`), eller skriv exemplet utan kommatecken. |
+| QA-R18-02 | Tidslinje, testdata | Q | Från 2031 hamnar takbytet (fast 2019) före "Huset köptes" (räknas från innevarande år). Påverkar inte tester före 2031. `lib/testhus.ts` | 0 | Lås köpet och de äldsta posterna till fasta år. |
+| QA-R18-03 | Testdata | Q | Tidigt på året hamnar alla "i år"-poster på samma dag, och poster med samma datum sorteras i omvänd ordning. (Kommentaren "delAvAret(0,4)" är rättad.) | 0 | Observation. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
