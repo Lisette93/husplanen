@@ -9,9 +9,8 @@ import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import { husetsAlder } from "@/lib/hemStore";
 import { arOnboardingKlar } from "@/lib/onboarding";
 import { uppskattaAntal } from "@/lib/parseDump";
+import { dumpChips } from "@/lib/dumpChips";
 import { useTillbaka } from "@/components/nav/AppHistorik";
-
-const CHIPS = ["Kolla dränering", "Serva värmepump", "Byta filter"];
 
 const BOSTADSTYP_LABEL: Record<string, string> = {
   villa: "en villa",
@@ -89,7 +88,7 @@ export default function OnboardingDumpPage() {
         {husetsAlder(husProfil) && ` från ${husetsAlder(husProfil)}`}
       </div>
       <div className="mb-6 flex flex-wrap gap-2">
-        {CHIPS.map((chip) => (
+        {dumpChips(husProfil).map((chip) => (
           <button
             key={chip}
             type="button"
