@@ -115,7 +115,7 @@ export default function OnboardingDumpPage() {
           type="button"
           onClick={() => {
             sparaHushall();
-            router.push("/");
+            router.replace("/onboarding/redo");
           }}
           className="min-h-[44px] text-[13px] text-text-svag"
         >

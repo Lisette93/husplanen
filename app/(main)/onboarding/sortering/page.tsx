@@ -6,7 +6,6 @@ import { useOnboarding } from "@/components/onboarding/OnboardingContext";
 import { useRumData } from "@/lib/RumDataContext";
 import { useSparaHushall } from "@/components/onboarding/useSparaHushall";
 import {
-  antalSaker as sakerText,
   sorteraDumptext,
   uppskattaAntal,
   DumpSorteringError,
@@ -14,7 +13,6 @@ import {
   type DumpForslag,
   type RumForSortering,
 } from "@/lib/parseDump";
-import { visaKvitto } from "@/lib/kvitto";
 import { arOnboardingKlar } from "@/lib/onboarding";
 
 /**
@@ -74,14 +72,9 @@ export default function OnboardingSorteringPage() {
         })),
       );
     }
-    // QA-R8-02: utan förslag är inget "redo" — säg att det inte fanns något att sortera.
-    visaKvitto(
-      sorteratForslag.length === 0
-        ? "Inget att sortera"
-        : `Ditt hus är redo · ${sakerText(sorteratForslag.length)} i planen`,
-    );
-    // Onboardingen slutar på Hem, där den viktigaste saken ligger överst.
-    router.replace("/");
+    // Avslutsskärmen sammanfattar huset och säger hur många saker som lades i planen
+    // (QA-R8-02: med noll förslag säger den att det inte fanns något att sortera).
+    router.replace(`/onboarding/redo?antal=${sorteratForslag.length}`);
   }
 
   /** "Försök igen": nollställ skärmen och sortera på nytt. */

@@ -1,8 +1,8 @@
 import { cn } from "@/lib/cn";
 
 type StegindikatorProps = {
-  /** Vilket av de fyra onboarding-stegen (17 · 18 · 19 · 3) som visas nu. */
-  aktivtSteg: 1 | 2 | 3 | 4;
+  /** Vilket av de fyra onboarding-stegen (17 · 18 · 19 · 3) som visas nu. 5 = alla klara (avslutsskärmen). */
+  aktivtSteg: 1 | 2 | 3 | 4 | 5;
   className?: string;
 };
 
