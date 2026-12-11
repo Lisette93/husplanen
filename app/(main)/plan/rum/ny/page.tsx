@@ -25,11 +25,10 @@ export default function NyttRumPage() {
 
   return (
     <main className="flex flex-1 flex-col px-5 pt-6 pb-4">
-      <div className="mb-4.5 flex items-center justify-between">
-        <button type="button" onClick={tillbaka} className="min-h-[44px] min-w-[44px] py-3 text-[13px] text-text-svag">
-          Avbryt
+      <div className="mb-3 flex items-center justify-between">
+        <button type="button" onClick={tillbaka} className="min-h-[44px] min-w-[44px] py-3 text-left text-[13px] text-text-svag">
+          ← Avbryt
         </button>
-        <h1 className="font-fraunces text-[17px] text-mork">Nytt rum</h1>
         <button
           onClick={sparaRummet}
           disabled={!varde.namn.trim()}
@@ -40,6 +39,10 @@ export default function NyttRumPage() {
           Spara
         </button>
       </div>
+      <h1 className="mb-1.5 font-fraunces text-[26px] leading-[1.2] text-mork">Nytt rum</h1>
+      <p className="mb-6 text-sm leading-relaxed text-text-svag">
+        Lägg till ett rum så du kan planera och samla åtgärder för det.
+      </p>
 
       <RumFormular varde={varde} onAndra={(patch) => setVarde((forra) => ({ ...forra, ...patch }))} />
 
@@ -50,7 +53,7 @@ export default function NyttRumPage() {
           disabled={!varde.namn.trim()}
           className="w-full min-h-[52px] text-[15px] disabled:opacity-40"
         >
-          Lägg till rummet
+          Lägg till rum
         </Beslut>
       </div>
     </main>

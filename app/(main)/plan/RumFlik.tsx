@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Papper } from "@/components/ui/Papper";
 import { Fack } from "@/components/ui/Fack";
 import { Avatar } from "@/components/ui/Avatar";
+import { RumTypIkon } from "@/components/icons/RumTypIkon";
 import { getHus, getPersoner, uppraknaNamn, beraknaRumSekundartext, type RumSekundartext } from "@/lib/data";
 import { husetsAlder } from "@/lib/hemStore";
 import { useRumData } from "@/lib/RumDataContext";
@@ -38,6 +39,9 @@ function RumRad({
   return (
     <Link href={`/plan/rum/${rum.id}`} className="mb-1 block">
       <Fack>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-fack bg-bakgrund">
+          <RumTypIkon typ={rum.typ} namn={rum.namn} size={28} />
+        </span>
         <span className="flex-1">
           <span className="block text-sm font-medium text-mork">{namnOverride ?? rum.namn}</span>
           <span className={`block text-xs ${VARIANT_FARG[sekundartext.variant]}`}>
