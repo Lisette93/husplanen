@@ -7,6 +7,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type OnboardingRum } from "@/components/onboarding/OnboardingContext";
 import { RumFormular } from "@/components/rum/RumFormular";
+import { RumTypIkon } from "@/components/icons/RumTypIkon";
 import { foreslagnaRum, type RumForslag } from "@/lib/onboardingRum";
 import { husetsAlder } from "@/lib/hemStore";
 import { cn } from "@/lib/cn";
@@ -115,21 +116,22 @@ export default function OnboardingRumPage() {
 
       <fieldset className="mb-3">
         <legend className="sr-only">Vilka rum har du?</legend>
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {rader.map((rad) => {
             const vald = rad.valt !== null;
             const namn = rad.valt?.namn ?? rad.alt.namn;
+            const typ = rad.valt?.typ ?? rad.alt.typ;
             return (
               <div
                 key={rad.valt?.tempId ?? `forslag-${rad.alt.namn}`}
                 className={cn(
-                  "flex min-h-[52px] items-center rounded-fack bg-papper pr-1",
-                  vald ? "border-[1.5px] border-gron" : "border border-ram-ljus",
+                  "relative flex rounded-beslut",
+                  vald ? "border-[1.5px] border-gron bg-[rgba(58,90,64,.08)]" : "border-[1.5px] border-ram bg-papper",
                 )}
               >
                 <label
                   className={cn(
-                    "flex min-h-[48px] flex-1 cursor-pointer items-center gap-2.5 rounded-fack px-3",
+                    "flex min-h-[76px] flex-1 cursor-pointer flex-col justify-center gap-2 rounded-beslut py-2.5 pl-3 pr-2",
                     "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
                   )}
                 >
@@ -139,15 +141,18 @@ export default function OnboardingRumPage() {
                     onChange={() => vaxla(rad)}
                     className="peer sr-only"
                   />
-                  <span
-                    className={cn(
-                      "flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-kontroll text-xs text-bakgrund",
-                      vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll",
-                    )}
-                  >
-                    {vald && "✓"}
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={cn(
+                        "flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-kontroll text-xs text-bakgrund",
+                        vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll bg-papper",
+                      )}
+                    >
+                      {vald && "✓"}
+                    </span>
+                    <RumTypIkon typ={typ} namn={namn} size={24} />
                   </span>
-                  <span className={cn("text-[13.5px]", vald ? "font-medium text-mork" : "text-text")}>
+                  <span className={cn("text-[13.5px] leading-snug", vald ? "font-medium text-mork" : "text-text")}>
                     {namn}
                   </span>
                 </label>
@@ -155,7 +160,7 @@ export default function OnboardingRumPage() {
                   type="button"
                   onClick={() => enTill(rad)}
                   aria-label={`Lägg till en till: ${sortFor(namn)}`}
-                  className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-beslut text-lg text-terra"
+                  className="absolute right-0.5 top-0.5 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-beslut text-lg text-terra outline-offset-2 outline-terra focus-visible:outline-[3px]"
                 >
                   +
                 </button>
@@ -168,10 +173,10 @@ export default function OnboardingRumPage() {
       <button
         type="button"
         onClick={() => setVisaEgetRum(true)}
-        className="mb-2 flex min-h-[56px] items-center gap-2.5 rounded-fack border-[1.5px] border-dashed border-streckad px-3.5 text-left"
+        className="mb-2 flex min-h-[52px] items-center gap-2.5 rounded-beslut border border-ram bg-papper px-3.5 text-left outline-offset-2 outline-terra focus-visible:outline-[3px]"
       >
-        <span className="text-lg text-terra">+</span>
-        <span className="text-[13.5px] font-medium text-terra">Lägg till eget rum</span>
+        <span aria-hidden="true" className="text-lg text-terra">+</span>
+        <span className="text-[13.5px] text-text-svag">Lägg till eget rum</span>
       </button>
 
       <div className="mt-auto pt-4">
@@ -182,7 +187,7 @@ export default function OnboardingRumPage() {
           disabled={rum.length === 0}
           onClick={() => router.push("/onboarding/dela")}
         >
-          Nästa · {rum.length} rum
+          Nästa · {rum.length} rum <span aria-hidden="true">→</span>
         </Beslut>
       </div>
 
