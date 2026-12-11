@@ -1,9 +1,9 @@
 // Hus och personer kommer från hushållets sparade data (lib/hemStore.ts). Rum,
 // åtgärder och tidslinjeposter läses via RumDataContext. Fixturen används bara
 // för rumsfakta och av demo-sidan.
-import { rum, atgarder, tidslinjeposter, rumsfakta } from "./fixtures";
+import { rumsfakta } from "./fixtures";
 import { hamta, type HusProfil } from "./hemStore";
-import type { Atgard, Person, Rum, Rumsfakta, Tidslinjepost } from "./types";
+import type { Atgard, Person, Rumsfakta, Tidslinjepost } from "./types";
 
 export function getHus(): HusProfil {
   return hamta().hus;
@@ -33,58 +33,8 @@ export function uppraknaNamn(namn: string[]): string {
   return `${namn.slice(0, -1).join(", ")} och ${namn[namn.length - 1]}`;
 }
 
-export function getRum(): Rum[] {
-  return rum;
-}
-
-export function getRumById(rumId: string) {
-  return rum.find((r) => r.id === rumId);
-}
-
-export function getRumGrupperat() {
-  return {
-    inne: rum.filter((r) => r.grupp === "inne"),
-    huskropp: rum.filter((r) => r.grupp === "huskropp"),
-  };
-}
-
-export function getAtgarder(): Atgard[] {
-  return atgarder;
-}
-
-export function getAtgarderForRum(rumId: string): Atgard[] {
-  return atgarder.filter((a) => a.rumId === rumId);
-}
-
-export function getAtgardById(atgardId: string): Atgard | undefined {
-  return atgarder.find((a) => a.id === atgardId);
-}
-
-export function getOppnaAtgarder(): Atgard[] {
-  return atgarder.filter((a) => a.tillstand !== "klar");
-}
-
-export function getTidslinjeposter(): Tidslinjepost[] {
-  return tidslinjeposter;
-}
-
-export function getTidslinjeposterForRum(rumId: string): Tidslinjepost[] {
-  return tidslinjeposter.filter((post) => post.rumId === rumId);
-}
-
 export function getRumsfaktaForRum(rumId: string) {
   return rumsfakta.filter((fakta) => fakta.rumId === rumId);
-}
-
-/**
- * Vad ett rum bär av kopplingar — grunden för borttagningsblockeringen i
- * skärm 21 (Steg 6). Ett rum med minst en koppling går inte att ta bort.
- */
-export function raknaRumskopplingar(rumId: string) {
-  return {
-    atgarder: getAtgarderForRum(rumId).length,
-    tidslinjeposter: getTidslinjeposterForRum(rumId).length,
-  };
 }
 
 function garantiAr(garantidatum: string | null): number | null {
@@ -135,31 +85,11 @@ export function formateraDagOchManad(datum: Date): string {
   return `${datum.getDate()} ${MANADSNAMN[datum.getMonth()]}`;
 }
 
-/**
- * "idag", "igår", "för 3 dagar sedan" eller "14 juni" — när något lades till
- * (förslagskortets avsändarrad, skärm 1). datum är "YYYY-MM-DD".
- */
-export function formateraNarTillagd(datum: string, idag = new Date()): string {
-  const [ar, manad, dag] = datum.split("-").map(Number);
-  const dagar = Math.round(
-    (Date.UTC(idag.getFullYear(), idag.getMonth(), idag.getDate()) - Date.UTC(ar, manad - 1, dag)) / 86_400_000,
-  );
-  if (dagar <= 0) return "idag";
-  if (dagar === 1) return "igår";
-  if (dagar < 7) return `för ${dagar} dagar sedan`;
-  return formateraDagOchManad(new Date(ar, manad - 1, dag));
-}
-
 /** "12 maj" respektive "18 mars" — Tidslinjens postdatum (skärm 15). */
 export function formateraTidslinjedatum(datum: string): string {
   const dag = Number.parseInt(datum.slice(8, 10), 10);
   const manad = manadFranDatum(datum);
   return Number.isNaN(dag) ? manad : `${dag} ${manad}`;
-}
-
-/** "1970-talet" — skärm 3 och 18:s "Vanligt i en villa från …". */
-export function artionde(byggar: number): string {
-  return `${Math.floor(byggar / 10) * 10}-talet`;
 }
 
 /** En "för gammal"-tröskel (BYGGREGLER §3: varningsfärg på inaktuella fakta). */
