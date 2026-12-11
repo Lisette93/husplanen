@@ -16,6 +16,8 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
+  // Gör delningsbildens adress (opengraph-image, twitter-image) absolut.
+  metadataBase: new URL("https://husplanen.vercel.app"),
   title: "Husplanen",
   description: "Husplanen — håller koll på huset, tillsammans.",
 };
