@@ -17,4 +17,4 @@ Två användningar de är bra för:
 
 2. **Jämförelse under bygget.** Ha rätt kontaktkarta öppen bredvid när ett steg i `docs/BUILD_PLAN.md` granskas.
 
-Texten runt telefonerna på kartorna är svårläst mot vit bakgrund — den finns i klartext i `README.md` under respektive skärm.
+Texten runt telefonerna på kartorna är svårläst mot vit bakgrund — den finns i klartext i `docs/DESIGN_HANDOFF.md` under respektive skärm.

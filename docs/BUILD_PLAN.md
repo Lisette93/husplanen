@@ -11,9 +11,9 @@ Beställaren bygger det här projektet **stegvis och medvetet**. Hon vill hinna 
 3. **Stanna. Vänta på klartecken.** Gå inte vidare på eget initiativ, även om nästa steg är självklart.
 4. Bygg inte "medan du är i närheten" — ingen extra polish, inga skärmar som inte tillhör steget, inga refaktoreringar av det som redan är godkänt.
 
-Om ett steg visar sig kräva ett beslut som inte står i `README.md` eller `BYGGREGLER.md`: **fråga**, gissa inte. Särskilt kring datamodellen.
+Om ett steg visar sig kräva ett beslut som inte står i `DESIGN_HANDOFF.md` eller `BYGGREGLER.md`: **fråga**, gissa inte. Särskilt kring datamodellen.
 
-Gör du ändå ett tekniskt val som inte är specificerat i README/BYGGREGLER (t.ex. hur en komponent struktureras, vilket bibliotek som används för X): motivera kort varför – det ska kunna klistras in i examensarbetets beslutslogg.
+Gör du ändå ett tekniskt val som inte är specificerat i DESIGN_HANDOFF/BYGGREGLER (t.ex. hur en komponent struktureras, vilket bibliotek som används för X): motivera kort varför – det ska kunna klistras in i examensarbetets beslutslogg.
 
 Håll varje steg litet nog att gå igenom på en kvart.
 
@@ -41,7 +41,7 @@ Bottennavigering med fyra flikar och Vinjett-ikonerna (kopiera SVG-path-datan fr
 
 ## Steg 3 · Datamodell och exempeldata
 
-Definiera modellen enligt `README.md` — inklusive kostnad, leverantör, garantidatum, kvitto och foton på tidslinjeposter, samt rummens typ och våning och husets bostadstyp, byggårsspann, klimatzon och delningskod. Seeda med den fasta husprofilen i `BYGGREGLER.md` avsnitt 6.
+Definiera modellen enligt `DESIGN_HANDOFF.md` — inklusive kostnad, leverantör, garantidatum, kvitto och foton på tidslinjeposter, samt rummens typ och våning och husets bostadstyp, byggårsspann, klimatzon och delningskod. Seeda med den fasta husprofilen i `BYGGREGLER.md` avsnitt 6.
 
 Rum måste kunna räkna sina kopplade åtgärder och tidslinjeposter — det är vad blockeringen i steg 6 vilar på.
 

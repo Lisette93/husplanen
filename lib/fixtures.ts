@@ -1,5 +1,5 @@
 // Fast exempeldata enligt docs/BYGGREGLER.md §6. Databasschemat är en separat
-// uppgift (README.md, "Utanför det här handoffet") — den här filen är
+// uppgift (docs/DESIGN_HANDOFF.md, "Utanför det här handoffet") — den här filen är
 // fixturen tills dess.
 import type {
   Hus,

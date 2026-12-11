@@ -1,4 +1,4 @@
-// Datamodell enligt README.md ("Tillstånd och data") och docs/BYGGREGLER.md §6.
+// Datamodell enligt docs/DESIGN_HANDOFF.md ("Tillstånd och data") och docs/BYGGREGLER.md §6.
 
 export type Bostadstyp = "villa" | "radhus" | "lagenhet";
 

@@ -25,7 +25,7 @@ const HUS_MED_TOMT: RumForslag[] = [
   { namn: "Garage", typ: "garage", vaning: "utomhus", ifyllt: false },
 ];
 
-/** Förvald checklista — "appen gissar, du rättar" (README, onboardingens princip). */
+/** Förvald checklista — "appen gissar, du rättar" (docs/DESIGN_HANDOFF.md, onboardingens princip). */
 export function foreslagnaRum(bostadstyp: Bostadstyp): RumForslag[] {
   if (bostadstyp === "lagenhet") {
     return [...GRUNDRUM, { namn: "Källare", typ: "annat", vaning: "kallare", ifyllt: false }];
