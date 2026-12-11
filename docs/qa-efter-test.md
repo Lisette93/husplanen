@@ -132,6 +132,8 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R18-01 | Tidslinje (sök) | Q | Skriver man platshållarens exempel som det står, "tak, 2019", blir det ingen träff: sökordet blir "tak," med kommatecken (fanns före). `app/(main)/tidslinje/page.tsx` | 2 | Dela även på kommatecken (`split(/[\s,]+/)`), eller skriv exemplet utan kommatecken. |
 | QA-R18-02 | Tidslinje, testdata | Q | Från 2031 hamnar takbytet (fast 2019) före "Huset köptes" (räknas från innevarande år). Påverkar inte tester före 2031. `lib/testhus.ts` | 0 | Lås köpet och de äldsta posterna till fasta år. |
 | QA-R18-03 | Testdata | Q | Tidigt på året hamnar alla "i år"-poster på samma dag, och poster med samma datum sorteras i omvänd ordning. (Kommentaren "delAvAret(0,4)" är rättad.) | 0 | Observation. |
+| QA-R21-01 | Hem (kortet överst) | T | Länken på uppgiftens rubrik ("Rensa hängrännorna") är 26 px hög, under BYGGREGLERs 44 px. Axe flaggar den inte (den klarar WCAG:s 24 px). `app/(main)/page.tsx:96` | 1 | `inline-flex min-h-[44px] items-center` på länken, eller gör hela kortet till länken. |
+| QA-R21-02 | Kalender, /demo | T | Kryssrutorna i `Checkbox` är 22×22 px. Etiketten bredvid är klickbar och gör träffytan större, så axe flaggar inget, men själva rutan är under 44 px. `components/ui/Checkbox.tsx:26` | 0 | Låt etikettraden ha `min-h-[44px]` (om den inte redan har det) och notera att träffytan är raden, inte rutan. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
