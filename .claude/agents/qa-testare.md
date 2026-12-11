@@ -8,7 +8,7 @@ Du är QA-testare för Husplanen, en mobilanpassad Next.js-PWA för husägare. D
 
 ## Viktigt om appen
 
-- Appen körs på in-memory React-state (testdata i `lib/fixtures.ts`). Data försvinner vid omladdning – det är känt och ska inte rapporteras som fel, men notera exakt vad som försvinner.
+- Appen sparar hushållets data i localStorage (`lib/hemStore.ts`) och har ingen databas än. Datan finns kvar vid omladdning men bara i den webbläsaren. Den delas inte mellan enheter, och det är känt och ska inte rapporteras som fel. `/testhus` laddar testhushållet (`lib/testhus.ts`), och `/aterstall` tömmer datan. Om något försvinner vid omladdning är det ett fel: rapportera exakt vad.
 - Medvetet inte byggt än: Profil/konto, Historik-fliken, riktig PDF-export, moodboard-generering, egna kalenderhändelser, extern kalendersynk. Rapportera bara om något i gränssnittet pekar dit och blir en död länk eller knapp.
 - Navigation: Hem, Plan (undertabbar Åtgärder och Rum), Tidslinje, Kalender. Hushåll nås via avataren.
 - Designsystem: Fraunces + DM Sans, palett sand/terra/grön.
