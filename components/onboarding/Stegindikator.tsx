@@ -6,14 +6,17 @@ type StegindikatorProps = {
   className?: string;
 };
 
-/** De fyra 3px-banden överst på varje onboarding-skärm. Nuvarande och passerade steg = terra. */
+/** De fyra 3px-banden överst på varje onboarding-skärm. Klara steg = grön, nuvarande = terra. */
 export function Stegindikator({ aktivtSteg, className }: StegindikatorProps) {
   return (
-    <div className={cn("flex gap-1", className)}>
+    <div className={cn("flex gap-1.5", className)}>
       {([1, 2, 3, 4] as const).map((steg) => (
         <span
           key={steg}
-          className={cn("h-[3px] flex-1 rounded-[2px]", steg <= aktivtSteg ? "bg-terra" : "bg-ram")}
+          className={cn(
+            "h-[3px] flex-1 rounded-[2px]",
+            steg < aktivtSteg ? "bg-gron" : steg === aktivtSteg ? "bg-terra" : "bg-ram",
+          )}
         />
       ))}
     </div>

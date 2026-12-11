@@ -68,6 +68,50 @@ export function TidslinjeIkon(props: VinjettProps) {
   );
 }
 
+/** Bostadstyp: ett fristående hus med skorsten och dörr. */
+export function VillaIkon(props: VinjettProps) {
+  return (
+    <VinjettSvg {...props}>
+      <path d="M4 15.4C8 12 12.4 8.4 15.2 6.2 15.7 5.8 16.3 5.8 16.8 6.2 19.6 8.4 24 12 28 15.4" />
+      <path d="M21.6 9.4V5.6C22.4 5.4 23.4 5.4 24.2 5.6V11.6" />
+      <path d="M7 13.4C6.8 17.6 6.9 22.6 7.2 26.6 13 27 19 27 24.8 26.6 25.1 22.6 25.2 17.6 25 13.4" />
+      <path d="M13.6 26.8C13.4 24 13.5 21.6 13.8 19.8 15.2 19.6 16.8 19.6 18.2 19.8 18.5 21.6 18.6 24 18.4 26.8" />
+      <path d="M9.6 17.2C10.8 17 12 17 13 17.2" />
+      <path d="M19 17.2C20 17 21.2 17 22.4 17.2" />
+    </VinjettSvg>
+  );
+}
+
+/** Bostadstyp: två hus vägg i vägg. */
+export function RadhusIkon(props: VinjettProps) {
+  return (
+    <VinjettSvg {...props}>
+      <path d="M2.8 15.6C5 13.4 7.4 11 9.4 9.2 9.8 8.8 10.4 8.8 10.8 9.2 12.8 11 15 13.2 16 14.4 17 13.2 19.2 11 21.2 9.2 21.6 8.8 22.2 8.8 22.6 9.2 24.6 11 27 13.4 29.2 15.6" />
+      <path d="M5 13.8C4.8 18 4.9 22.8 5.2 26.6 12.4 27 19.6 27 26.8 26.6 27.1 22.8 27.2 18 27 13.8" />
+      <path d="M16 14.6C15.8 18.6 15.9 22.8 16 26.8" />
+      <path d="M8.6 26.8C8.4 24.8 8.5 23 8.7 21.6 9.6 21.4 10.6 21.4 11.5 21.6 11.7 23 11.8 24.8 11.6 26.8" />
+      <path d="M20.4 26.8C20.2 24.8 20.3 23 20.5 21.6 21.4 21.4 22.4 21.4 23.3 21.6 23.5 23 23.6 24.8 23.4 26.8" />
+      <path d="M8.4 16.6C9.4 16.4 10.6 16.4 11.6 16.6" />
+      <path d="M20.4 16.6C21.4 16.4 22.6 16.4 23.6 16.6" />
+    </VinjettSvg>
+  );
+}
+
+/** Bostadstyp: ett flerfamiljshus med fönsterrader. */
+export function LagenhetIkon(props: VinjettProps) {
+  return (
+    <VinjettSvg {...props}>
+      <path d="M8 27C7.6 20 7.6 11 8.2 4.8 13.4 4.4 18.6 4.4 23.8 4.8 24.4 11 24.4 20 24 27" />
+      <path d="M4.4 27.2C12 27.6 20 27.6 27.6 27.2" />
+      <rect x="11" y="8.4" width="3" height="3" rx="0.6" />
+      <rect x="18" y="8.4" width="3" height="3" rx="0.6" />
+      <rect x="11" y="14.4" width="3" height="3" rx="0.6" />
+      <rect x="18" y="14.4" width="3" height="3" rx="0.6" />
+      <path d="M14.4 27.2C14.2 25 14.3 23 14.5 21.6 15.5 21.4 16.5 21.4 17.5 21.6 17.7 23 17.8 25 17.6 27.2" />
+    </VinjettSvg>
+  );
+}
+
 export function KalenderIkon(props: VinjettProps) {
   return (
     <VinjettSvg {...props}>
