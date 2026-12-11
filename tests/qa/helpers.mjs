@@ -1,4 +1,3 @@
-import { sleep } from "./cdp.mjs";
 export const mk = (p) => ({
   txt: () => p.eval("(document.querySelector('[role=dialog]')||document.querySelector('main')||document.body).innerText.split(String.fromCharCode(10)).filter(Boolean).join(' | ').slice(0,500)"),
   click: (t) => p.eval(`(()=>{const el=[...document.querySelectorAll('button,a,label,[role=tab]')].find(e=>e.textContent.trim().startsWith(${JSON.stringify(t)}));if(!el)return 'NOTFOUND';el.click();return 'ok'})()`),
