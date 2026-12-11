@@ -30,7 +30,7 @@ export default function DemoPage() {
       <header className="flex flex-col gap-1">
         <h1 className="font-fraunces text-2xl text-mork">Grammatik — demo</h1>
         <p className="text-sm text-text-svag">
-          De fem ytrollerna och grundkomponenterna, sida vid sida. Se BYGGREGLER.md.
+          De fem ytrollerna och grundkomponenterna, sida vid sida. Se docs/BYGGREGLER.md.
         </p>
       </header>
 

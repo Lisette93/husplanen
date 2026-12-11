@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  Designtokens — se BYGGREGLER.md.
+  Designtokens — se docs/BYGGREGLER.md.
   Färger, radius och typografi är hämtade rakt av från spec:en (avsnitt 1 och 3).
   Ändra dem här, inte i enskilda komponenter.
 */
