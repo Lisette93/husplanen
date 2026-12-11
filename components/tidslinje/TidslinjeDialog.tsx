@@ -2,7 +2,6 @@
 
 import { useId, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
-import { Beslut } from "@/components/ui/Beslut";
 import { formateraDagOchManad, getAktuellPerson, getPersoner } from "@/lib/data";
 import { useRumData } from "@/lib/RumDataContext";
 import { visaKvitto } from "@/lib/kvitto";
@@ -75,15 +74,28 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
   }
 
   return (
-    <Dialog open={open} onClose={hoppaOver} title="Lägg till i Tidslinjen?" initialFocusRef={sparaKnappRef}>
-      <div className="mb-2.5 flex items-center gap-2">
-        <span className="flex min-h-[22px] min-w-[22px] items-center justify-center rounded-pill bg-gron text-[11px] text-bakgrund">
+    <Dialog open={open} onClose={hoppaOver} labelledBy={`${faltId}-rubrik`} variant="gron" initialFocusRef={sparaKnappRef}>
+      <div className="mb-6 flex flex-col items-center text-center">
+        <span
+          aria-hidden="true"
+          className="mb-4 flex h-16 w-16 items-center justify-center rounded-pill bg-papper text-[28px] text-gron"
+        >
           ✓
         </span>
-        <span className="text-[11px] font-medium uppercase tracking-[1.5px] text-gron">
-          Klart · {formateraDagOchManad(new Date())}
-        </span>
+        <p className="mb-1.5 font-fraunces text-[26px] leading-[1.2] text-bakgrund">{atgard.rubrik}</p>
+        <p className="text-sm text-gron-ljus">
+          Bra jobbat! Markerad som klar {formateraDagOchManad(new Date())}.
+        </p>
       </div>
+
+      <div className="mb-4 rounded-papper border border-ram bg-papper p-5">
+        <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">Värt att spara</div>
+        <h2 id={`${faltId}-rubrik`} className="mb-1 font-fraunces text-[21px] leading-[1.25] text-mork">
+          Lägg till i Tidslinjen?
+        </h2>
+        <p className="mb-4 text-[13px] leading-normal text-text-svag">
+          Bra att ha kvar för garanti och framtida underhåll.
+        </p>
       <label htmlFor={`${faltId}-kostnad`} className="mb-1.5 block text-[11px] font-medium uppercase tracking-[1.5px] text-text-svag">
         Vad kostade det?
       </label>
@@ -148,7 +160,7 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         </>
       )}
 
-      <div className="mb-4 flex gap-2">
+      <div className="flex gap-2">
         <button
           onClick={() => setKvitto((forra) => !forra)}
           className={`min-h-[44px] flex-1 rounded-pill border-[1.5px] border-dashed text-[13px] font-medium ${
@@ -178,11 +190,23 @@ export function TidslinjeDialog({ atgard, open, onClose }: TidslinjeDialogProps)
         )}
       </div>
 
+      </div>
+
       <div className="flex flex-col gap-2">
-        <Beslut ref={sparaKnappRef} variant="primar" className="min-h-[48px] text-[14.5px]" onClick={spara}>
-          Spara i Tidslinjen
-        </Beslut>
-        <button onClick={hoppaOver} className="min-h-[44px] text-[13.5px] text-text-svag">
+        {/* På grön yta: ljus knapp med grön text och ljus fokusram (som sorteringens QA-24). */}
+        <button
+          ref={sparaKnappRef}
+          type="button"
+          onClick={spara}
+          className="inline-flex min-h-[52px] w-full items-center justify-center rounded-beslut bg-bakgrund px-4 text-[14.5px] font-medium text-gron outline-offset-2 outline-bakgrund focus-visible:outline-[3px]"
+        >
+          Spara i Tidslinjen <span aria-hidden="true">&nbsp;→</span>
+        </button>
+        <button
+          type="button"
+          onClick={hoppaOver}
+          className="min-h-[44px] text-[13.5px] text-gron-ljus outline-offset-2 outline-bakgrund focus-visible:outline-[3px]"
+        >
           Hoppa över
         </button>
       </div>

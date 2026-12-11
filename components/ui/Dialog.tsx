@@ -6,7 +6,12 @@ import { cn } from "@/lib/cn";
 type DialogProps = {
   open: boolean;
   onClose: () => void;
-  title: string;
+  /** Dialogens rubrik. Utelämnas bara tillsammans med labelledBy, när rubriken ligger i innehållet. */
+  title?: string;
+  /** id på en rubrik i innehållet som namnger dialogen; Dialog ritar då ingen egen rubrik. */
+  labelledBy?: string;
+  /** "kort": ljust kort mot nederkanten (standard). "gron": grön helskärm inom 390px-ramen (skärm 23). */
+  variant?: "kort" | "gron";
   children?: ReactNode;
   className?: string;
   /** Elementet som ska ha fokus när dialogen öppnas (BYGGREGLER §5: fokus på den ofarliga knappen). */
@@ -16,7 +21,16 @@ type DialogProps = {
 const FOKUSERBART = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 /** Overlay + kort ankrat mot nederkant (skärm 22, 23), med fokusfångst. */
-export function Dialog({ open, onClose, title, children, className, initialFocusRef }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  labelledBy,
+  variant = "kort",
+  children,
+  className,
+  initialFocusRef,
+}: DialogProps) {
   const kortRef = useRef<HTMLDivElement>(null);
   const senastFokuserade = useRef<Element | null>(null);
 
@@ -74,19 +88,25 @@ export function Dialog({ open, onClose, title, children, className, initialFocus
         ref={kortRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="dialog-titel"
+        aria-labelledby={labelledBy ?? "dialog-titel"}
         className={cn(
-          // Fast mot skärmen, inom 390px-ramen, och scrollbar om innehållet inte ryms (ner till 320×568).
-          "absolute bottom-5 left-1/2 w-[min(358px,calc(100vw-2rem))] -translate-x-1/2",
-          "max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain",
-          "rounded-papper bg-bakgrund p-5 shadow-[0_20px_50px_rgba(0,0,0,.4)]",
+          variant === "kort" && [
+            // Fast mot skärmen, inom 390px-ramen, och scrollbar om innehållet inte ryms (ner till 320×568).
+            "absolute bottom-5 left-1/2 w-[min(358px,calc(100vw-2rem))] -translate-x-1/2",
+            "max-h-[calc(100dvh-2.5rem)] overflow-y-auto overscroll-contain",
+            "rounded-papper bg-bakgrund p-5 shadow-[0_20px_50px_rgba(0,0,0,.4)]",
+          ].join(" "),
+          variant === "gron" &&
+            "absolute inset-y-0 left-1/2 w-full max-w-[390px] -translate-x-1/2 overflow-y-auto overscroll-contain bg-gron px-5 py-8",
           className,
         )}
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 id="dialog-titel" className="mb-2 font-fraunces text-[21px] text-mork">
-          {title}
-        </h2>
+        {!labelledBy && (
+          <h2 id="dialog-titel" className="mb-2 font-fraunces text-[21px] text-mork">
+            {title}
+          </h2>
+        )}
         {children}
       </div>
     </div>
