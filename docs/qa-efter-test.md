@@ -134,6 +134,7 @@ Graderna är samma som i [qa-rapport-1.md](qa-rapport-1.md): 4–3 = hög, 2 = m
 | QA-R18-03 | Testdata | Q | Tidigt på året hamnar alla "i år"-poster på samma dag, och poster med samma datum sorteras i omvänd ordning. (Kommentaren "delAvAret(0,4)" är rättad.) | 0 | Observation. |
 | QA-R21-01 | Hem (kortet överst) | T | Länken på uppgiftens rubrik ("Rensa hängrännorna") är 26 px hög, under BYGGREGLERs 44 px. Axe flaggar den inte (den klarar WCAG:s 24 px). `app/(main)/page.tsx:96` | 1 | `inline-flex min-h-[44px] items-center` på länken, eller gör hela kortet till länken. |
 | QA-R21-02 | Kalender, /demo | T | Kryssrutorna i `Checkbox` är 22×22 px. Etiketten bredvid är klickbar och gör träffytan större, så axe flaggar inget, men själva rutan är under 44 px. `components/ui/Checkbox.tsx:26` | 0 | Låt etikettraden ha `min-h-[44px]` (om den inte redan har det) och notera att träffytan är raden, inte rutan. |
+| QA-R21-03 | Plan (Rum och Åtgärder) | T | Falsklarm. Axe `target-size` (serious) säger att raden Tvättstuga är "partially obscured" vid 375 px. Raden ligger under bottenmenyn innan man har scrollat, alltså mitt i listan. Menyn är `sticky` i flödet och tar sin egen höjd: scrollat till botten slutar sista raden 20 px ovanför menyn på Hem, Plan, Kalender och Tidslinje. Felet fanns också före Figma-omgången. `components/nav/BottomNav.tsx` | 0 | Ingen åtgärd. Utfyllnad i botten ändrar inte axe-resultatet. |
 | QA-R6-11, QA-R7-02 | — | — | Inaktuella efter omgång 10: förslagstillståndet finns inte längre. | — | — |
 
 ## Inte testat
