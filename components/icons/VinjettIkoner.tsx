@@ -112,6 +112,28 @@ export function LagenhetIkon(props: VinjettProps) {
   );
 }
 
+/** Hushåll: en person. */
+export function EnPersonIkon(props: VinjettProps) {
+  return (
+    <VinjettSvg {...props}>
+      <path d="M16 5.6C18.6 5.5 20.4 7.4 20.4 10 20.4 12.6 18.6 14.6 16 14.6 13.4 14.6 11.6 12.6 11.6 10 11.6 7.4 13.4 5.6 16 5.6" />
+      <path d="M7.4 27C7.2 22 10.6 17.8 16 17.8 21.4 17.8 24.8 22 24.6 27" />
+    </VinjettSvg>
+  );
+}
+
+/** Hushåll: två personer bredvid varandra. */
+export function FleraPersonerIkon(props: VinjettProps) {
+  return (
+    <VinjettSvg {...props}>
+      <path d="M11.4 7.6C13.6 7.5 15.2 9.1 15.2 11.4 15.2 13.6 13.6 15.4 11.4 15.4 9.2 15.4 7.6 13.6 7.6 11.4 7.6 9.1 9.2 7.6 11.4 7.6" />
+      <path d="M3.6 26.6C3.4 22.2 6.6 18.6 11.4 18.6 14 18.6 16 19.6 17.4 21.2" />
+      <path d="M21.4 9.6C23.4 9.5 24.8 11 24.8 13 24.8 15 23.4 16.6 21.4 16.6 19.4 16.6 18 15 18 13 18 11 19.4 9.6 21.4 9.6" />
+      <path d="M14.6 26.6C14.4 22.8 17.2 19.8 21.4 19.8 25.6 19.8 28.4 22.8 28.2 26.6" />
+    </VinjettSvg>
+  );
+}
+
 export function KalenderIkon(props: VinjettProps) {
   return (
     <VinjettSvg {...props}>

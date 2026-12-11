@@ -1,31 +1,34 @@
 "use client";
 
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { TextField } from "@/components/ui/TextField";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
 import { useOnboarding, type Delning } from "@/components/onboarding/OnboardingContext";
+import { Papper } from "@/components/ui/Papper";
+import { EnPersonIkon, FleraPersonerIkon } from "@/components/icons/VinjettIkoner";
 import { cn } from "@/lib/cn";
 
-const ALTERNATIV: { value: Delning; titel: string; beskrivning?: string }[] = [
-  { value: "ensam", titel: "Bara jag" },
-  {
-    value: "flera",
-    titel: "Vi är flera",
-    beskrivning: "Ni delar planen och ser vem som gör vad.",
-  },
+const ALTERNATIV: { value: Delning; titel: string; Ikon: typeof EnPersonIkon }[] = [
+  { value: "ensam", titel: "Bara jag", Ikon: EnPersonIkon },
+  { value: "flera", titel: "Vi är flera", Ikon: FleraPersonerIkon },
 ];
 
 export default function OnboardingDelaPage() {
   const router = useRouter();
   const { delning, setDelning, namn, setNamn, andraNamn, setAndraNamn } = useOnboarding();
   const kanGaVidare = delning !== null && namn.trim().length > 0;
+  const tipsId = useId();
 
   function andraNamnPa(index: number, varde: string) {
     setAndraNamn(andraNamn.map((n, i) => (i === index ? varde : n)));
   }
 
   function gaVidare() {
+    // aria-disabled i stället för disabled: knappen går att nå med tangentbord och skärmläsare,
+    // som då hör vad som saknas (tipset under knappen), men klicket gör inget förrän det är ifyllt.
+    if (!kanGaVidare) return;
     router.push("/onboarding/dump");
   }
 
@@ -35,21 +38,24 @@ export default function OnboardingDelaPage() {
       <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[1.5px] text-terra">
         Steg 3 av 4
       </div>
-      <h1 className="mb-5 font-fraunces text-[26px] leading-[1.2] text-mork">
+      <h1 className="mb-2 font-fraunces text-[26px] leading-[1.2] text-mork">
         Bor ni flera här?
       </h1>
+      <p className="mb-5 text-sm leading-relaxed text-text-svag">
+        De flesta hushåll planerar tillsammans. Ni delar planen och ser vem som gör vad.
+      </p>
       <fieldset className="mb-1">
         <legend className="sr-only">Bor ni flera här?</legend>
-        <div className="flex flex-col gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {ALTERNATIV.map((alt) => {
             const vald = delning === alt.value;
             return (
               <label
                 key={alt.value}
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-papper bg-papper p-4",
+                  "flex min-h-[96px] cursor-pointer flex-col items-center justify-center gap-2 rounded-beslut border-[1.5px] px-2 py-4 text-center text-[14px]",
                   "has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-terra has-[:focus-visible]:outline-offset-2",
-                  vald ? "border-[1.5px] border-gron" : "border border-ram",
+                  vald ? "border-gron bg-gron font-medium text-bakgrund" : "border-kontroll bg-papper text-mork",
                 )}
               >
                 <input
@@ -59,22 +65,8 @@ export default function OnboardingDelaPage() {
                   onChange={() => setDelning(alt.value)}
                   className="sr-only"
                 />
-                <span
-                  className={cn(
-                    "mt-0.5 flex min-h-[22px] min-w-[22px] shrink-0 items-center justify-center rounded-pill text-[11px] text-bakgrund",
-                    vald ? "border-[1.5px] border-gron bg-gron" : "border-[1.5px] border-kontroll",
-                  )}
-                >
-                  {vald && "✓"}
-                </span>
-                <span>
-                  <span className="mb-0.5 block text-[15px] font-medium text-mork">{alt.titel}</span>
-                  {alt.beskrivning && (
-                    <span className="block text-[12.5px] leading-normal text-text-svag">
-                      {alt.beskrivning}
-                    </span>
-                  )}
-                </span>
+                <alt.Ikon size={30} className={vald ? "text-bakgrund" : "text-mork"} />
+                {alt.titel}
               </label>
             );
           })}
@@ -85,7 +77,7 @@ export default function OnboardingDelaPage() {
           vid "Vi är flera" blir de andra medlemmar i Hushåll och går att tilldela. Riktig
           inbjudan kräver en backend — de andra får inget konto, bara ett namn i planen. */}
       {delning !== null && (
-        <div className="mt-5 flex flex-col gap-4">
+        <Papper className="mt-4 flex flex-col gap-4 py-4">
           <TextField
             label="Vad heter du?"
             value={namn}
@@ -119,7 +111,7 @@ export default function OnboardingDelaPage() {
               </p>
             </fieldset>
           )}
-        </div>
+        </Papper>
       )}
 
       {/* // DOLD till efter användartest — delning fungerar inte utan backend (QA-08, QA-09).
@@ -156,14 +148,15 @@ export default function OnboardingDelaPage() {
       <div className="mt-auto flex flex-col items-center gap-1.5 pt-4">
         <Beslut
           variant="primar"
-          className="w-full min-h-[52px] text-[15px]"
-          disabled={!kanGaVidare}
+          className="w-full min-h-[52px] text-[15px] aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+          aria-disabled={!kanGaVidare}
+          aria-describedby={kanGaVidare ? undefined : tipsId}
           onClick={gaVidare}
         >
-          Nästa
+          Nästa <span aria-hidden="true">→</span>
         </Beslut>
-        {delning === null && <p className="text-xs text-text-svag">Välj ett av alternativen</p>}
-        {delning !== null && !namn.trim() && <p className="text-xs text-text-svag">Skriv ditt namn</p>}
+        {delning === null && <p id={tipsId} className="text-xs text-text-svag">Välj ett av alternativen</p>}
+        {delning !== null && !namn.trim() && <p id={tipsId} className="text-xs text-text-svag">Skriv ditt namn</p>}
       </div>
     </main>
   );
