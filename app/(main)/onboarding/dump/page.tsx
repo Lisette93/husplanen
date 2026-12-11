@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { useRouter } from "next/navigation";
 import { Beslut } from "@/components/ui/Beslut";
 import { Stegindikator } from "@/components/onboarding/Stegindikator";
@@ -40,6 +40,7 @@ export default function OnboardingDumpPage() {
   // Samma uppskattning som sorteringens väntrubrik: en per rad, eller per komma/"och"
   // om allt står på en rad (en lång rad som radbryts är fortfarande en rad).
   const antal = uppskattaAntal(dumptext);
+  const tipsId = useId();
 
   function laggTillChip(chip: string) {
     setDumptext(dumptext.trim().length > 0 ? `${dumptext.replace(/\n+$/, "")}\n${chip}` : chip);
@@ -95,7 +96,7 @@ export default function OnboardingDumpPage() {
             key={chip}
             type="button"
             onClick={() => laggTillChip(chip)}
-            className="min-h-[44px] rounded-pill border-[1.5px] border-ram-stark bg-papper px-3.5 text-[13px] text-text"
+            className="min-h-[44px] rounded-pill border-[1.5px] border-kontroll bg-papper px-3.5 text-[13px] text-text outline-offset-2 outline-terra focus-visible:outline-[3px]"
           >
             + {chip}
           </button>
@@ -105,12 +106,20 @@ export default function OnboardingDumpPage() {
       <div className="mt-auto flex flex-col gap-2">
         <Beslut
           variant="primar"
-          className="w-full min-h-[52px] text-[15px] disabled:opacity-40"
-          disabled={antal === 0}
-          onClick={() => router.push("/onboarding/sortering")}
+          className="w-full min-h-[52px] text-[15px] aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
+          // aria-disabled i stället för disabled (som Nästa i steg 3): knappen går att nå med
+          // tangentbord och skärmläsare, som hör tipset nedan, men gör inget förrän det finns text.
+          aria-disabled={antal === 0}
+          aria-describedby={antal === 0 ? tipsId : undefined}
+          onClick={() => antal > 0 && router.push("/onboarding/sortering")}
         >
-          Sortera mina {antal} {antal === 1 ? "sak" : "saker"} →
+          Sortera mina {antal} {antal === 1 ? "sak" : "saker"} <span aria-hidden="true">→</span>
         </Beslut>
+        {antal === 0 && (
+          <p id={tipsId} className="text-center text-xs text-text-svag">
+            Skriv minst en sak
+          </p>
+        )}
         <button
           type="button"
           onClick={() => {
