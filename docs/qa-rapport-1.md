@@ -94,9 +94,7 @@ Vid omladdning tappas allt i RumDataProvider: rum, åtgärder (bekräftelser, kl
 
 ### Filer
 
-Testskripten ligger i `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\`:
-- `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\audit.mjs` – axe + mått i 320/375 px
-- `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\audit.json` – rådata från axe och mätningarna
-- `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\dead.mjs` – klickar varje knapp/länk
-- `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\flows1.mjs` till `flows4.mjs` – flödestester
-- `C:\Users\Liset\AppData\Local\Temp\claude\c--Users-Liset-Desktop-F25D-EXAMENSARBETE-Husplanen\c53e3d8d-2660-42d5-9f2a-c6bd7b3836e0\scratchpad\cdp.mjs` – hjälpmodul för Chrome och mockningen av AI-anropet
+Testskripten ligger i `tests/qa/`:
+- `audit.mjs` – axe + mått i 320/375 px
+- `dead.mjs` – klickar varje knapp/länk
+- `cdp.mjs` – hjälpmodul för Chrome och mockningen av AI-anropet
