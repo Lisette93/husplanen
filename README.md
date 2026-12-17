@@ -47,12 +47,30 @@ app/               Pages and routes (App Router), plus the AI server routes in a
 components/        UI components
 lib/               Data model, localStorage store, AI prompt and helpers
 public/            Icons and PWA images
-tests/qa/          QA scripts run against the dev server: axe accessibility checks
-                   at 320 and 375 px, and click-through of the main flows
+assets/fonts/      Fonts used to render the Open Graph image
+tests/qa/          QA scripts run against the dev server (see below)
 tests/ai/          Scripts that compare AI models and prompts, with saved results
 docs/              Build rules, build plan, design handoff and QA reports
 design/, skarmar/  Design files and screen maps from the design phase
 CLAUDE.md          Project memory for Claude Code (must stay in the root)
+AGENTS.md          Next.js notes for coding agents, written by `next dev`
+```
+
+## QA scripts
+
+The scripts in `tests/qa/` drive Chrome through the DevTools protocol. The AI route is mocked, so they cost nothing to run.
+
+- `audit.mjs` – runs axe (WCAG 2.2 AA) and measures layout at 320 and 375 px on every screen. Writes the result to the JSON file you name.
+- `dead.mjs` – clicks every button and link and lists the ones that do nothing.
+- `cdp.mjs` – shared helper: opens a tab, sets the screen width and mocks `api/parse-dump`.
+
+Start the dev server and a Chrome with remote debugging, then run a script from the project root:
+
+```bash
+npm run dev
+chrome --remote-debugging-port=9333
+node tests/qa/audit.mjs audit.json
+node tests/qa/dead.mjs
 ```
 
 ## How it was built
